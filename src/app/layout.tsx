@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { fonts } from "@/constants/fonts";
 import "./globals.css";
+import { cn } from "cn";
+
 
 export const metadata: Metadata = {
   title: "سامانه خودمراقبتی بیمار سالمند مبتلا به سرطان",
@@ -11,8 +13,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
+      dir="rtl"
       lang="fa"
-      className={`${fonts.className} ${fonts.variable} h-full antialiased`}
+      className={cn("h-full", "antialiased", fonts.variable, "font-sans")}
     >
       <body suppressHydrationWarning className="">
         {children}
