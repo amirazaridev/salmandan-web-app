@@ -17,7 +17,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="fa"
       className={cn("h-full", "antialiased", fonts.variable, "font-sans")}
     >
-      <body suppressHydrationWarning className="">
+      <body suppressHydrationWarning className="bg-primary-100/80">
         {children}
       </body>
     </html>
