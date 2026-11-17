@@ -6,7 +6,6 @@ import {
   Book02Icon,
   ClipboardListIcon,
   PillIcon,
-  StethoscopeIcon,
 } from "@hugeicons/core-free-icons";
 import { cn } from "cn";
 
@@ -76,20 +75,20 @@ export function FeatureCarousel() {
               backface-hidden will-change-transform
               bg-linear-to-b from-white/55 via-white/30 to-primary-100/30
               border border-white/40
-              backdrop-blur-2xl backdrop-saturate-200
-              shadow-[inset_0_1px_0_0_rgba(255,255,255,0.9),inset_0_-1px_0_0_rgba(255,255,255,0.35)]"
+              backdrop-blur-2xl backdrop-saturate-200 
+              "
               >
                 <div className="min-w-0 flex-1">
                   <h2 className="text-lg font-bold leading-snug text-foreground-strong">
                     {feature.title}
                   </h2>
-                  <p className="mt-2 text-xs max-w-50 leading-relaxed text-subtle-foreground">
+                  <p className="mt-2 text-xs max-w-50 leading-relaxed text-foreground-strong/70">
                     {feature.description}
                   </p>
                 </div>
 
-                <div className="relative flex shrink-0 items-center justify-center text-primary-500 rounded-pill p-2">
-                  <HugeiconsIcon icon={feature.icon} className="size-24" />
+                <div className="relative flex shrink-0 items-center justify-center text-primary-500 rounded-2xl  bg-primary-50/30 p-2 shadow-xs">
+                  <HugeiconsIcon icon={feature.icon} className="size-20" />
                 </div>
               </div>
             </CarouselItem>

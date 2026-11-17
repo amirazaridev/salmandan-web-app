@@ -1,14 +1,16 @@
 import Image from "next/image";
 
-import { FeatureCarousel } from "@/components/feature-carousel";
+import { FeatureCarousel } from "@/components/landing/feature-carousel";
 import { Button } from "@/components/ui/button";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
 import Link from "next/link";
+import Logo from "@/components/ui/logo";
+import Container from "@/components/ui/container";
 
 export default function LandingPage() {
   return (
-    <main className="relative mx-auto flex min-h-dvh w-full max-w-lg rounded-2xl flex-col overflow-hidden bg-background">
+    <Container className="relative mx-auto flex min-h-dvh w-full flex-col overflow-hidden">
       <div
         className="
     absolute -left-38 -top-35 size-80
@@ -40,26 +42,7 @@ export default function LandingPage() {
           className="object-cover object-[center_20%] mask-[linear-gradient(to_bottom,transparent,black_22%,black_90%,transparent)] mt-22 z-1"
         />
         <header className="px-6 pt-10 sm:pt-7 z-3">
-          <Image
-            src="/images/logo.png"
-            alt="logo"
-            width={130}
-            height={110}
-            priority
-            className="h-auto w-28 object-contain drop-shadow-sm"
-          />
-
-          <h1 className="mt-2 text-2xl font-bold leading-relaxed text-foreground-strong">
-            سامانه خودمراقبتی
-            <br />
-            <span className="text-primary-600">
-              بیمار سالمند مبتلا به سرطان
-            </span>
-          </h1>
-          <div className="mt-2 h-1 w-10 rounded-pill bg-primary-600" />
-          <p className="mt-3 max-w-64 text-sm leading-relaxed text-subtle-foreground">
-            همراهی هوشمند برای مدیریت بهتر سلامت و افزایش کیفیت زندگی
-          </p>
+          <Logo variants="landing" />
         </header>
       </div>
 
@@ -78,6 +61,6 @@ export default function LandingPage() {
           />
         </Button>
       </Link>
-    </main>
+    </Container>
   );
 }
