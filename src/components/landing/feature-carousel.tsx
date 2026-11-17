@@ -67,27 +67,18 @@ export function FeatureCarousel() {
       >
         <CarouselContent className="ml-0! cursor-grab select-none active:cursor-grabbing">
           {features.map((feature) => (
-            <CarouselItem key={feature.title} className="pl-0! px-1">
-              <div
-                className="
-                  relative isolate flex min-h-37.5 items-center gap-4 overflow-hidden
-              rounded-card px-5 py-5
-              backface-hidden will-change-transform
-              bg-linear-to-b from-white/55 via-white/30 to-primary-100/30
-              border border-white/40
-              backdrop-blur-2xl backdrop-saturate-200 
-              "
-              >
+            <CarouselItem key={feature.title} className="px-1 pl-0!">
+              <div className="rounded-card to-primary-100/30 relative isolate flex min-h-37.5 items-center gap-4 overflow-hidden border border-white/40 bg-linear-to-b from-white/55 via-white/30 px-5 py-5 backdrop-blur-2xl backdrop-saturate-200 will-change-transform backface-hidden">
                 <div className="min-w-0 flex-1">
-                  <h2 className="text-lg font-bold leading-snug text-foreground-strong">
+                  <h2 className="text-foreground-strong text-lg leading-snug font-bold">
                     {feature.title}
                   </h2>
-                  <p className="mt-2 text-xs max-w-50 leading-relaxed text-foreground-strong/70">
+                  <p className="text-foreground-strong/70 mt-2 max-w-50 text-xs leading-relaxed">
                     {feature.description}
                   </p>
                 </div>
 
-                <div className="relative flex shrink-0 items-center justify-center text-primary-500 rounded-2xl  bg-primary-50/30 p-2 shadow-xs">
+                <div className="text-primary-500 bg-primary-50/30 relative flex shrink-0 items-center justify-center rounded-2xl p-2 shadow-xs">
                   <HugeiconsIcon icon={feature.icon} className="size-20" />
                 </div>
               </div>
@@ -105,10 +96,10 @@ export function FeatureCarousel() {
             aria-current={index === current}
             onClick={() => api?.scrollTo(index)}
             className={cn(
-              "h-2 rounded-pill transition-all duration-300 ease-standard",
+              "rounded-pill ease-standard h-2 transition-all duration-300",
               index === current
-                ? "w-6 bg-primary-600"
-                : "w-2 bg-primary-200 hover:bg-primary-300",
+                ? "bg-primary-600 w-6"
+                : "bg-primary-200 hover:bg-primary-300 w-2",
             )}
           />
         ))}

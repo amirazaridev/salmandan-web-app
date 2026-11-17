@@ -21,16 +21,14 @@ function LoginForm() {
   const [showPassword, setShowPassword] = React.useState(false);
 
   return (
-    <GlassCard
-      className="w-full max-w-md rounded-4xl p-6 sm:p-8"
-    >
+    <GlassCard className="w-full max-w-md rounded-4xl p-6 sm:p-8">
       {/* Header */}
       <div className="text-center">
-        <h2 className="text-3xl font-bold text-primary-700">خوش آمدید</h2>
-        <p className="mt-2 text-sm text-subtle-foreground">
+        <h2 className="text-primary-700 text-3xl font-bold">خوش آمدید</h2>
+        <p className="text-subtle-foreground mt-2 text-sm">
           برای ورود به سامانه، اطلاعات خود را وارد کنید.
         </p>
-        <div className="mx-auto mt-4 h-1 w-16 rounded-pill bg-primary-200" />
+        <div className="rounded-pill bg-primary-200 mx-auto mt-4 h-1 w-16" />
       </div>
 
       {/* Form */}
@@ -84,7 +82,7 @@ function LoginForm() {
             type="button"
             onClick={() => setShowPassword((prev) => !prev)}
             aria-label={showPassword ? "مخفی کردن رمز عبور" : "نمایش رمز عبور"}
-            className="absolute inset-e-3 top-1/2 inline-flex size-9 -translate-y-1/2 items-center justify-center rounded-full text-subtle-foreground transition-colors hover:bg-primary-soft hover:text-primary-600"
+            className="text-subtle-foreground hover:bg-primary-soft hover:text-primary-600 absolute inset-e-3 top-1/2 inline-flex size-9 -translate-y-1/2 items-center justify-center rounded-full transition-colors"
           >
             <HugeiconsIcon
               icon={showPassword ? ViewOffIcon : ViewIcon}
@@ -95,19 +93,19 @@ function LoginForm() {
         </div>
 
         {/* Remember me / Forgot password */}
-        <div className="flex items-center justify-between gap-3">
-          <label className="flex cursor-pointer items-center gap-2 text-sm text-subtle-foreground select-none">
+        <div className="flex items-center justify-between gap-3 text-xs">
+          <label className="text-subtle-foreground flex cursor-pointer items-center gap-2 select-none">
             <input
               type="checkbox"
               name="remember"
-              className="size-5 cursor-pointer appearance-none rounded-md border border-border-strong bg-white transition-colors checked:border-primary checked:bg-primary checked:bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><polyline points=%2220 6 9 17 4 12%22/></svg>')] checked:bg-size-[14px] checked:bg-center checked:bg-no-repeat"
+              className="border-border-strong checked:border-primary checked:bg-primary checked:bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><polyline points=%2220 6 9 17 4 12%22/></svg>')] size-5 cursor-pointer appearance-none rounded-md border bg-white transition-colors checked:bg-size-[14px] checked:bg-center checked:bg-no-repeat"
             />
             مرا به خاطر بسپار
           </label>
 
           <Link
             href="#"
-            className="text-sm font-medium text-primary-600 underline decoration-primary-300 underline-offset-4 transition-colors hover:text-primary-700"
+            className="text-primary-600 decoration-primary-300 hover:text-primary-700 font-medium underline underline-offset-4 transition-colors"
           >
             رمز عبور را فراموش کرده‌ام؟
           </Link>
@@ -116,7 +114,7 @@ function LoginForm() {
         {/* Submit */}
         <Button
           type="submit"
-          className="h-14 w-full rounded-pill text-lg font-bold shadow-primary hover:bg-primary-hover"
+          className="rounded-pill shadow-primary hover:bg-primary-hover h-14 w-full text-lg font-bold"
         >
           ورود به سامانه
           <HugeiconsIcon
@@ -130,9 +128,9 @@ function LoginForm() {
 
       {/* Divider */}
       <div className="mt-6 flex items-center gap-3" aria-hidden="true">
-        <span className="h-px flex-1 bg-divider" />
-        <span className="text-sm text-subtle-foreground">یا</span>
-        <span className="h-px flex-1 bg-divider" />
+        <span className="bg-divider h-px flex-1" />
+        <span className="text-subtle-foreground text-sm">یا</span>
+        <span className="bg-divider h-px flex-1" />
       </div>
 
       {/* Signup */}
@@ -140,7 +138,7 @@ function LoginForm() {
         asChild
         variant="outline"
         className={cn(
-          "mt-6 h-14 w-full rounded-pill border-primary-300 text-base font-bold text-primary-600 hover:border-primary-400 hover:text-primary-700"
+          "rounded-pill border-primary-300 text-primary-600 hover:border-primary-400 hover:text-primary-700 mt-6 h-14 w-full text-base font-bold",
         )}
       >
         <Link href="/signup">

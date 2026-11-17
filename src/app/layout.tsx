@@ -3,7 +3,6 @@ import { fonts } from "@/constants/fonts";
 import "./globals.css";
 import { cn } from "cn";
 
-
 export const metadata: Metadata = {
   title: "سامانه خودمراقبتی بیمار سالمند مبتلا به سرطان",
   description:

@@ -16,28 +16,28 @@ export default function Logo({ variants = "default" }: Props) {
           priority
           className="h-auto w-28 object-contain drop-shadow-sm"
         />
-        <h1 className="mt-2 text-2xl font-bold leading-relaxed text-foreground-strong">
+        <h1 className="text-foreground-strong mt-2 text-2xl leading-relaxed font-bold">
           سامانه خودمراقبتی
           <br />
           <span className="text-primary-600">بیمار سالمند مبتلا به سرطان</span>
         </h1>
-        <div className="mt-2 h-1 w-10 rounded-pill bg-primary-600" />
-        <p className="mt-3 max-w-64 text-sm leading-relaxed text-subtle-foreground">
+        <div className="rounded-pill bg-primary-600 mt-2 h-1 w-10" />
+        <p className="text-subtle-foreground mt-3 max-w-64 text-sm leading-relaxed">
           همراهی هوشمند برای مدیریت بهتر سلامت و افزایش کیفیت زندگی
         </p>
       </>
     );
   return (
-    <div className="flex gap-x-4 items-center">
+    <div className="flex items-center gap-x-4">
       <Image
         src={URL_LOGO}
         alt="logo"
         width={130}
         height={120}
         priority
-        className="h-auto w-30 md:w-40 drop-shadow-sm"
+        className="h-auto w-30 drop-shadow-sm md:w-40"
       />
-      <h1 className="mt-2 text-lg md:text-2xl font-bold leading-relaxed text-foreground-strong">
+      <h1 className="text-foreground-strong mt-2 text-lg leading-relaxed font-bold md:text-2xl">
         سامانه خودمراقبتی
         <br />
         <span className="text-primary-600">بیمار سالمند مبتلا به سرطان</span>
