@@ -37,7 +37,7 @@ export default function Logo({ variants = "default" }: Props) {
         priority
         className="h-auto w-30 drop-shadow-sm md:w-40"
       />
-      <h1 className="text-foreground-strong mt-2 text-lg leading-relaxed font-bold md:text-2xl">
+      <h1 className="text-foreground-strong mt-2 text-lg leading-relaxed font-bold md:text-xl">
         سامانه خودمراقبتی
         <br />
         <span className="text-primary-600">بیمار سالمند مبتلا به سرطان</span>

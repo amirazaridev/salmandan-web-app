@@ -68,7 +68,7 @@ export function FeatureCarousel() {
         <CarouselContent className="ml-0! cursor-grab select-none active:cursor-grabbing">
           {features.map((feature) => (
             <CarouselItem key={feature.title} className="px-1 pl-0!">
-              <div className="rounded-card to-primary-100/30 relative isolate flex min-h-37.5 items-center gap-4 overflow-hidden border border-white/40 bg-linear-to-b from-white/55 via-white/30 px-5 py-5 backdrop-blur-2xl backdrop-saturate-200 will-change-transform backface-hidden">
+              <div className="rounded-card to-primary-50/30 relative flex min-h-37.5 items-center gap-4 overflow-hidden border border-white/40 bg-linear-to-b from-white/55 via-white/30 px-5 py-5 backdrop-blur-2xl backdrop-saturate-160 will-change-transform backface-hidden">
                 <div className="min-w-0 flex-1">
                   <h2 className="text-foreground-strong text-lg leading-snug font-bold">
                     {feature.title}
