@@ -8,10 +8,6 @@ import {
   UserIcon,
 } from "@hugeicons/core-free-icons";
 
-import {
-  authInputClassName,
-  authSubmitButtonClassName,
-} from "@/components/auth/form-styles";
 import SignupSteps from "@/components/auth/signup-steps";
 import { Button } from "@/components/ui/button";
 import { GlassCard } from "@/components/ui/glass-card";
@@ -68,7 +64,8 @@ function SignupForm() {
                 aria-label="کد ملی"
                 aria-describedby="signup-national-code-hint"
                 required
-                className={authInputClassName}
+                variant="textPrimary"
+                size="full"
               />
               <HugeiconsIcon
                 icon={CreditCardIcon}
@@ -94,7 +91,8 @@ function SignupForm() {
               placeholder="نام و نام خانوادگی"
               aria-label="نام و نام خانوادگی"
               required
-              className={authInputClassName}
+              variant="textPrimary"
+              size="full"
             />
             <HugeiconsIcon
               icon={UserIcon}
@@ -107,7 +105,7 @@ function SignupForm() {
           </div>
 
           {/* Submit */}
-          <Button type="submit" className={authSubmitButtonClassName}>
+          <Button type="submit" variant="primary" size="full" className="mt-2">
             <span className="w-full text-center">مرحله بعد</span>
             <HugeiconsIcon
               icon={ArrowLeft01Icon}
@@ -129,8 +127,9 @@ function SignupForm() {
         {/* Login */}
         <Button
           asChild
-          variant="outline"
-          className="rounded-pill border-primary-400/80 text-primary-700 hover:border-primary-500 hover:text-primary-800 mt-6 h-14 w-full gap-2.5 bg-white/20 text-base font-bold hover:bg-white/40"
+          variant="secondary"
+          size="full"
+          className="mt-6"
         >
           <Link href="/login">
             <HugeiconsIcon
