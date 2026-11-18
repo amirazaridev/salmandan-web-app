@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { fonts } from "@/constants/fonts";
+import { fonts } from "@/shared/constants/fonts";
 import "./globals.css";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib/utils";
 
 export const metadata: Metadata = {
   title: "سامانه خودمراقبتی بیمار سالمند مبتلا به سرطان",

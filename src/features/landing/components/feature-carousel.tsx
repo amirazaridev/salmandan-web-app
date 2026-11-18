@@ -7,14 +7,14 @@ import {
   ClipboardListIcon,
   PillIcon,
 } from "@hugeicons/core-free-icons";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib/utils";
 
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   type CarouselApi,
-} from "@/components/ui/carousel";
+} from "@/shared/ui/carousel";
 
 const features = [
   {

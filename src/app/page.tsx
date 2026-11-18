@@ -1,12 +1,12 @@
 import Image from "next/image";
 
-import { FeatureCarousel } from "@/components/landing/feature-carousel";
-import { Button } from "@/components/ui/button";
+import { FeatureCarousel } from "@/features/landing/components/feature-carousel";
+import { Button } from "@/shared/ui/button";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
 import Link from "next/link";
-import Logo from "@/components/ui/logo";
-import Container from "@/components/ui/container";
+import Logo from "@/shared/ui/logo";
+import Container from "@/shared/ui/container";
 
 export default function LandingPage() {
   return (

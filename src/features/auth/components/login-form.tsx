@@ -11,9 +11,9 @@ import {
   ViewOffIcon,
 } from "@hugeicons/core-free-icons";
 
-import { Button } from "@/components/ui/button";
-import { GlassCard } from "@/components/ui/glass-card";
-import { Input, passwordPrimaryClassName } from "@/components/ui/input";
+import { Button } from "@/shared/ui/button";
+import { GlassCard } from "@/shared/ui/glass-card";
+import { Input, passwordPrimaryClassName } from "@/shared/ui/input";
 import { useState } from "react";
 
 function LoginForm() {

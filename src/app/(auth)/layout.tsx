@@ -1,7 +1,7 @@
 import Image from "next/image";
 
-import { HeartbeatIllustration } from "@/components/auth/login-illustrations";
-import Logo from "@/components/ui/logo";
+import { HeartbeatIllustration } from "@/features/auth/components/login-illustrations";
+import Logo from "@/shared/ui/logo";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { HeartPulseIcon } from "@hugeicons/core-free-icons";
 

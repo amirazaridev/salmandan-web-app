@@ -8,10 +8,10 @@ import {
   UserIcon,
 } from "@hugeicons/core-free-icons";
 
-import SignupSteps from "@/components/auth/signup-steps";
-import { Button } from "@/components/ui/button";
-import { GlassCard } from "@/components/ui/glass-card";
-import { Input } from "@/components/ui/input";
+import SignupSteps from "@/features/auth/components/signup-steps";
+import { Button } from "@/shared/ui/button";
+import { GlassCard } from "@/shared/ui/glass-card";
+import { Input } from "@/shared/ui/input";
 
 const iconClassName =
   "pointer-events-none absolute start-4.5 top-1/2 -translate-y-1/2";
