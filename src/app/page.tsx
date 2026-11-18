@@ -31,10 +31,7 @@ export default function LandingPage() {
       <FeatureCarousel />
 
       <Link href="/login" className="mb-6 px-7">
-        <Button
-          size="lg"
-          className="rounded-pill from-primary-600 to-primary-400 text-foreground-inverse shadow-primary hover:from-primary-700 hover:to-primary-500 h-16 w-full gap-3 bg-linear-to-l text-lg font-bold"
-        >
+        <Button variant="primary" size="full">
           شروع کنید
           <HugeiconsIcon
             className="size-5.5"
