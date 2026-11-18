@@ -13,11 +13,8 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { GlassCard } from "@/components/ui/glass-card";
-import { Input } from "@/components/ui/input";
+import { Input, passwordPrimaryClassName } from "@/components/ui/input";
 import { useState } from "react";
-
-const inputClassName =
-  "h-14 rounded-4xl border-white/80 bg-white/65 ps-14 pe-5 text-base shadow-[inset_0_1px_3px_rgba(30,64,175,0.06)] placeholder:font-medium placeholder:text-foreground-strong/45 focus-visible:border-primary-300 focus-visible:ring-primary-500/15";
 
 function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -54,7 +51,8 @@ function LoginForm() {
               autoComplete="username"
               placeholder="کد ملی"
               required
-              className={inputClassName}
+              variant="textPrimary"
+              size="full"
             />
             <HugeiconsIcon
               icon={CreditCardIcon}
@@ -77,7 +75,8 @@ function LoginForm() {
               autoComplete="current-password"
               placeholder="رمز عبور"
               required
-              className={`${inputClassName} pe-14`}
+              variant="passwordPrimary"
+              size="full"
             />
             <HugeiconsIcon
               icon={LockPasswordIcon}
@@ -92,7 +91,7 @@ function LoginForm() {
               aria-label={
                 showPassword ? "مخفی کردن رمز عبور" : "نمایش رمز عبور"
               }
-              className="text-primary-600/70 hover:text-primary-700 absolute end-3 top-1/2 inline-flex size-9 -translate-y-1/2 items-center justify-center rounded-full transition-colors hover:bg-white/60"
+              className={passwordPrimaryClassName}
             >
               <HugeiconsIcon
                 icon={showPassword ? ViewIcon : ViewOffIcon}
@@ -133,15 +132,12 @@ function LoginForm() {
               href="#"
               className="text-primary-700 decoration-primary-300 hover:text-primary-800 text-sm font-medium underline underline-offset-4 transition-colors"
             >
-              رمز عبور را فراموش کرده‌ام؟
+              رمز عبور را فراموش کردهام؟
             </Link>
           </div>
 
           {/* Submit */}
-          <Button
-            type="submit"
-            className="rounded-pill from-primary-500 via-primary-600 to-primary-700 shadow-primary hover:from-primary-600 hover:via-primary-700 hover:to-primary-800 relative mt-2 h-14 w-full border-0 bg-linear-to-b text-lg font-bold text-white transition-all active:translate-y-px"
-          >
+          <Button type="submit" variant="primary" size="full" className="mt-2">
             <span className="w-full text-center">ورود به سامانه</span>
             <HugeiconsIcon
               icon={LogInIcon}
@@ -162,8 +158,9 @@ function LoginForm() {
         {/* Signup */}
         <Button
           asChild
-          variant="outline"
-          className="rounded-pill border-primary-400/80 text-primary-700 hover:border-primary-500 hover:text-primary-800 mt-6 h-14 w-full gap-2.5 bg-white/20 text-base font-bold hover:bg-white/40"
+          variant="secondary"
+          size="full"
+          className="mt-6"
         >
           <Link href="/signup">
             <HugeiconsIcon icon={UserPlusIcon} size={24} strokeWidth={2} />
