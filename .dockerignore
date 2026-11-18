@@ -1,0 +1,15 @@
+.git
+.gitignore
+next-env.d.ts
+node_modules
+.npm
+.next
+out
+build
+coverage
+*.log
+npm-debug.log*
+.env
+.env.*
+!.env.example
+.DS_Store
