@@ -1,4 +1,4 @@
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 
 const steps = [
   { step: 1, label: "اطلاعات پایه" },
