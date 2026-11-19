@@ -7,7 +7,7 @@ export default function LoginPage() {
       <Image
         width={200}
         height={100}
-        className="z-10 -mb-15 w-40 md:w-50"
+        className="z-10 -mb-15 w-40 h-auto md:w-50"
         alt="shield elderly"
         src="/images/shield-elderly.png"
       />
