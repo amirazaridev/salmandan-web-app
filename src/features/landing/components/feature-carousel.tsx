@@ -51,7 +51,7 @@ function FeatureCard({
   return (
     <div
       className={cn(
-        "rounded-card to-primary-50/30 relative flex min-h-37.5 items-center gap-4 overflow-hidden border border-white/40 bg-linear-to-b from-white/55 via-white/40 px-5 py-5 backdrop-blur-2xl backdrop-saturate-160 will-change-transform backface-hidden",
+        "rounded-card relative flex min-h-37.5 items-center gap-4 overflow-hidden border border-white/70 bg-linear-to-b from-white/85 via-white/70 to-primary-50/50 px-5 py-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-1px_0_rgba(147,197,253,0.45)] backdrop-blur-xl backdrop-saturate-150 will-change-transform backface-hidden",
         "transition duration-300 ease-standard",
         className,
       )}
@@ -60,13 +60,13 @@ function FeatureCard({
         <h2 className="text-foreground-strong text-lg leading-snug font-bold md:text-xl">
           {feature.title}
         </h2>
-        <p className="text-foreground-strong/70 mt-2 max-w-50 text-xs leading-relaxed md:max-w-none md:text-sm">
+        <p className="text-foreground-strong/75 mt-2 max-w-50 text-xs leading-relaxed md:max-w-none md:text-sm">
           {feature.description}
         </p>
       </div>
 
-      <div className="text-primary-500 bg-primary-50/30 relative flex shrink-0 items-center justify-center rounded-2xl p-2 shadow-xs md:rounded-3xl md:p-3">
-        <HugeiconsIcon icon={feature.icon} className="size-20 md:size-14" />
+      <div className="text-primary-500 bg-primary-50/50 relative flex shrink-0 items-center justify-center rounded-2xl p-2 ring-1 ring-white/70 shadow-xs md:rounded-3xl md:p-3">
+        <HugeiconsIcon icon={feature.icon} className="size-12 md:size-14" />
       </div>
     </div>
   );
@@ -90,7 +90,7 @@ export function FeatureCarousel() {
   }, [api]);
 
   return (
-    <div dir="rtl" className="relative z-20 -mt-2 pb-5 lg:mt-0 lg:pb-0">
+    <div dir="rtl" className="relative z-20 pb-2 sm:pb-10 lg:mt-0 lg:pb-0">
       {/* Mobile & tablet */}
       <div className="lg:hidden">
         <Carousel
@@ -102,11 +102,13 @@ export function FeatureCarousel() {
             watchDrag: true,
             align: "start",
           }}
-          className="w-full overflow-hidden"
+          tabIndex={0}
+          aria-label="قابلیت‌های سامانه خودمراقبتی"
+          className="w-full rounded-card focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:outline-none"
         >
-          <CarouselContent className="ml-0! cursor-grab select-none active:cursor-grabbing">
+          <CarouselContent className="ml-0! cursor-grab touch-pan-y select-none active:cursor-grabbing">
             {features.map((feature) => (
-              <CarouselItem key={feature.title} className="px-1 pl-0!">
+              <CarouselItem key={feature.title} className="p-0!">
                 <FeatureCard
                   feature={feature}
                   className="md:mx-auto md:max-w-2xl"
@@ -116,7 +118,7 @@ export function FeatureCarousel() {
           </CarouselContent>
         </Carousel>
 
-        <div className="mt-6 flex items-center justify-center gap-2">
+        <div className="mt-1 flex items-center justify-center gap-1.5">
           {features.map((feature, index) => (
             <button
               key={feature.title}
@@ -124,15 +126,23 @@ export function FeatureCarousel() {
               aria-label={`نمایش اسلاید ${index + 1}: ${feature.title}`}
               aria-current={index === current}
               onClick={() => api?.scrollTo(index)}
-              className={cn(
-                "rounded-pill ease-standard h-2 transition-all duration-300",
-                index === current
-                  ? "bg-primary-600 w-6"
-                  : "bg-primary-200 hover:bg-primary-300 w-2",
-              )}
-            />
+              className="group flex h-9 min-w-9 items-center justify-center rounded-pill focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:outline-none"
+            >
+              <span
+                className={cn(
+                  "block h-2 rounded-pill transition-all duration-300 ease-standard",
+                  index === current
+                    ? "bg-primary-600 w-6"
+                    : "bg-primary-200 group-hover:bg-primary-300 w-2",
+                )}
+              />
+            </button>
           ))}
         </div>
+
+        <span className="sr-only" aria-live="polite">
+          اسلاید {current + 1} از {features.length}: {features[current]?.title}
+        </span>
       </div>
 
       {/* Desktop */}
