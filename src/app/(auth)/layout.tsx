@@ -1,14 +1,11 @@
 import Image from "next/image";
 
-import { HeartbeatIllustration } from "@/features/auth/components/login-illustrations";
 import Logo from "@/shared/ui/logo";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { HeartPulseIcon } from "@hugeicons/core-free-icons";
 
 
 export default function AuthLayout({ children }: LayoutProps<"/">) {
   return (
-    <div className="relative isolate flex min-h-dvh flex-col items-center justify-center overflow-hidden px-4 pt-5 pb-12 md:py-4">
+    <div className="relative flex min-h-dvh flex-col items-center justify-center px-4 pt-5 pb-20 md:py-4">
 
       {/* Background */}
       <Image

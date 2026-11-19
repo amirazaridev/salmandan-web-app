@@ -25,7 +25,11 @@ import {
   FormMessage,
 } from "@/shared/ui/form";
 import { GlassCard } from "@/shared/ui/glass-card";
-import { Input } from "@/shared/ui/input";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/shared/ui/input-group";
 
 const signupSchema = z.object({
   nationalCode: z
@@ -36,9 +40,6 @@ const signupSchema = z.object({
 });
 
 type SignupValues = z.infer<typeof signupSchema>;
-
-const iconClassName =
-  "pointer-events-none absolute start-4.5 top-1/2 -translate-y-1/2";
 
 const hintClassName =
   "text-foreground-strong/65 mt-2 pe-1 text-xs leading-relaxed";
@@ -59,7 +60,6 @@ function SignupForm() {
 
   return (
     <div className="relative mt-10 w-full max-w-md">
-      {/* floating people badge above the card */}
       <div
         aria-hidden="true"
         className="text-primary-500 absolute -top-9 left-1/2 z-10 flex size-18 -translate-x-1/2 items-center justify-center rounded-3xl border border-white/70 bg-white/55 shadow-sm backdrop-blur-xl"
@@ -69,12 +69,12 @@ function SignupForm() {
 
       <GlassCard
         glass="soft"
-        className="relative rounded-[2.5rem] px-5 pt-16 pb-7 shadow-xl sm:px-8 sm:pt-18 sm:pb-8"
+        className="relative rounded-[2.5rem] px-5 pt-13 pb-7 shadow-xl sm:px-8 sm:pt-18 sm:pb-8"
       >
         <SignupSteps activeStep={1} />
 
         {/* Header */}
-        <div className="mt-8 text-center">
+        <div className="mt-4 text-center">
           <h2 className="text-primary-800 text-2xl leading-tight font-bold sm:text-3xl">
             اطلاعات اولیه را وارد کنید
           </h2>
@@ -97,29 +97,23 @@ function SignupForm() {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="sr-only">کد ملی</FormLabel>
-                  <div className="relative">
+                  <InputGroup variant="primary">
+                    <InputGroupAddon align="inline-start">
+                      <HugeiconsIcon icon={CreditCardIcon} className="size-5" />
+                    </InputGroupAddon>
                     <FormControl>
-                      <Input
+                      <InputGroupInput
                         {...field}
+                        variant="primary"
                         type="text"
                         inputMode="numeric"
                         autoComplete="username"
                         maxLength={10}
                         placeholder="کد ملی"
-                        variant="textPrimary"
-                        size="full"
                       />
                     </FormControl>
-                    <HugeiconsIcon
-                      icon={CreditCardIcon}
-                      size={26}
-                      color="var(--color-primary-500)"
-                      strokeWidth={1.7}
-                      aria-hidden="true"
-                      className={iconClassName}
-                    />
-                  </div>
-                  <FormDescription className={hintClassName}>
+                  </InputGroup>
+                  <FormDescription className="text-foreground-strong/65 mt-2 pe-1 text-xs leading-relaxed">
                     کد ملی شما شامل ۱۰ رقم است.
                   </FormDescription>
                   <FormMessage />
@@ -134,26 +128,20 @@ function SignupForm() {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="sr-only">نام و نام خانوادگی</FormLabel>
-                  <div className="relative">
+                  <InputGroup variant="primary">
+                    <InputGroupAddon align="inline-start">
+                      <HugeiconsIcon icon={UserIcon} className="size-5" />
+                    </InputGroupAddon>
                     <FormControl>
-                      <Input
+                      <InputGroupInput
                         {...field}
+                        variant="primary"
                         type="text"
                         autoComplete="name"
                         placeholder="نام و نام خانوادگی"
-                        variant="textPrimary"
-                        size="full"
                       />
                     </FormControl>
-                    <HugeiconsIcon
-                      icon={UserIcon}
-                      size={26}
-                      color="var(--color-primary-500)"
-                      strokeWidth={1.9}
-                      aria-hidden="true"
-                      className={iconClassName}
-                    />
-                  </div>
+                  </InputGroup>
                   <FormMessage />
                 </FormItem>
               )}
@@ -179,14 +167,14 @@ function SignupForm() {
         </Form>
 
         {/* Divider */}
-        <div className="mt-6 flex items-center gap-3" aria-hidden="true">
+        <div className="mt-4 flex items-center gap-3" aria-hidden="true">
           <span className="bg-primary-200/90 h-px flex-1" />
           <span className="text-foreground-strong/55 text-sm">یا</span>
           <span className="bg-primary-200/90 h-px flex-1" />
         </div>
 
         {/* Login */}
-        <Button asChild variant="secondary" size="full" className="mt-6">
+        <Button asChild variant="secondary" size="full" className="mt-4">
           <Link href="/login">
             <HugeiconsIcon
               icon={LogInIcon}

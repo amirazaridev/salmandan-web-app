@@ -6,11 +6,6 @@ const steps = [
   { step: 3, label: "تکمیل اطلاعات" },
 ] as const;
 
-const persianDigits = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
-
-function toPersianNumber(value: number) {
-  return String(value).replace(/\d/g, (digit) => persianDigits[Number(digit)]);
-}
 
 type Props = {
   activeStep?: number;
@@ -23,9 +18,9 @@ export default function SignupSteps({ activeStep = 1 }: Props) {
         <p className="rounded-pill border-primary-200/60 text-primary-700/85 border bg-white/45 px-3 py-1 text-xs font-bold">
           مرحله{" "}
           <span className="text-primary-800">
-            {toPersianNumber(activeStep)}
+            {activeStep}
           </span>{" "}
-          از {toPersianNumber(steps.length)}
+          از {steps.length}
         </p>
       </div>
 
@@ -57,7 +52,7 @@ export default function SignupSteps({ activeStep = 1 }: Props) {
                       : "bg-primary-200/70 text-primary-700 border-white/80",
                   )}
                 >
-                  {toPersianNumber(step)}
+                  {step}
                 </span>
                 <span
                   className={cn(
