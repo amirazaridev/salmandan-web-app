@@ -8,7 +8,5 @@ export default function Container({
   className: string;
   children: ReactNode;
 }) {
-  return (
-    <div className={cn(className, "max-w-lg rounded-2xl")}>{children}</div>
-  );
+  return <div className={cn("mx-auto w-full", className)}>{children}</div>;
 }
