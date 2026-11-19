@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
@@ -7,11 +9,33 @@ import {
   UserGroupIcon,
   UserIcon,
 } from "@hugeicons/core-free-icons";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
 
 import SignupSteps from "@/features/auth/components/signup-steps";
 import { Button } from "@/shared/ui/button";
+import {
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/shared/ui/form";
 import { GlassCard } from "@/shared/ui/glass-card";
 import { Input } from "@/shared/ui/input";
+
+const signupSchema = z.object({
+  nationalCode: z
+    .string()
+    .min(1, "کد ملی را وارد کنید.")
+    .regex(/^\d{10}$/, "کد ملی باید ۱۰ رقم باشد."),
+  fullName: z.string().min(1, "نام و نام خانوادگی را وارد کنید."),
+});
+
+type SignupValues = z.infer<typeof signupSchema>;
 
 const iconClassName =
   "pointer-events-none absolute start-4.5 top-1/2 -translate-y-1/2";
@@ -20,6 +44,19 @@ const hintClassName =
   "text-foreground-strong/65 mt-2 pe-1 text-xs leading-relaxed";
 
 function SignupForm() {
+  const form = useForm<SignupValues>({
+    resolver: zodResolver(signupSchema),
+    defaultValues: {
+      nationalCode: "",
+      fullName: "",
+    },
+  });
+
+  function onSubmit(values: SignupValues) {
+    // TODO: store the details and move to the next signup step.
+    void values;
+  }
+
   return (
     <div className="relative mt-10 w-full max-w-md">
       {/* floating people badge above the card */}
@@ -47,75 +84,99 @@ function SignupForm() {
         </div>
 
         {/* Form */}
-        <form className="mt-7 space-y-4" action="#">
-          {/* National code */}
-          <div>
-            <div className="relative">
-              <Input
-                id="signup-national-code"
-                name="nationalCode"
-                type="text"
-                inputMode="numeric"
-                autoComplete="username"
-                maxLength={10}
-                pattern="[0-9]{10}"
-                title="کد ملی باید ۱۰ رقم باشد"
-                placeholder="کد ملی"
-                aria-label="کد ملی"
-                aria-describedby="signup-national-code-hint"
-                required
-                variant="textPrimary"
-                size="full"
-              />
-              <HugeiconsIcon
-                icon={CreditCardIcon}
-                size={26}
-                color="var(--color-primary-500)"
-                strokeWidth={1.7}
-                aria-hidden="true"
-                className={iconClassName}
-              />
-            </div>
-            <p id="signup-national-code-hint" className={hintClassName}>
-              کد ملی شما شامل ۱۰ رقم است.
-            </p>
-          </div>
+        <Form {...form}>
+          <form
+            onSubmit={form.handleSubmit(onSubmit)}
+            className="mt-7 space-y-4"
+            noValidate
+          >
+            {/* National code */}
+            <FormField
+              control={form.control}
+              name="nationalCode"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="sr-only">کد ملی</FormLabel>
+                  <div className="relative">
+                    <FormControl>
+                      <Input
+                        {...field}
+                        type="text"
+                        inputMode="numeric"
+                        autoComplete="username"
+                        maxLength={10}
+                        placeholder="کد ملی"
+                        variant="textPrimary"
+                        size="full"
+                      />
+                    </FormControl>
+                    <HugeiconsIcon
+                      icon={CreditCardIcon}
+                      size={26}
+                      color="var(--color-primary-500)"
+                      strokeWidth={1.7}
+                      aria-hidden="true"
+                      className={iconClassName}
+                    />
+                  </div>
+                  <FormDescription className={hintClassName}>
+                    کد ملی شما شامل ۱۰ رقم است.
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-          {/* Full name */}
-          <div className="relative">
-            <Input
-              id="signup-full-name"
+            {/* Full name */}
+            <FormField
+              control={form.control}
               name="fullName"
-              type="text"
-              autoComplete="name"
-              placeholder="نام و نام خانوادگی"
-              aria-label="نام و نام خانوادگی"
-              required
-              variant="textPrimary"
-              size="full"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="sr-only">نام و نام خانوادگی</FormLabel>
+                  <div className="relative">
+                    <FormControl>
+                      <Input
+                        {...field}
+                        type="text"
+                        autoComplete="name"
+                        placeholder="نام و نام خانوادگی"
+                        variant="textPrimary"
+                        size="full"
+                      />
+                    </FormControl>
+                    <HugeiconsIcon
+                      icon={UserIcon}
+                      size={26}
+                      color="var(--color-primary-500)"
+                      strokeWidth={1.9}
+                      aria-hidden="true"
+                      className={iconClassName}
+                    />
+                  </div>
+                  <FormMessage />
+                </FormItem>
+              )}
             />
-            <HugeiconsIcon
-              icon={UserIcon}
-              size={26}
-              color="var(--color-primary-500)"
-              strokeWidth={1.9}
-              aria-hidden="true"
-              className={iconClassName}
-            />
-          </div>
 
-          {/* Submit */}
-          <Button type="submit" variant="primary" size="full" className="mt-2">
-            <span className="w-full text-center">مرحله بعد</span>
-            <HugeiconsIcon
-              icon={ArrowLeft01Icon}
-              size={30}
-              strokeWidth={1.9}
-              aria-hidden="true"
-              className="absolute end-6 top-1/2 -translate-y-1/2"
-            />
-          </Button>
-        </form>
+            {/* Submit */}
+            <Button
+              type="submit"
+              variant="primary"
+              size="full"
+              className="mt-2"
+            >
+              <span className="w-full text-center">مرحله بعد</span>
+              <HugeiconsIcon
+                icon={ArrowLeft01Icon}
+                size={30}
+                strokeWidth={1.9}
+                aria-hidden="true"
+                className="absolute end-6 top-1/2 -translate-y-1/2"
+              />
+            </Button>
+          </form>
+        </Form>
 
         {/* Divider */}
         <div className="mt-6 flex items-center gap-3" aria-hidden="true">
@@ -125,12 +186,7 @@ function SignupForm() {
         </div>
 
         {/* Login */}
-        <Button
-          asChild
-          variant="secondary"
-          size="full"
-          className="mt-6"
-        >
+        <Button asChild variant="secondary" size="full" className="mt-6">
           <Link href="/login">
             <HugeiconsIcon
               icon={LogInIcon}
