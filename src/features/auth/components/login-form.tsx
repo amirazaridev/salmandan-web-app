@@ -4,18 +4,15 @@ import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   CreditCardIcon,
-  LockPasswordIcon,
   LogInIcon,
   UserPlusIcon,
-  ViewIcon,
-  ViewOffIcon,
 } from "@hugeicons/core-free-icons";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
 import { Button } from "@/shared/ui/button";
+import { Checkbox } from "@/shared/ui/checkbox";
 import {
   Form,
   FormControl,
@@ -25,7 +22,12 @@ import {
   FormMessage,
 } from "@/shared/ui/form";
 import { GlassCard } from "@/shared/ui/glass-card";
-import { Input, passwordPrimaryClassName } from "@/shared/ui/input";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/shared/ui/input-group";
+import { PasswordInput } from "@/shared/ui/password-input";
 
 const loginSchema = z.object({
   nationalCode: z
@@ -39,8 +41,6 @@ const loginSchema = z.object({
 type LoginValues = z.infer<typeof loginSchema>;
 
 function LoginForm() {
-  const [showPassword, setShowPassword] = useState(false);
-
   const form = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
@@ -86,26 +86,21 @@ function LoginForm() {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="sr-only">کد ملی</FormLabel>
-                  <div className="relative">
+                  <InputGroup variant="primary">
+                    <InputGroupAddon align="inline-start">
+                      <HugeiconsIcon icon={CreditCardIcon} className="size-5" />
+                    </InputGroupAddon>
                     <FormControl>
-                      <Input
+                      <InputGroupInput
                         {...field}
+                        variant="primary"
                         type="text"
                         inputMode="numeric"
                         autoComplete="username"
                         placeholder="کد ملی"
-                        variant="textPrimary"
-                        size="full"
                       />
                     </FormControl>
-                    <HugeiconsIcon
-                      icon={CreditCardIcon}
-                      size={26}
-                      color="var(--color-primary-500)"
-                      strokeWidth={1.7}
-                      className="pointer-events-none absolute inset-s-4.5 top-1/2 -translate-y-1/2"
-                    />
-                  </div>
+                  </InputGroup>
                   <FormMessage />
                 </FormItem>
               )}
@@ -118,39 +113,13 @@ function LoginForm() {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="sr-only">رمز عبور</FormLabel>
-                  <div className="relative">
-                    <FormControl>
-                      <Input
-                        {...field}
-                        type={showPassword ? "text" : "password"}
-                        autoComplete="current-password"
-                        placeholder="رمز عبور"
-                        variant="passwordPrimary"
-                        size="full"
-                      />
-                    </FormControl>
-                    <HugeiconsIcon
-                      icon={LockPasswordIcon}
-                      size={26}
-                      color="var(--color-primary-500)"
-                      strokeWidth={1.7}
-                      className="pointer-events-none absolute inset-s-4.5 top-1/2 -translate-y-1/2"
+                  <FormControl>
+                    <PasswordInput
+                      {...field}
+                      autoComplete="current-password"
+                      placeholder="رمز عبور"
                     />
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword((prev) => !prev)}
-                      aria-label={
-                        showPassword ? "مخفی کردن رمز عبور" : "نمایش رمز عبور"
-                      }
-                      className={passwordPrimaryClassName}
-                    >
-                      <HugeiconsIcon
-                        icon={showPassword ? ViewIcon : ViewOffIcon}
-                        size={22}
-                        strokeWidth={1.8}
-                      />
-                    </button>
-                  </div>
+                  </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
@@ -162,44 +131,28 @@ function LoginForm() {
               name="remember"
               render={({ field }) => (
                 <FormItem className="flex items-center justify-between gap-3 space-y-0 pt-1">
-                  <label className="text-foreground-strong/75 flex cursor-pointer items-center gap-2.5 text-xs font-medium select-none">
-                    <span className="relative inline-flex">
-                      <FormControl>
-                        <input
-                          type="checkbox"
-                          ref={field.ref}
-                          name={field.name}
-                          checked={field.value}
-                          onBlur={field.onBlur}
-                          onChange={(event) =>
-                            field.onChange(event.target.checked)
-                          }
-                          className="peer border-primary-300 checked:border-primary checked:bg-primary size-6 cursor-pointer appearance-none rounded-full border-2 bg-white/40 transition-colors"
-                        />
-                      </FormControl>
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 m-auto size-3.5 text-white opacity-0 transition-opacity peer-checked:opacity-100"
-                      >
-                        <path
-                          d="M20 6 9 17l-5-5"
-                          stroke="currentColor"
-                          strokeWidth="3"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </span>
-                    مرا به خاطر بسپار
-                  </label>
+                  <div className="flex items-center gap-2.5">
+                    <FormControl>
+                      <Checkbox
+                        ref={field.ref}
+                        name={field.name}
+                        checked={field.value}
+                        onBlur={field.onBlur}
+                        onCheckedChange={(checked) =>
+                          field.onChange(checked === true)
+                        }
+                      />
+                    </FormControl>
+                    <FormLabel className="text-foreground-strong/75 cursor-pointer text-xs font-medium select-none">
+                      مرا به خاطر بسپار
+                    </FormLabel>
+                  </div>
 
                   <Link
                     href="#"
-                    className="text-primary-700 decoration-primary-300 hover:text-primary-800 text-sm font-medium underline underline-offset-4 transition-colors"
+                    className="text-primary-700 hover:text-primary-800 text-xs font-medium transition-colors"
                   >
-                    رمز عبور را فراموش کردهام؟
+                    رمز عبور را فراموش کرده ام؟
                   </Link>
                 </FormItem>
               )}
@@ -224,14 +177,14 @@ function LoginForm() {
         </Form>
 
         {/* Divider */}
-        <div className="mt-6 flex items-center gap-3" aria-hidden="true">
+        <div className="mt-4 flex items-center gap-3" aria-hidden="true">
           <span className="bg-primary-200/90 h-px flex-1" />
           <span className="text-foreground-strong/55 text-sm">یا</span>
           <span className="bg-primary-200/90 h-px flex-1" />
         </div>
 
         {/* Signup */}
-        <Button asChild variant="secondary" size="full" className="mt-6">
+        <Button asChild variant="secondary" size="full" className="mt-4">
           <Link href="/signup">
             <HugeiconsIcon icon={UserPlusIcon} size={24} strokeWidth={2} />
             ثبت نام در سامانه
