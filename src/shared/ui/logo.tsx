@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 type Props = { variants?: "default" | "landing" };
 
@@ -28,20 +29,20 @@ export default function Logo({ variants = "default" }: Props) {
       </>
     );
   return (
-    <div className="flex items-center gap-x-2">
+    <Link href="/" className="flex items-center gap-x-2">
       <Image
         src={URL_LOGO}
         alt="logo"
         width={130}
         height={120}
         priority
-        className="h-auto w-28 drop-shadow-sm md:w-40"
+        className="h-auto w-25 drop-shadow-sm md:w-40"
       />
-      <h1 className="text-foreground-strong mt-2 text-lg leading-relaxed font-bold md:text-xl">
+      <h1 className="text-foreground-strong text-md leading-relaxed font-bold md:text-xl">
         سامانه خودمراقبتی
         <br />
         <span className="text-primary-600">بیمار سالمند مبتلا به سرطان</span>
       </h1>
-    </div>
+    </Link>
   );
 }
