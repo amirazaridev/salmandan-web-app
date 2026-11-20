@@ -1,0 +1,47 @@
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Notification03Icon } from "@hugeicons/core-free-icons";
+
+import { Avatar, AvatarFallback } from "@/shared/ui/avatar";
+import { Badge } from "@/shared/ui/badge";
+import { dashboardUser } from "@/features/overview/data/home-data";
+
+export function HomeHeader() {
+  return (
+    <header className="flex items-center justify-between gap-3 px-1 pt-2">
+      <div className="xs:gap-3 flex min-w-0 items-center gap-2.5">
+        <Avatar
+          size="lg"
+          className="xs:size-12 size-11 shadow-md ring-2 ring-white/70 after:hidden"
+        >
+          <AvatarFallback className="from-primary-400 to-primary-700 bg-linear-to-br text-lg font-bold text-white">
+            {dashboardUser.fallback}
+          </AvatarFallback>
+        </Avatar>
+
+        <div className="min-w-0">
+          <h1 className="text-foreground-strong xs:text-xl truncate text-lg font-bold">
+            {dashboardUser.greeting}
+          </h1>
+          <p className="text-primary-700/75 xs:text-xs mt-0.5 line-clamp-2 text-[0.7rem] leading-relaxed">
+            به سامانه خودمراقبتی سالمندان خوش آمدید
+          </p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        aria-label={`اعلان‌ها، ${dashboardUser.notifications} اعلان خوانده نشده`}
+        className="to-primary-100/50 text-primary-700 xs:size-12 relative flex size-11 shrink-0 items-center justify-center rounded-full border border-white/60 bg-linear-to-b from-white/70 shadow-sm backdrop-blur-xl transition-transform duration-300 active:scale-95"
+      >
+        <HugeiconsIcon
+          icon={Notification03Icon}
+          className="size-6"
+          strokeWidth={1.8}
+        />
+        <Badge className="bg-danger ring-background absolute -top-1 -right-1 size-5 justify-center rounded-full p-0 text-[0.68rem] font-bold text-white ring-2">
+          {dashboardUser.notifications}
+        </Badge>
+      </button>
+    </header>
+  );
+}
