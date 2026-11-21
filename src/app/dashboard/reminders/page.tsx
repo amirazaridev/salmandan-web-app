@@ -1,18 +1,23 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Notification03Icon } from "@hugeicons/core-free-icons";
 
-import { ComingSoon } from "@/features/overview/components/coming-soon";
+import { RemindersPlanner } from "@/features/reminders/components/reminders-planner";
 
 export const metadata: Metadata = {
-  title: "یادآوری‌ها | سامانه خودمراقبتی",
+  title: "برنامه من | سامانه خودمراقبتی",
+  description: "یادآوریهای روزانه دارو، فعالیت و تغذیه",
 };
 
 export default function RemindersPage() {
   return (
-    <ComingSoon
-      title="یادآوری‌ها"
-      description="زمان‌بندی مصرف داروها و یادآوری‌های درمانی"
-      icon={Notification03Icon}
-    />
+    <Suspense
+      fallback={
+        <div className="text-subtle-foreground flex min-h-dvh items-center justify-center px-4 text-sm">
+          در حال بارگذاری برنامه…
+        </div>
+      }
+    >
+      <RemindersPlanner />
+    </Suspense>
   );
 }
