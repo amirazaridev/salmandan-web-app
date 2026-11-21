@@ -39,6 +39,9 @@
   --color-purple-soft: #f1eaff;
 }
 @layer base {
+  button {
+    @apply cursor-pointer;
+  }
   body {
     @apply min-h-screen;
 

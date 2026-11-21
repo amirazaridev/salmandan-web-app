@@ -1,18 +1,12 @@
 import type { Metadata } from "next";
-import { Pulse01Icon } from "@hugeicons/core-free-icons";
 
-import { ComingSoon } from "@/features/overview/components/coming-soon";
+import { SymptomsFlow } from "@/features/symptoms/components/symptoms-flow";
 
 export const metadata: Metadata = {
-  title: "علائم | سامانه خودمراقبتی",
+  title: "حال امروز | سامانه خودمراقبتی",
+  description: "ثبت وضعیت و علائم روزانه بهصورت ساده و گامبهگام",
 };
 
 export default function SymptomsPage() {
-  return (
-    <ComingSoon
-      title="علائم"
-      description="ثبت و پیگیری روزانه علائم بیماری"
-      icon={Pulse01Icon}
-    />
-  );
+  return <SymptomsFlow />;
 }

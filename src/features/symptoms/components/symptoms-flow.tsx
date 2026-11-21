@@ -1,0 +1,150 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  ArrowLeft01Icon,
+  ArrowRight01Icon,
+} from "@hugeicons/core-free-icons";
+
+import { Button } from "@/shared/ui/button";
+import { HomeHeader } from "@/features/overview/components/home-header";
+import {
+  baseQuestions,
+  buildSteps,
+  followUpIdsByBase,
+  isSafetyAnswer,
+  type AnswerValue,
+  type Answers,
+} from "@/features/symptoms/data/questions";
+import { QuestionStep } from "@/features/symptoms/components/question-step";
+import { SafetyNotice } from "@/features/symptoms/components/safety-notice";
+import {
+  SuccessScreen,
+  SummaryScreen,
+} from "@/features/symptoms/components/summary-screen";
+
+type Phase = "questions" | "summary" | "done";
+
+export function SymptomsFlow() {
+  const [answers, setAnswers] = useState<Answers>({});
+  const [currentId, setCurrentId] = useState<string>(baseQuestions[0].id);
+  const [phase, setPhase] = useState<Phase>("questions");
+
+  const steps = useMemo(() => buildSteps(answers), [answers]);
+  const foundIndex = steps.findIndex((step) => step.id === currentId);
+  const index = foundIndex === -1 ? 0 : foundIndex;
+  const current = steps[index];
+  const progress = Math.round(((index + 1) / steps.length) * 100);
+  const canContinue = Boolean(current.optional || answers[current.id] != null);
+
+  const handleAnswer = (value: AnswerValue) => {
+    setAnswers((previous) => {
+      const next = { ...previous, [current.id]: value };
+      const followUpId = followUpIdsByBase[current.id];
+
+      if (followUpId && value !== "yes") delete next[followUpId];
+
+      return next;
+    });
+  };
+
+  const handleNext = () => {
+    if (!canContinue) return;
+
+    if (index === steps.length - 1) {
+      setPhase("summary");
+      return;
+    }
+
+    setCurrentId(steps[index + 1].id);
+  };
+
+  const handleBack = () => {
+    if (index === 0) return;
+    setCurrentId(steps[index - 1].id);
+  };
+
+  const handleEdit = () => {
+    setCurrentId(baseQuestions[0].id);
+    setPhase("questions");
+  };
+
+  return (
+    <main className="flex flex-col gap-4 px-4 pt-7 pb-4 sm:gap-5">
+      <HomeHeader />
+
+      {phase === "questions" ? (
+        <>
+          <div className="px-1">
+            <div className="mb-1.5 flex items-center justify-between text-[0.68rem] font-semibold text-primary-700">
+              <span>
+                مرحله {index + 1} از {steps.length}
+              </span>
+              <span>{progress}٪</span>
+            </div>
+            <div className="bg-primary-100/70 h-2 overflow-hidden rounded-pill">
+              <div
+                className="bg-primary-600 h-full rounded-pill transition-all duration-500"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+          </div>
+
+          <QuestionStep
+            key={current.id}
+            question={current}
+            value={answers[current.id] ?? null}
+            onChange={handleAnswer}
+          />
+
+          {isSafetyAnswer(current.id, answers[current.id] ?? null) ? (
+            <SafetyNotice />
+          ) : null}
+
+          <div className="grid grid-cols-2 gap-3 pt-1">
+            <Button
+              type="button"
+              variant="secondary"
+              size="full"
+              onClick={handleBack}
+              disabled={index === 0}
+              className="h-12 gap-1.5 text-sm"
+            >
+              بازگشت
+              <HugeiconsIcon
+                icon={ArrowRight01Icon}
+                className="size-4"
+                strokeWidth={2}
+              />
+            </Button>
+            <Button
+              type="button"
+              variant="primary"
+              size="full"
+              onClick={handleNext}
+              disabled={!canContinue}
+              className="h-12 gap-1.5 text-sm"
+            >
+              مرحله بعد
+              <HugeiconsIcon
+                icon={ArrowLeft01Icon}
+                className="size-4"
+                strokeWidth={2}
+              />
+            </Button>
+          </div>
+        </>
+      ) : phase === "summary" ? (
+        <SummaryScreen
+          steps={steps}
+          answers={answers}
+          onEdit={handleEdit}
+          onFinal={() => setPhase("done")}
+        />
+      ) : (
+        <SuccessScreen />
+      )}
+    </main>
+  );
+}
