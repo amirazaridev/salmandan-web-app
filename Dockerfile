@@ -21,6 +21,9 @@ COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN sed -i 's/\r$//' /usr/local/bin/docker-entrypoint.sh \
     && chmod +x /usr/local/bin/docker-entrypoint.sh
 COPY . .
+# Seed the lockfile hash so a fresh node_modules volume copied from this image
+# is considered up to date and the entrypoint skips an unnecessary npm ci.
+RUN sha256sum package-lock.json | cut -d ' ' -f 1 > node_modules/.package-lock-hash
 EXPOSE 3000
 ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
 CMD ["npm", "run", "dev", "--", "--hostname", "0.0.0.0", "--port", "3000"]
