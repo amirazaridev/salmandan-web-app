@@ -1,5 +1,9 @@
+import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Notification03Icon } from "@hugeicons/core-free-icons";
+import {
+  Notification03Icon,
+  PhoneCallIcon,
+} from "@hugeicons/core-free-icons";
 
 import { Avatar, AvatarFallback } from "@/shared/ui/avatar";
 import { Badge } from "@/shared/ui/badge";
@@ -28,20 +32,34 @@ export function HomeHeader() {
         </div>
       </div>
 
-      <button
-        type="button"
-        aria-label={`اعلان‌ها، ${dashboardUser.notifications} اعلان خوانده نشده`}
-        className="to-primary-100/50 text-primary-700 xs:size-12 relative flex size-11 shrink-0 items-center justify-center rounded-full border border-white/60 bg-linear-to-b from-white/70 shadow-sm backdrop-blur-xl transition-transform duration-300 active:scale-95"
-      >
-        <HugeiconsIcon
-          icon={Notification03Icon}
-          className="size-6"
-          strokeWidth={1.8}
-        />
-        <Badge className="bg-danger ring-background absolute -top-1 -right-1 size-5 justify-center rounded-full p-0 text-[0.68rem] font-bold text-white ring-2">
-          {dashboardUser.notifications}
-        </Badge>
-      </button>
+      <div className="flex shrink-0 items-center gap-2.5">
+        <button
+          type="button"
+          aria-label={`اعلان‌ها، ${dashboardUser.notifications} اعلان خوانده نشده`}
+          className="to-primary-100/50 text-primary-700 xs:size-12 relative flex size-11 shrink-0 items-center justify-center rounded-full border border-white/60 bg-linear-to-b from-white/70 shadow-sm backdrop-blur-xl transition-transform duration-300 active:scale-95"
+        >
+          <HugeiconsIcon
+            icon={Notification03Icon}
+            className="size-6"
+            strokeWidth={1.8}
+          />
+          <Badge className="bg-danger ring-background absolute -top-1 -right-1 size-5 justify-center rounded-full p-0 text-[0.68rem] font-bold text-white ring-2">
+            {dashboardUser.notifications}
+          </Badge>
+        </button>
+
+        <Link
+          href="/dashboard/emergency"
+          aria-label="تماس اضطراری"
+          className="to-primary-100/50 text-primary-700 xs:size-12 relative flex size-11 shrink-0 items-center justify-center rounded-full border border-white/60 bg-linear-to-b from-white/70 shadow-sm backdrop-blur-xl transition-transform duration-300 active:scale-95"
+        >
+          <HugeiconsIcon
+            icon={PhoneCallIcon}
+            className="size-6"
+            strokeWidth={1.8}
+          />
+        </Link>
+      </div>
     </header>
   );
 }
