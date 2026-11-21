@@ -1,0 +1,44 @@
+import { HugeiconsIcon } from "@hugeicons/react";
+import { CalendarCheckIcon } from "@hugeicons/core-free-icons";
+
+import { CircleProgress } from "@/shared/ui/circle-progress";
+import { GlassCard } from "@/shared/ui/glass-card";
+
+type ProgressCardProps = {
+  done: number;
+  total: number;
+};
+
+export function ProgressCard({ done, total }: ProgressCardProps) {
+  const percent = total === 0 ? 0 : Math.round((done / total) * 100);
+
+  return (
+    <GlassCard glass="card" className="px-4 py-4 sm:px-5">
+      <div className="flex items-center gap-3">
+        <CircleProgress value={percent} size={72} strokeWidth={7} />
+
+        <span
+          aria-hidden="true"
+          className="bg-primary-200/70 h-12 w-px shrink-0"
+        />
+
+        <div className="min-w-0 flex-1 text-center">
+          <h3 className="text-foreground-strong text-sm font-bold sm:text-base">
+            پیشرفت امروز
+          </h3>
+          <p className="text-subtle-foreground mt-1 text-[0.7rem] sm:text-xs">
+            {done} از {total} برنامه انجام شد
+          </p>
+        </div>
+
+        <span className="bg-primary-100/70 text-primary-600 flex size-10 shrink-0 items-center justify-center rounded-full">
+          <HugeiconsIcon
+            icon={CalendarCheckIcon}
+            className="size-5"
+            strokeWidth={1.8}
+          />
+        </span>
+      </div>
+    </GlassCard>
+  );
+}
