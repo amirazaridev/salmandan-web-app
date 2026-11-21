@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
-import { BookOpen01Icon } from "@hugeicons/core-free-icons";
 
-import { ComingSoon } from "@/features/overview/components/coming-soon";
+import { EducationBrowser } from "@/features/education/components/education-browser";
+import { StudyTip } from "@/features/education/components/study-tip";
+import { HomeHeader } from "@/features/overview/components/home-header";
 
 export const metadata: Metadata = {
   title: "آموزش‌ها | سامانه خودمراقبتی",
+  description: "مقالات آموزشی خودمراقبتی برای بیماران سالمند",
 };
 
 export default function EducationPage() {
   return (
-    <ComingSoon
-      title="آموزش‌ها"
-      description="مقالات و راهنماهای خودمراقبتی"
-      icon={BookOpen01Icon}
-    />
+    <main className="flex flex-col gap-4 px-4 pt-7 pb-4 sm:gap-5">
+      <HomeHeader />
+      <EducationBrowser />
+      <StudyTip />
+    </main>
   );
 }
