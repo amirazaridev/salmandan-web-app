@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { BottomNav } from "@/features/overview/components/bottom-nav";
+import { BottomNav } from "@/shared/ui/bottom-nav";
 
 export const metadata: Metadata = {
   title: "خانه | سامانه خودمراقبتی",

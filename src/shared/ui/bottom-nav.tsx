@@ -15,7 +15,7 @@ import {
 import { cn } from "@/shared/lib/utils";
 
 const navItems = [
-  { label: "علائم", href: "/dashboard/symptoms", icon: Pulse01Icon },
+  { label: "حال امروز", href: "/dashboard/symptoms", icon: Pulse01Icon },
   { label: "آموزش‌ها", href: "/dashboard/education", icon: BookOpen01Icon },
   { label: "خانه", href: "/dashboard", icon: Home01Icon },
   {
