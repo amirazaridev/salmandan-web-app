@@ -19,7 +19,7 @@ const navItems = [
   { label: "آموزش‌ها", href: "/dashboard/education", icon: BookOpen01Icon },
   { label: "خانه", href: "/dashboard", icon: Home01Icon },
   {
-    label: "یادآوری‌ها",
+    label: "برنامه من",
     href: "/dashboard/reminders",
     icon: Notification03Icon,
   },

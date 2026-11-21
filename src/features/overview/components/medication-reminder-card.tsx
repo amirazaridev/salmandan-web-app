@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowLeft01Icon,
@@ -72,17 +73,19 @@ export function MedicationReminderCard() {
           </div>
 
           <Button
-            type="button"
+            asChild
             variant="secondary"
             size="xs"
             className="xs:w-full xs:flex-none xs:px-1.5 xs:text-[0.62rem] h-8 flex-1 gap-1 border-white/70 bg-white/55 px-2 text-[0.65rem] font-bold shadow-xs"
           >
-            مشاهده همه داروها
-            <HugeiconsIcon
-              icon={ArrowLeft01Icon}
-              className="size-3.5"
-              strokeWidth={2.5}
-            />
+            <Link href="/dashboard/reminders">
+              مشاهده همه داروها
+              <HugeiconsIcon
+                icon={ArrowLeft01Icon}
+                className="size-3.5"
+                strokeWidth={2.5}
+              />
+            </Link>
           </Button>
         </div>
       </div>
