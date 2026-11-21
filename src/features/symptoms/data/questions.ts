@@ -114,7 +114,7 @@ export const baseQuestions: Question[] = [
   {
     id: "mood",
     section: "حال عمومی",
-    title: "امروز حالت کلیات چطوره؟",
+    title: "امروز حالت کلی چطوره؟",
     kind: "faces",
     options: moodOptions,
   },
