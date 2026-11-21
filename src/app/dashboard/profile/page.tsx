@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { UserCircleIcon } from "@hugeicons/core-free-icons";
 
-import { ComingSoon } from "@/features/overview/components/coming-soon";
+import { ProfileView } from "@/features/profile/components/profile-view";
+import { HomeHeader } from "@/features/overview/components/home-header";
 
 export const metadata: Metadata = {
   title: "پروفایل | سامانه خودمراقبتی",
@@ -9,10 +9,9 @@ export const metadata: Metadata = {
 
 export default function ProfilePage() {
   return (
-    <ComingSoon
-      title="پروفایل"
-      description="اطلاعات شخصی و تنظیمات حساب کاربری"
-      icon={UserCircleIcon}
-    />
+    <>
+      <HomeHeader />
+      <ProfileView />;
+    </>
   );
 }

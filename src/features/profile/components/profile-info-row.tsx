@@ -1,0 +1,91 @@
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Edit02Icon } from "@hugeicons/core-free-icons";
+
+import type { ProfileField } from "@/features/profile/data/profile-data";
+import { Input } from "@/shared/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/shared/ui/select";
+
+type ProfileInfoRowProps = {
+  field: ProfileField;
+  value: string;
+  editing: boolean;
+  onChange: (value: string) => void;
+  onRequestEdit: () => void;
+};
+
+export function ProfileInfoRow({
+  field,
+  value,
+  editing,
+  onChange,
+  onRequestEdit,
+}: ProfileInfoRowProps) {
+  const inputId = `profile-field-${field.key}`;
+
+  if (editing) {
+    return (
+      <div className="space-y-1.5 px-4 py-3 sm:px-5">
+        <label
+          htmlFor={inputId}
+          className="text-subtle-foreground text-xs font-semibold sm:text-sm"
+        >
+          {field.label}
+        </label>
+
+        {field.type === "select" ? (
+          <Select value={value} onValueChange={onChange}>
+            <SelectTrigger
+              id={inputId}
+              variant="primary"
+              className="h-10 w-full"
+            >
+              <SelectValue placeholder={`انتخاب ${field.label}`} />
+            </SelectTrigger>
+            <SelectContent>
+              {field.options?.map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        ) : (
+          <Input
+            id={inputId}
+            value={value}
+            onChange={(event) => onChange(event.target.value)}
+            className="h-10"
+          />
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex items-center gap-3 px-4 py-3 sm:px-5">
+      <div className="min-w-0 flex-1 space-y-0.5">
+        <p className="text-subtle-foreground text-xs font-semibold sm:text-sm">
+          {field.label}
+        </p>
+        <p className="text-foreground text-sm leading-snug font-medium break-words sm:text-base">
+          {value}
+        </p>
+      </div>
+
+      <button
+        type="button"
+        aria-label={`ویرایش ${field.label}`}
+        onClick={onRequestEdit}
+        className="text-primary-600/75 hover:bg-primary-100/80 hover:text-primary-700 flex size-8 shrink-0 items-center justify-center rounded-full transition-colors"
+      >
+        <HugeiconsIcon icon={Edit02Icon} className="size-4" strokeWidth={2} />
+      </button>
+    </div>
+  );
+}
