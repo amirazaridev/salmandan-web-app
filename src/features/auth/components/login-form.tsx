@@ -164,14 +164,17 @@ function LoginForm() {
               variant="primary"
               size="full"
               className="mt-2"
+              asChild
             >
-              <span className="w-full text-center">ورود به سامانه</span>
-              <HugeiconsIcon
-                icon={LogInIcon}
-                size={30}
-                strokeWidth={1.9}
-                className="absolute inset-e-6 top-1/2 -translate-y-1/2"
-              />
+              <Link href="/dashboard">
+                <span className="w-full text-center">ورود به سامانه</span>
+                <HugeiconsIcon
+                  icon={LogInIcon}
+                  size={30}
+                  strokeWidth={1.9}
+                  className="absolute inset-e-6 top-1/2 -translate-y-1/2"
+                />
+              </Link>
             </Button>
           </form>
         </Form>

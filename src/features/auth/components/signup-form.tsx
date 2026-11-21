@@ -39,6 +39,7 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/shared/ui/input-group";
+import { useRouter } from "next/navigation";
 
 // Each step validates only its own fields, so empty later steps can't block it.
 const stepResolvers: Record<SignupStep, Resolver<SignupValues>> = {
@@ -49,6 +50,8 @@ const stepResolvers: Record<SignupStep, Resolver<SignupValues>> = {
 
 function SignupForm() {
   const [activeStep, setActiveStep] = useState<SignupStep>(1);
+
+  const router = useRouter();
 
   const form = useForm<SignupValues>({
     resolver: stepResolvers[activeStep],
@@ -73,6 +76,7 @@ function SignupForm() {
       return;
     }
 
+    router.replace("/dashboard");
     // TODO: submit the registration data.
   }
 
