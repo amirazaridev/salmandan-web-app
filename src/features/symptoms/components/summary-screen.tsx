@@ -15,6 +15,7 @@ import {
   type Answers,
   type Question,
 } from "@/features/symptoms/data/questions";
+import type { SymptomRecordDTO } from "@/features/symptoms/actions/save-symptoms";
 import { SafetyNotice } from "@/features/symptoms/components/safety-notice";
 
 type SummaryScreenProps = {
@@ -22,6 +23,7 @@ type SummaryScreenProps = {
   answers: Answers;
   onEdit: () => void;
   onFinal: () => void;
+  saving: boolean;
 };
 
 export function SummaryScreen({
@@ -29,12 +31,13 @@ export function SummaryScreen({
   answers,
   onEdit,
   onFinal,
+  saving,
 }: SummaryScreenProps) {
   const answeredSteps = steps.filter((step) => answers[step.id] != null);
   const safety = hasSafetyFlag(answers);
 
   return (
-    <div className="flex flex-col gap-4 ">
+    <div className="flex flex-col gap-4">
       <GlassCard glass="card" className="px-4 py-6 sm:px-5 overflow-visible">
         <span className="bg-success -mt-11 mb-3 flex size-14 items-center justify-center rounded-full text-white shadow-md ring-4 ring-white/70">
           <HugeiconsIcon
@@ -85,6 +88,7 @@ export function SummaryScreen({
           variant="secondary"
           size="full"
           onClick={onEdit}
+          disabled={saving}
           className="h-12 gap-1.5 text-sm"
         >
           <HugeiconsIcon icon={Edit02Icon} className="size-4" strokeWidth={2} />
@@ -95,17 +99,22 @@ export function SummaryScreen({
           variant="primary"
           size="full"
           onClick={onFinal}
+          disabled={saving}
           className="h-12 gap-1.5 text-sm"
         >
           <HugeiconsIcon icon={Tick01Icon} className="size-4" strokeWidth={2.5} />
-          ثبت نهایی
+          {saving ? "در حال ثبت..." : "ثبت نهایی"}
         </Button>
       </div>
     </div>
   );
 }
 
-export function SuccessScreen() {
+export function SuccessScreen({
+  record,
+}: {
+  record: SymptomRecordDTO | null;
+}) {
   return (
     <GlassCard glass="card" className="px-4 py-10 text-center">
       <span className="bg-success mx-auto flex size-16 items-center justify-center rounded-full text-white shadow-md ring-4 ring-white/70">
@@ -116,11 +125,18 @@ export function SuccessScreen() {
         />
       </span>
       <h2 className="text-foreground-strong mt-5 text-xl font-bold">
-        پاسخهای شما با موفقیت ثبت شد
+        پاسخهای امروز با موفقیت ثبت شد
       </h2>
       <p className="text-subtle-foreground mt-2 text-sm leading-relaxed">
-        از اینکه وضعیت خود را با ما در میان گذاشتید متشکریم.
+        {record
+          ? `علائم تاریخ ${record.date} در سامانه ذخیره شد.`
+          : "از اینکه وضعیت خود را با ما در میان گذاشتید متشکریم."}
       </p>
+      {record?.safetyFlag ? (
+        <div className="mt-5 text-right">
+          <SafetyNotice />
+        </div>
+      ) : null}
       <Button
         asChild
         variant="primary"

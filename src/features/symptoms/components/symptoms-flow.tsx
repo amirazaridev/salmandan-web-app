@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 
@@ -13,6 +14,10 @@ import {
   type AnswerValue,
   type Answers,
 } from "@/features/symptoms/data/questions";
+import {
+  saveSymptomsAction,
+  type SymptomRecordDTO,
+} from "@/features/symptoms/actions/save-symptoms";
 import { QuestionStep } from "@/features/symptoms/components/question-step";
 import { SafetyNotice } from "@/features/symptoms/components/safety-notice";
 import {
@@ -23,9 +28,13 @@ import {
 type Phase = "questions" | "summary" | "done";
 
 export function SymptomsFlow() {
+  const router = useRouter();
   const [answers, setAnswers] = useState<Answers>({});
   const [currentId, setCurrentId] = useState<string>(baseQuestions[0].id);
   const [phase, setPhase] = useState<Phase>("questions");
+  const [saving, setSaving] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
+  const [record, setRecord] = useState<SymptomRecordDTO | null>(null);
 
   const steps = useMemo(() => buildSteps(answers), [answers]);
   const foundIndex = steps.findIndex((step) => step.id === currentId);
@@ -64,6 +73,24 @@ export function SymptomsFlow() {
   const handleEdit = () => {
     setCurrentId(baseQuestions[0].id);
     setPhase("questions");
+  };
+
+  const handleFinal = async () => {
+    setSaving(true);
+    setServerError(null);
+
+    const result = await saveSymptomsAction(answers);
+
+    if (!result.ok) {
+      setServerError(result.message ?? "ثبت علائم با خطا مواجه شد.");
+      setSaving(false);
+      return;
+    }
+
+    setRecord(result.record ?? null);
+    setPhase("done");
+    setSaving(false);
+    router.refresh();
   };
 
   return (
@@ -130,14 +157,25 @@ export function SymptomsFlow() {
           </div>
         </>
       ) : phase === "summary" ? (
-        <SummaryScreen
-          steps={steps}
-          answers={answers}
-          onEdit={handleEdit}
-          onFinal={() => setPhase("done")}
-        />
+        <>
+          <SummaryScreen
+            steps={steps}
+            answers={answers}
+            onEdit={handleEdit}
+            onFinal={handleFinal}
+            saving={saving}
+          />
+          {serverError && (
+            <p
+              role="alert"
+              className="bg-danger/10 text-danger rounded-2xl px-3 py-2 text-center text-xs font-bold"
+            >
+              {serverError}
+            </p>
+          )}
+        </>
       ) : (
-        <SuccessScreen />
+        <SuccessScreen record={record} />
       )}
     </main>
   );
