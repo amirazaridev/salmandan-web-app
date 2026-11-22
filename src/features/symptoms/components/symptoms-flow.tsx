@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
@@ -18,6 +18,12 @@ import {
   saveSymptomsAction,
   type SymptomRecordDTO,
 } from "@/features/symptoms/actions/save-symptoms";
+import {
+  clearDraft,
+  loadDraft,
+  localDayKey,
+  saveDraft,
+} from "@/features/symptoms/lib/draft";
 import { QuestionStep } from "@/features/symptoms/components/question-step";
 import { SafetyNotice } from "@/features/symptoms/components/safety-notice";
 import {
@@ -35,8 +41,36 @@ export function SymptomsFlow() {
   const [saving, setSaving] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const [record, setRecord] = useState<SymptomRecordDTO | null>(null);
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    const draft = loadDraft();
+    const timer = setTimeout(() => {
+      if (draft) {
+        setAnswers(draft.answers);
+        setCurrentId(draft.currentId);
+        setPhase(draft.phase);
+      }
+      setHydrated(true);
+    }, 0);
+
+    return () => clearTimeout(timer);
+  }, []);
 
   const steps = useMemo(() => buildSteps(answers), [answers]);
+
+  useEffect(() => {
+    if (!hydrated || phase === "done") return;
+    saveDraft({
+      date: localDayKey(),
+      answers,
+      currentId,
+      phase,
+      questionIds: steps.map((step) => step.id),
+      savedAt: Date.now(),
+    });
+  }, [hydrated, answers, currentId, phase, steps]);
+
   const foundIndex = steps.findIndex((step) => step.id === currentId);
   const index = foundIndex === -1 ? 0 : foundIndex;
   const current = steps[index];
@@ -87,6 +121,7 @@ export function SymptomsFlow() {
       return;
     }
 
+    clearDraft();
     setRecord(result.record ?? null);
     setPhase("done");
     setSaving(false);
@@ -110,6 +145,9 @@ export function SymptomsFlow() {
                 style={{ width: `${progress}%` }}
               />
             </div>
+            <p className="text-subtle-foreground mt-1.5 text-center text-[11px]">
+              پاسخهایتان تا ثبت نهایی در همین دستگاه ذخیره میشود.
+            </p>
           </div>
 
           <QuestionStep
