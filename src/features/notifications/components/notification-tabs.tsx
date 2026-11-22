@@ -36,7 +36,7 @@ export function NotificationTabs({
             aria-selected={selected}
             onClick={() => onChange(tab.value)}
             className={cn(
-              "flex items-center justify-center gap-1.5 rounded-pill px-1 py-2 text-[0.7rem] font-semibold transition-all duration-300 active:scale-95 sm:text-xs",
+              "flex items-center justify-center gap-1.5 rounded-pill px-1 py-2 text-xs font-semibold transition-all duration-300 active:scale-95 sm:text-sm",
               selected
                 ? "bg-primary-600 text-white shadow-primary"
                 : "text-primary-700 hover:bg-white/75",
@@ -45,7 +45,7 @@ export function NotificationTabs({
             {tab.label}
             <span
               className={cn(
-                "flex size-5 items-center justify-center rounded-full text-[0.65rem] font-bold",
+                "flex size-5 items-center justify-center rounded-full text-xs font-bold",
                 selected ? "bg-white/25 text-white" : "bg-primary-100/80",
               )}
             >

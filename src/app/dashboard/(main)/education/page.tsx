@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function EducationPage() {
   return (
-    <main className="flex flex-col gap-4 px-4 pt-7 pb-4 sm:gap-5">
+    <main className="flex flex-col gap-4 px-4 pt-6 pb-4 sm:gap-5 md:px-6 md:pt-7 lg:px-8 lg:pt-8">
       <EducationBrowser />
       <StudyTip />
     </main>

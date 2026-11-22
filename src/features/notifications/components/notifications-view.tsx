@@ -73,11 +73,13 @@ export function NotificationsView() {
   };
 
   return (
-    <main className="flex flex-col gap-4 px-4 pt-6 pb-4 sm:gap-5">
+    <main className="flex flex-col gap-4 px-4 pt-6 pb-4 sm:gap-5 md:px-6 md:pt-7 lg:mx-auto lg:w-full lg:max-w-4xl lg:gap-5 lg:px-8 lg:pt-8">
 
       <div className="text-center">
-        <h1 className="text-foreground-strong text-2xl font-bold">اعلانها</h1>
-        <p className="text-subtle-foreground mt-1 text-xs">
+        <h1 className="text-foreground-strong text-2xl font-bold lg:text-3xl">
+          اعلانها
+        </h1>
+        <p className="text-subtle-foreground mt-1 text-xs lg:text-sm">
           آخرین یادآوریها و پیامهای مراقبتی
         </p>
       </div>
@@ -95,7 +97,7 @@ export function NotificationsView() {
             variant="ghost"
             size="sm"
             onClick={handleMarkAll}
-            className="text-primary-700 h-8 gap-1.5 text-xs"
+            className="text-primary-700 h-8 gap-1.5 text-xs lg:text-sm"
           >
             <HugeiconsIcon
               icon={MailCheckIcon}

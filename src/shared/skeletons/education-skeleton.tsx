@@ -13,7 +13,7 @@ export function EducationSkeleton() {
   return (
     <SkeletonScreen
       label="در حال بارگذاری آموزش‌ها…"
-      className="flex flex-col gap-4 px-4 pt-7 pb-4 sm:gap-5"
+      className="flex flex-col gap-4 px-4 pt-7 pb-4 sm:gap-5 md:px-6 md:pt-7 lg:px-8 lg:pt-8"
     >
       <section className="flex flex-col gap-3">
         <div className="flex flex-wrap justify-center gap-2">

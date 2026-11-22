@@ -7,7 +7,7 @@ import { readingSummary } from "@/features/education/data/education-data";
 
 export function ReadingProgressCard() {
   return (
-    <GlassCard glass="card" className="xs:p-4 p-3">
+    <GlassCard glass="card" className="xs:p-4 p-3 lg:p-5">
       <div className="xs:flex-row xs:items-center xs:gap-2 flex flex-col-reverse gap-3">
         <div className="xs:border-e xs:border-primary-200/70 border-primary-200/70 xs:shrink-0 xs:flex-col xs:items-start xs:gap-1 xs:border-t-0 xs:pe-2 xs:pt-0 flex items-center justify-center gap-2 border-t pt-2.5">
           <HugeiconsIcon
@@ -16,10 +16,10 @@ export function ReadingProgressCard() {
             strokeWidth={1.8}
           />
           <div className="xs:text-start text-center">
-            <p className="text-subtle-foreground text-[0.6rem]">
+            <p className="text-subtle-foreground text-xs">
               زمان مطالعه کل
             </p>
-            <p className="text-foreground-strong xs:text-[0.7rem] text-[0.66rem] font-bold whitespace-nowrap">
+            <p className="text-foreground-strong text-xs font-bold whitespace-nowrap sm:text-sm">
               {readingSummary.totalTime}
             </p>
           </div>
@@ -33,11 +33,11 @@ export function ReadingProgressCard() {
                 className="text-warning size-5 shrink-0"
                 strokeWidth={1.8}
               />
-              <h2 className="text-foreground-strong xs:text-[0.82rem] text-[0.8rem] font-bold text-balance">
+              <h2 className="text-foreground-strong text-sm font-bold text-balance">
                 {readingSummary.title}
               </h2>
             </div>
-            <p className="text-subtle-foreground xs:text-[0.7rem] mt-1 text-[0.65rem]">
+            <p className="text-subtle-foreground mt-1 text-xs">
               {readingSummary.readCount} از{" "}
               {readingSummary.totalCount} مقاله مطالعه شده
             </p>

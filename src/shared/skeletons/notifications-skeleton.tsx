@@ -13,7 +13,7 @@ export function NotificationsSkeleton() {
   return (
     <SkeletonScreen
       label="در حال بارگذاری اعلان‌ها…"
-      className="flex flex-col gap-4 px-4 pt-6 pb-4 sm:gap-5"
+      className="flex flex-col gap-4 px-4 pt-6 pb-4 sm:gap-5 md:px-6 md:pt-7 lg:mx-auto lg:max-w-4xl lg:px-8 lg:pt-8"
     >
       <div className="flex flex-col items-center gap-2">
         <SkeletonBlock className="h-7 w-24 rounded-lg" />

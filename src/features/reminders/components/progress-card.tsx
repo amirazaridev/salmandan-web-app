@@ -26,7 +26,7 @@ export function ProgressCard({ done, total }: ProgressCardProps) {
           <h3 className="text-foreground-strong text-sm font-bold sm:text-base">
             پیشرفت امروز
           </h3>
-          <p className="text-subtle-foreground mt-1 text-[0.7rem] sm:text-xs">
+          <p className="text-subtle-foreground mt-1 text-xs sm:text-sm">
             {done} از {total} برنامه انجام شد
           </p>
         </div>

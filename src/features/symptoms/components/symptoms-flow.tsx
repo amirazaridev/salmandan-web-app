@@ -67,11 +67,11 @@ export function SymptomsFlow() {
   };
 
   return (
-    <main className="flex flex-col gap-4 px-4 pt-7 pb-4 sm:gap-5">
+    <main className="flex flex-col gap-4 px-4 pt-6 pb-4 sm:gap-5 md:px-6 md:pt-7 lg:mx-auto lg:w-full lg:max-w-3xl lg:px-8 lg:pt-8">
       {phase === "questions" ? (
         <>
           <div className="px-1">
-            <div className="text-primary-700 mb-1.5 flex items-center justify-between text-[0.68rem] font-semibold">
+            <div className="text-primary-700 mb-1.5 flex items-center justify-between text-xs font-semibold">
               <span>
                 مرحله {index + 1} از {steps.length}
               </span>
@@ -103,7 +103,7 @@ export function SymptomsFlow() {
               size="full"
               onClick={handleBack}
               disabled={index === 0}
-              className="h-12 gap-1.5 text-sm"
+              className="h-12 gap-1.5 text-sm lg:h-14 lg:text-base"
             >
               بازگشت
               <HugeiconsIcon
@@ -118,7 +118,7 @@ export function SymptomsFlow() {
               size="full"
               onClick={handleNext}
               disabled={!canContinue}
-              className="h-12 gap-1.5 text-sm"
+              className="h-12 gap-1.5 text-sm lg:h-14 lg:text-base"
             >
               مرحله بعد
               <HugeiconsIcon

@@ -31,7 +31,7 @@ export function SymptomsTrendCard() {
   );
 
   return (
-    <GlassCard glass="card" className="xs:p-4 p-3 sm:p-5">
+    <GlassCard glass="card" className="xs:p-4 p-3 sm:p-5 lg:p-6">
       <div className="xs:gap-3 flex items-center justify-between gap-2">
         <div className="text-foreground-strong flex items-center gap-1.5">
           <HugeiconsIcon
@@ -39,7 +39,7 @@ export function SymptomsTrendCard() {
             className="text-primary-600 size-5"
             strokeWidth={2}
           />
-          <h2 className="xs:text-base text-sm font-bold sm:text-lg">
+          <h2 className="xs:text-base text-sm font-bold sm:text-lg lg:text-xl">
             روند علائم شما
           </h2>
         </div>
@@ -53,13 +53,13 @@ export function SymptomsTrendCard() {
           dir="rtl"
           spacing={0}
           aria-label="بازه زمانی نمودار علائم"
-          className="rounded-full border border-white/70 bg-white/45 p-1 shadow-xs backdrop-blur-md"
+          className="rounded-full border border-white/70 bg-white/45 p-1 shadow-xs backdrop-blur-md lg:p-1.5"
         >
           {ranges.map((item) => (
             <ToggleGroupItem
               key={item.value}
               value={item.value}
-              className="text-primary-800/80 hover:bg-primary-50/70 data-[state=on]:from-primary-500 data-[state=on]:to-primary-700 data-[state=on]:shadow-primary xs:px-3 xs:text-[0.7rem] h-8 rounded-full border-0 px-2.5 text-[0.62rem] font-bold data-[state=on]:bg-linear-to-b data-[state=on]:text-white data-[state=on]:hover:text-white sm:h-9 sm:px-4 sm:text-xs"
+              className="text-primary-800/80 hover:bg-primary-50/70 data-[state=on]:from-primary-500 data-[state=on]:to-primary-700 data-[state=on]:shadow-primary h-8 rounded-full border-0 px-3 text-xs font-bold data-[state=on]:bg-linear-to-b data-[state=on]:text-white data-[state=on]:hover:text-white sm:h-9 sm:px-4 lg:h-10 lg:px-5 lg:text-sm"
             >
               {item.label}
             </ToggleGroupItem>
@@ -67,7 +67,7 @@ export function SymptomsTrendCard() {
         </ToggleGroup>
       </div>
 
-      <div className="text-primary-900/80 mt-4 flex items-center justify-center gap-5 text-xs font-semibold">
+      <div className="text-primary-900/80 mt-4 flex items-center justify-center gap-5 text-xs font-semibold lg:gap-7 lg:text-sm">
         <span className="flex items-center gap-1.5">
           <span className="bg-chart-1 size-2.5 rounded-full" />
           درد
@@ -86,7 +86,7 @@ export function SymptomsTrendCard() {
         config={chartConfig}
         dir="ltr"
         aria-label="نمودار روند علائم در روزهای اخیر"
-        className="mt-2 aspect-auto h-52 w-full sm:h-56"
+        className="mt-2 aspect-auto h-52 w-full sm:h-56 lg:h-72"
       >
         <LineChart
           data={data}

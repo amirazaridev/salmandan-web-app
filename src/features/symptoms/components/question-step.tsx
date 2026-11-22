@@ -62,7 +62,7 @@ function FaceOptions({
             </span>
             <span
               className={cn(
-                "text-center text-[0.66rem] leading-tight font-semibold xs:text-[0.7rem]",
+                "text-center text-xs leading-tight font-semibold",
                 selected ? "text-primary-800" : "text-subtle-foreground",
               )}
             >
@@ -175,7 +175,7 @@ export function QuestionStep({ question, value, onChange }: QuestionStepProps) {
       {question.section ? (
         <Badge
           variant="secondary"
-          className="mx-auto mb-4 h-6 px-3 text-[0.7rem]"
+          className="mx-auto mb-4 h-8 px-3 text-xs"
         >
           {question.section}
         </Badge>

@@ -14,7 +14,7 @@ import { medications } from "@/features/overview/data/home-data";
 
 export function MedicationReminderCard() {
   return (
-    <GlassCard glass="card" className="xs:p-4 p-3 sm:p-5">
+    <GlassCard glass="card" className="xs:p-4 p-3 sm:p-5 lg:p-6">
       <div className="xs:flex-row xs:items-center flex flex-col gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-start gap-2">
@@ -25,7 +25,7 @@ export function MedicationReminderCard() {
                 strokeWidth={1.8}
               />
             </span>
-            <h2 className="text-foreground-strong text-base font-bold sm:text-lg">
+            <h2 className="text-foreground-strong text-base font-bold sm:text-lg lg:text-xl">
               یادآوری داروها
             </h2>
           </div>
@@ -41,14 +41,14 @@ export function MedicationReminderCard() {
                   className="text-primary-600 size-4.5 shrink-0"
                   strokeWidth={1.8}
                 />
-                <span className="text-foreground-strong min-w-0 flex-1 truncate text-xs font-semibold">
+                <span className="text-foreground-strong min-w-0 flex-1 truncate text-xs font-semibold lg:text-sm">
                   {medication.name}
                 </span>
                 <span
                   aria-hidden="true"
                   className="bg-primary-200/70 h-4 w-px shrink-0"
                 />
-                <span className="text-subtle-foreground xs:text-[0.7rem] shrink-0 text-[0.68rem]">
+                <span className="text-subtle-foreground shrink-0 text-xs lg:text-sm">
                   ساعت {medication.time} {medication.period}
                 </span>
               </div>
@@ -56,7 +56,7 @@ export function MedicationReminderCard() {
           </div>
         </div>
 
-        <div className="max-xs:flex-row-reverse xs:w-25 xs:shrink-0 xs:flex-col xs:items-stretch flex items-center gap-3 sm:w-28">
+        <div className="max-xs:flex-row-reverse xs:w-22 xs:shrink-0 xs:flex-col xs:items-stretch flex items-center gap-3 sm:w-28 lg:w-32">
           <div className="xs:w-full w-16 shrink-0">
             <AspectRatio
               ratio={1}
@@ -78,10 +78,10 @@ export function MedicationReminderCard() {
             asChild
             variant="secondary"
             size="xs"
-            className="xs:w-full xs:flex-none xs:px-1.5 xs:text-[0.62rem] h-8 flex-1 gap-1 border-white/70 bg-white/55 px-2 text-[0.65rem] font-bold shadow-xs"
+            className="xs:w-full xs:flex-none h-8 flex-1 gap-1 border-white/70 bg-white/55 px-2 text-xs font-bold shadow-xs lg:h-10 lg:text-sm"
           >
             <Link href="/dashboard/reminders">
-              مشاهده همه داروها
+              مشاهده
               <HugeiconsIcon
                 icon={ArrowLeft01Icon}
                 className="size-3.5"
