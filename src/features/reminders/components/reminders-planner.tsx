@@ -10,7 +10,6 @@ import {
 
 import { Button } from "@/shared/ui/button";
 import { GlassCard } from "@/shared/ui/glass-card";
-import { HomeHeader } from "@/features/overview/components/home-header";
 import {
   addDays,
   categories,
@@ -65,7 +64,6 @@ export function RemindersPlanner() {
 
   return (
     <main className="flex flex-col gap-4 px-4 pt-6 pb-4 sm:gap-5">
-      <HomeHeader />
 
       <div className="text-center">
         <h1 className="text-foreground-strong text-2xl font-bold">

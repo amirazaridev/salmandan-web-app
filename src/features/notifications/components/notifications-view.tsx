@@ -1,10 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  ArrowRight01Icon,
   BellOffIcon,
   MailCheckIcon,
 } from "@hugeicons/core-free-icons";
@@ -76,22 +74,6 @@ export function NotificationsView() {
 
   return (
     <main className="flex flex-col gap-4 px-4 pt-6 pb-4 sm:gap-5">
-      <div className="flex items-center px-1">
-        <Button
-          asChild
-          variant="secondary"
-          size="icon-lg"
-          className="xs:size-11 text-primary-700 size-10 border-white/70 bg-white/60 shadow-sm backdrop-blur-xl active:scale-95"
-        >
-          <Link href="/dashboard" aria-label="بازگشت به خانه">
-            <HugeiconsIcon
-              icon={ArrowRight01Icon}
-              className="size-5.5"
-              strokeWidth={2}
-            />
-          </Link>
-        </Button>
-      </div>
 
       <div className="text-center">
         <h1 className="text-foreground-strong text-2xl font-bold">اعلانها</h1>

@@ -150,12 +150,12 @@ function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "data-[highlighted]:bg-primary-50 data-[highlighted]:text-primary-800 relative flex w-full cursor-default items-center gap-2.5 rounded-sm py-2 ps-3 pe-8 text-sm outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+        "data-highlighted:bg-primary-50 data-highlighted:text-primary-800 relative flex w-full cursor-default items-center gap-2.5 rounded-sm py-2 ps-3 pe-8 text-sm outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
         className,
       )}
       {...props}
     >
-      <span className="pointer-events-none absolute end-2 flex size-4 items-center justify-center">
+      <span className="pointer-events-none absolute inset-e-2 flex size-4 items-center justify-center">
         <SelectPrimitive.ItemIndicator>
           <HugeiconsIcon
             icon={Tick02Icon}

@@ -1,5 +1,4 @@
-import { HugeiconsIcon } from "@hugeicons/react";
-import { Edit02Icon } from "@hugeicons/core-free-icons";
+
 
 import type { ProfileField } from "@/features/profile/data/profile-data";
 import { Input } from "@/shared/ui/input";
@@ -16,7 +15,6 @@ type ProfileInfoRowProps = {
   value: string;
   editing: boolean;
   onChange: (value: string) => void;
-  onRequestEdit: () => void;
 };
 
 export function ProfileInfoRow({
@@ -24,7 +22,6 @@ export function ProfileInfoRow({
   value,
   editing,
   onChange,
-  onRequestEdit,
 }: ProfileInfoRowProps) {
   const inputId = `profile-field-${field.key}`;
 
@@ -73,19 +70,12 @@ export function ProfileInfoRow({
         <p className="text-subtle-foreground text-xs font-semibold sm:text-sm">
           {field.label}
         </p>
-        <p className="text-foreground text-sm leading-snug font-medium break-words sm:text-base">
+        <p className="text-foreground text-sm leading-snug font-medium wrap-break-words sm:text-base">
           {value}
         </p>
       </div>
 
-      <button
-        type="button"
-        aria-label={`ویرایش ${field.label}`}
-        onClick={onRequestEdit}
-        className="text-primary-600/75 hover:bg-primary-100/80 hover:text-primary-700 flex size-8 shrink-0 items-center justify-center rounded-full transition-colors"
-      >
-        <HugeiconsIcon icon={Edit02Icon} className="size-4" strokeWidth={2} />
-      </button>
+
     </div>
   );
 }

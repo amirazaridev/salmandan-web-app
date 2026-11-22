@@ -16,7 +16,7 @@ export function HomeHeader() {
   const { unreadCount } = useNotifications();
 
   return (
-    <header className="flex items-center justify-between gap-3 px-1 pt-2">
+    <header className="flex items-center justify-between gap-3 px-4 pt-4">
       <div className="xs:gap-3 flex min-w-0 items-center gap-2.5">
         <Avatar
           size="lg"
