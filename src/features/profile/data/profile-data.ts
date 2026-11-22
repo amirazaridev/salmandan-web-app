@@ -1,5 +1,3 @@
-import { dashboardUser } from "@/features/overview/data/home-data";
-
 export type ProfileOption = {
   value: string;
   label: string;
@@ -8,49 +6,53 @@ export type ProfileOption = {
 export type ProfileField = {
   key: string;
   label: string;
-  type: "text" | "select";
+  type: "text" | "number" | "select";
   options?: ProfileOption[];
+  readOnly?: boolean;
 };
 
-/**
- * Mock profile values. The name and avatar initial are shared with the home
- * header so the two screens stay consistent until a real API is connected.
- */
-export const profileUser = {
-  name: dashboardUser.name,
-  fallback: dashboardUser.fallback,
-  age: "72",
-  genderLabel: "مرد",
-} as const;
-
 export const genderOptions: ProfileOption[] = [
-  { value: "مرد", label: "مرد" },
-  { value: "زن", label: "زن" },
+  { value: "female", label: "زن" },
+  { value: "male", label: "مرد" },
+];
+
+export const cancerTypeOptions: ProfileOption[] = [
+  { value: "breast", label: "سرطان پستان" },
+  { value: "prostate", label: "سرطان پروستات" },
+  { value: "urinary", label: "سرطان دستگاه ادراری-تناسلی" },
+];
+
+export const treatmentStageOptions: ProfileOption[] = [
+  { value: "active", label: "درمان فعال" },
+  { value: "post", label: "مراقبت پس از درمان" },
 ];
 
 export const personalInfoFields: ProfileField[] = [
-  { key: "name", label: "نام و نام خانوادگی", type: "text" },
-  { key: "age", label: "سن", type: "text" },
+  { key: "fullName", label: "نام و نام خانوادگی", type: "text" },
+  { key: "age", label: "سن", type: "number" },
   { key: "gender", label: "جنسیت", type: "select", options: genderOptions },
-  { key: "phone", label: "شماره تماس", type: "text" },
-  { key: "address", label: "آدرس", type: "text" },
+  {
+    key: "nationalCode",
+    label: "کد ملی",
+    type: "text",
+    readOnly: true,
+  },
 ];
 
 export const medicalInfoFields: ProfileField[] = [
-  { key: "cancerType", label: "نوع سرطان", type: "text" },
-  { key: "stage", label: "مرحله درمان", type: "text" },
+  {
+    key: "cancerType",
+    label: "نوع سرطان",
+    type: "select",
+    options: cancerTypeOptions,
+  },
+  {
+    key: "treatmentStage",
+    label: "مرحله درمان",
+    type: "select",
+    options: treatmentStageOptions,
+  },
 ];
-
-/** Editable values keyed by `ProfileField.key`. */
-export const initialProfileValues: Record<string, string> = {
-  name: profileUser.name,
-  age: `${profileUser.age} سال`,
-  gender: profileUser.genderLabel,
-  phone: "09123223333",
-  address: "تهران، خیابان آزادی، پلاک ۱۲",
-  cancerType: "سرطان پروستات (ویژه مردان)",
-  stage: "در حال دریافت درمان",
-};
 
 export const profileNotice =
   "اطلاعات شما به صورت امن ذخیره شده و فقط برای مراقبتهای سلامت استفاده میشود.";

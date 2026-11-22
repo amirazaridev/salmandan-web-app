@@ -1,15 +1,12 @@
 import { cookies } from "next/headers";
 
-/** Cookie that holds the Sanctum token. It stays HttpOnly: only Next.js reads it. */
 export const TOKEN_COOKIE = "salmandan_token";
 
-/** Server-only API base. Never expose this value to the browser bundle. */
 export function apiBaseUrl(): string {
   const raw = process.env.INTERNAL_API_URL ?? "http://localhost:8000/api";
   return raw.replace(/\/+$/, "");
 }
 
-/** Origin that also serves the article images (nginx static files). */
 export function apiOrigin(): string {
   return apiBaseUrl().replace(/\/api$/, "");
 }
@@ -36,10 +33,6 @@ export class ApiError extends Error {
   }
 }
 
-/**
- * Server-side fetch to the Laravel API. Automatically attaches the Bearer
- * token from the HttpOnly cookie and always disables HTTP caching.
- */
 export async function apiFetch<T>(
   path: string,
   init: RequestInit = {},

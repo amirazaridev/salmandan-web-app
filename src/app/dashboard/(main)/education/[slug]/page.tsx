@@ -45,7 +45,6 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     throw error;
   }
 
-  // Remount when the saved progress changes after a router.refresh().
   return (
     <ArticleDetail
       key={article.progress}

@@ -45,11 +45,6 @@ export function toEducationArticle(article: ApiArticle): EducationArticle {
   };
 }
 
-/**
- * The API may return either "/images/education/zisti.png" or an absolute
- * internal URL like "http://nginx/images/education/zisti.png".
- * Both become "/api/images/education/zisti.png" (served by the Next BFF).
- */
 export function imageProxyUrl(coverImage?: string | null): string | undefined {
   if (!coverImage) return undefined;
 

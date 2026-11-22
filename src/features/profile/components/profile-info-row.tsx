@@ -1,5 +1,3 @@
-
-
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Edit02Icon } from "@hugeicons/core-free-icons";
 
@@ -30,8 +28,10 @@ export function ProfileInfoRow({
   onRequestEdit,
 }: ProfileInfoRowProps) {
   const inputId = `profile-field-${field.key}`;
+  const displayValue =
+    field.options?.find((option) => option.value === value)?.label ?? value;
 
-  if (editing) {
+  if (editing && !field.readOnly) {
     return (
       <div className="space-y-1.5 px-4 py-3 sm:px-5">
         <label
@@ -61,6 +61,9 @@ export function ProfileInfoRow({
         ) : (
           <Input
             id={inputId}
+            type={field.type === "number" ? "number" : "text"}
+            min={field.type === "number" ? 1 : undefined}
+            max={field.type === "number" ? 120 : undefined}
             value={value}
             onChange={(event) => onChange(event.target.value)}
             className="h-10"
@@ -77,11 +80,11 @@ export function ProfileInfoRow({
           {field.label}
         </p>
         <p className="text-foreground text-sm leading-snug font-medium wrap-break-words sm:text-base">
-          {value}
+          {displayValue || "ثبت نشده"}
         </p>
       </div>
 
-      {onRequestEdit ? (
+      {onRequestEdit && !field.readOnly ? (
         <Button
           type="button"
           variant="ghost"

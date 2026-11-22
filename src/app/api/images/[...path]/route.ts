@@ -2,11 +2,6 @@ import { NextResponse } from "next/server";
 
 import { apiOrigin } from "@/shared/lib/api-server";
 
-/**
- * BFF image proxy: /api/images/education/zisti.png
- * -> <backend-origin>/images/education/zisti.png
- * Only the four whitelisted education PNGs are allowed (no SSRF surface).
- */
 export async function GET(
   _request: Request,
   context: { params: Promise<{ path: string[] }> },

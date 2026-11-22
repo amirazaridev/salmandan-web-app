@@ -13,6 +13,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm, type Resolver } from "react-hook-form";
 
+import { registerAction } from "@/features/auth/actions/register";
 import SignupDetailsStep from "@/features/auth/components/signup-details-step";
 import SignupPasswordStep from "@/features/auth/components/signup-password-step";
 import SignupSteps from "@/features/auth/components/signup-steps";
@@ -50,7 +51,7 @@ const stepResolvers: Record<SignupStep, Resolver<SignupValues>> = {
 
 function SignupForm() {
   const [activeStep, setActiveStep] = useState<SignupStep>(1);
-
+  const [serverError, setServerError] = useState<string | null>(null);
   const router = useRouter();
 
   const form = useForm<SignupValues>({
@@ -59,6 +60,7 @@ function SignupForm() {
       nationalCode: "",
       fullName: "",
       password: "",
+      passwordConfirmation: "",
       age: "",
       gender: "",
       cancerType: "",
@@ -66,7 +68,9 @@ function SignupForm() {
     },
   });
 
-  function handleNext() {
+  async function handleNext(values: SignupValues) {
+    setServerError(null);
+
     if (activeStep === 1) {
       setActiveStep(2);
       return;
@@ -76,8 +80,21 @@ function SignupForm() {
       return;
     }
 
+    const result = await registerAction(values);
+    if (!result.ok) {
+      if (result.errors) {
+        for (const [field, message] of Object.entries(result.errors)) {
+          if (field in values) {
+            form.setError(field as keyof SignupValues, { message });
+          }
+        }
+      }
+      setServerError(result.message ?? "ثبتنام با موفقیت انجام نشد.");
+      return;
+    }
+
     router.replace("/dashboard");
-    // TODO: submit the registration data.
+    router.refresh();
   }
 
   function handleBack() {
@@ -216,15 +233,28 @@ function SignupForm() {
               </Button>
             )}
 
-            {/* Next */}
+            {serverError && (
+              <p
+                role="alert"
+                className="bg-danger/10 text-danger rounded-2xl px-3 py-2 text-center text-xs font-bold"
+              >
+                {serverError}
+              </p>
+            )}
+
             <Button
               type="submit"
               variant="primary"
               size="full"
               className="mt-2"
+              disabled={form.formState.isSubmitting}
             >
               <span className="w-full text-center">
-                {activeStep === 3 ? "ثبت نام" : "مرحله بعد"}
+                {form.formState.isSubmitting
+                  ? "در حال ثبتنام..."
+                  : activeStep === 3
+                    ? "ثبت نام"
+                    : "مرحله بعد"}
               </span>
               <HugeiconsIcon
                 icon={ArrowLeft01Icon}

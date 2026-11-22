@@ -59,8 +59,6 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
     [article.slug, router],
   );
 
-  // Scroll-based estimate, capped at 99% so the check only appears when the
-  // elderly user explicitly presses the completion button.
   useEffect(() => {
     const onScroll = () => {
       const element = contentRef.current;

@@ -16,7 +16,7 @@ export async function POST() {
         cache: "no-store",
       });
     } catch {
-      // Even if Laravel is unreachable, the local session must be cleared.
+      void 0;
     }
   }
 

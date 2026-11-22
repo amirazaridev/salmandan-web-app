@@ -10,6 +10,7 @@ export const stepOneSchema = z.object({
 
 export const stepTwoSchema = z.object({
   password: z.string().min(8, "رمز عبور باید حداقل ۸ کاراکتر باشد."),
+  passwordConfirmation: z.string().min(1, "تکرار رمز عبور را وارد کنید."),
 });
 
 export const stepThreeSchema = z.object({

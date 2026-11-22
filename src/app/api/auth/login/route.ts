@@ -8,7 +8,6 @@ type LoginBody = {
   remember?: boolean;
 };
 
-/** Browser -> Next (BFF) -> Laravel. The token never leaves the server. */
 export async function POST(request: NextRequest) {
   const body = (await request.json().catch(() => ({}))) as LoginBody;
   const nationalCode = body.nationalCode?.trim() ?? "";

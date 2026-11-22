@@ -1,7 +1,6 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Edit02Icon } from "@hugeicons/core-free-icons";
 
-import { profileUser } from "@/features/profile/data/profile-data";
 import { Avatar, AvatarFallback } from "@/shared/ui/avatar";
 import { Button } from "@/shared/ui/button";
 import { GlassCard } from "@/shared/ui/glass-card";
@@ -10,15 +9,16 @@ type ProfileIdentityCardProps = {
   name: string;
   age: string;
   gender: string;
+  fallback: string;
   editing: boolean;
   onEdit: () => void;
 };
-
 
 export function ProfileIdentityCard({
   name,
   age,
   gender,
+  fallback,
   editing,
   onEdit,
 }: ProfileIdentityCardProps) {
@@ -27,7 +27,7 @@ export function ProfileIdentityCard({
       <div className="flex items-center gap-3 sm:gap-4">
         <Avatar className="size-16 shrink-0 border-2 border-white/80 shadow-md after:hidden sm:size-18 lg:size-20">
           <AvatarFallback className="from-primary-400 to-primary-700 bg-linear-to-br text-2xl font-bold text-white">
-            {profileUser.fallback}
+            {fallback}
           </AvatarFallback>
         </Avatar>
 
