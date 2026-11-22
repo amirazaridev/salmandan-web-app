@@ -1,8 +1,9 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Tick01Icon } from "@hugeicons/core-free-icons";
+import { Logout01Icon, Tick01Icon } from "@hugeicons/core-free-icons";
 
 import { MedicalInfoCard } from "@/features/profile/components/medical-info-card";
 import { PersonalInfoCard } from "@/features/profile/components/personal-info-card";
@@ -35,29 +36,40 @@ export function ProfileView() {
   };
 
   return (
-    <main className="flex flex-col gap-4 px-4 pt-4 pb-4 sm:gap-5">
-      <ProfileIdentityCard
-        name={values.name}
-        age={values.age}
-        gender={values.gender}
-        editing={editing}
-        onEdit={() => setEditing(true)}
-      />
-      <PersonalInfoCard
-        values={values}
-        editing={editing}
-        onChange={handleChange}
-        onRequestEdit={() => setEditing(true)}
-      />
-      <MedicalInfoCard
-        values={values}
-        editing={editing}
-        onChange={handleChange}
-        onRequestEdit={() => setEditing(true)}
-      />
-      <PrivacyNotice />
+    <main className="flex flex-col gap-4 px-4 pt-4 pb-4 sm:gap-5 md:px-6 md:pt-6 lg:grid lg:grid-cols-12 lg:gap-5 lg:px-8 lg:pt-8">
+      <div className="min-w-0 lg:col-span-12">
+        <ProfileIdentityCard
+          name={values.name}
+          age={values.age}
+          gender={values.gender}
+          editing={editing}
+          onEdit={() => setEditing(true)}
+        />
+      </div>
 
-      <div className="flex flex-col gap-2.5 pt-1">
+      <div className="min-w-0 lg:col-span-6">
+        <PersonalInfoCard
+          values={values}
+          editing={editing}
+          onChange={handleChange}
+          onRequestEdit={() => setEditing(true)}
+        />
+      </div>
+
+      <div className="min-w-0 lg:col-span-6">
+        <MedicalInfoCard
+          values={values}
+          editing={editing}
+          onChange={handleChange}
+          onRequestEdit={() => setEditing(true)}
+        />
+      </div>
+
+      <div className="min-w-0 lg:col-span-12">
+        <PrivacyNotice />
+      </div>
+
+      <div className="flex flex-col gap-2.5 pt-1 lg:col-span-12 lg:mx-auto lg:w-80">
         <Button
           type="button"
           variant="primary"
@@ -86,6 +98,22 @@ export function ProfileView() {
             انصراف
           </Button>
         )}
+
+        <Button
+          asChild
+          variant="secondary"
+          size="full"
+          className="text-danger hover:text-danger/80 border-danger/25 hover:border-danger/40 mt-1 h-12 gap-2 text-sm lg:hidden"
+        >
+          <Link href="/login">
+            <HugeiconsIcon
+              icon={Logout01Icon}
+              className="size-4.5"
+              strokeWidth={1.9}
+            />
+            <span>خروج از حساب</span>
+          </Link>
+        </Button>
       </div>
     </main>
   );

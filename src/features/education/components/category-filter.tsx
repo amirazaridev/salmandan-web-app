@@ -30,7 +30,7 @@ export function CategoryFilter({ value, onChange }: CategoryFilterProps) {
             aria-pressed={isActive}
             onClick={() => onChange(category.id)}
             className={cn(
-              "rounded-pill focus-visible:ring-primary-400/70 xs:h-10 xs:px-3 xs:text-[0.72rem] flex h-9 items-center gap-1.5 border px-2.5 text-[0.68rem] font-bold shadow-xs transition-all duration-300 outline-none focus-visible:ring-2 active:scale-95",
+              "rounded-pill focus-visible:ring-primary-400/70 flex h-10 items-center gap-1.5 border px-3 text-xs font-bold shadow-xs transition-all duration-300 outline-none focus-visible:ring-2 active:scale-95 sm:h-11 sm:px-4 sm:text-sm",
               isActive
                 ? "border-primary-700 from-primary-500 to-primary-700 shadow-primary bg-linear-to-b text-white"
                 : "text-primary-800 border-white/70 bg-white/55 backdrop-blur-sm hover:bg-white/80",

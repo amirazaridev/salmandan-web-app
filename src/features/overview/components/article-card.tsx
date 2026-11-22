@@ -9,7 +9,7 @@ import { suggestedArticle } from "@/features/overview/data/home-data";
 
 export function ArticleCard() {
   return (
-    <GlassCard glass="card" className="xs:p-4 p-3 sm:p-5">
+    <GlassCard glass="card" className="xs:p-4 p-3 sm:p-5 xl:p-6 xl:h-full xl:flex xl:items-center xl:justify-center">
       <div className="flex items-center gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-start gap-2">
@@ -18,12 +18,12 @@ export function ArticleCard() {
               className="text-primary-600 size-5"
               strokeWidth={1.8}
             />
-            <h2 className="text-foreground-strong xs:text-base text-sm font-bold sm:text-lg">
+            <h2 className="text-foreground-strong xs:text-base text-sm font-bold sm:text-lg lg:text-xl">
               {suggestedArticle.title}
             </h2>
           </div>
 
-          <p className="text-primary-900/75 mt-2 text-xs leading-relaxed sm:text-sm">
+          <p className="text-primary-900/75 mt-2 text-xs leading-relaxed sm:text-sm lg:text-base">
             {suggestedArticle.subtitle}
           </p>
 
@@ -31,7 +31,7 @@ export function ArticleCard() {
             type="button"
             variant="secondary"
             size="sm"
-            className="mt-4 h-9 gap-1.5 border-white/70 bg-white/55 px-3 text-xs shadow-xs"
+            className="mt-4 h-9 gap-1.5 border-white/70 bg-white/55 px-3 text-xs shadow-xs lg:h-10 lg:px-4 lg:text-sm"
           >
             {suggestedArticle.cta}
             <HugeiconsIcon
@@ -42,7 +42,7 @@ export function ArticleCard() {
           </Button>
         </div>
 
-        <div className="ring-primary-100/60 xs:w-28 relative w-24 shrink-0 overflow-hidden rounded-2xl shadow-sm ring-1 sm:w-32">
+        <div className="ring-primary-100/60 xs:w-28 relative w-24 shrink-0 overflow-hidden rounded-2xl shadow-sm ring-1 sm:w-32 lg:w-40">
           <AspectRatio ratio={4 / 3} className="size-full">
             <Image
               src={suggestedArticle.image}

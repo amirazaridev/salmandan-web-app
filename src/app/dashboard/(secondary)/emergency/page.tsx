@@ -20,8 +20,8 @@ const NURSE_PHONE = "tel:+980000000000";
 
 export default function EmergencyPage() {
   return (
-    <main className="flex flex-col gap-5 px-4 pt-5 pb-4 sm:gap-6">
-      <AspectRatio ratio={16 / 11} className="w-full max-w-sm rounded-card overflow-hidden bg-muted mx-auto mt-10">
+    <main className="flex flex-col gap-5 px-4 pt-5 pb-4 sm:gap-6 md:px-6 lg:px-8 lg:pt-8">
+      <AspectRatio ratio={16 / 11} className="mx-auto w-full max-w-sm overflow-hidden rounded-card bg-muted lg:max-w-md">
         <Image
         className="object-cover"
           fill
@@ -31,24 +31,24 @@ export default function EmergencyPage() {
       </AspectRatio>
 
       <section className="text-center">
-        <Badge variant="destructive" className="mt-6 mb-3 px-3 text-[0.7rem]">
+        <Badge variant="destructive" className="mb-3 mt-6 px-3 text-xs">
           کمک فوری
         </Badge>
-        <h1 className="text-foreground-strong text-2xl font-bold">
+        <h1 className="text-foreground-strong text-2xl font-bold lg:text-3xl">
           آیا حالتان خوب نیست؟
         </h1>
-        <p className="text-subtle-foreground mx-auto mt-2 max-w-xs text-sm leading-relaxed">
+        <p className="text-subtle-foreground mx-auto mt-2 max-w-xs text-sm leading-relaxed lg:max-w-md lg:text-base">
           اگر احساس ناخوشی میکنید، همین حالا تماس بگیرید. ما در کنار شما هستیم.
         </p>
       </section>
 
-      <GlassCard glass="card" className="px-4 py-5 sm:px-5 sm:py-6">
+      <GlassCard glass="card" className="mx-auto w-full max-w-lg px-4 py-5 sm:px-5 sm:py-6 lg:max-w-2xl">
         <div className="flex flex-col gap-3.5">
           <Button
             asChild
             variant="success"
             size="full"
-            className="h-16 gap-3 text-lg"
+            className="h-16 gap-3 text-lg lg:h-18 lg:text-xl"
           >
             <a href={NURSE_PHONE}>
               <HugeiconsIcon
@@ -70,7 +70,7 @@ export default function EmergencyPage() {
             asChild
             variant="emergency"
             size="full"
-            className="h-16 gap-3 text-lg"
+            className="h-16 gap-3 text-lg lg:h-18 lg:text-xl"
           >
             <a href="tel:115">
               <HugeiconsIcon

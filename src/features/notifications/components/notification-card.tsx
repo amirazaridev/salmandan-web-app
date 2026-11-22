@@ -73,7 +73,7 @@ export function NotificationCard({
 
         <span className="min-w-0 flex-1">
           <span className="flex items-center justify-between gap-2">
-            <span className="text-subtle-foreground text-[0.68rem]">
+            <span className="text-subtle-foreground text-xs">
               {item.time}
             </span>
             {!item.read ? (
@@ -96,7 +96,7 @@ export function NotificationCard({
           </span>
 
           {expanded ? (
-            <span className="bg-primary-50/80 mt-2 block rounded-xl border border-white/70 p-2.5 text-[0.7rem] leading-relaxed text-primary-800">
+            <span className="bg-primary-50/80 mt-2 block rounded-xl border border-white/70 p-2.5 text-xs leading-relaxed text-primary-800 sm:text-sm">
               {item.detail}
             </span>
           ) : null}
@@ -105,7 +105,7 @@ export function NotificationCard({
 
       {expanded ? (
         <div className="mt-3 flex justify-end">
-          <Badge variant="secondary" className="gap-1 text-[0.68rem]">
+          <Badge variant="secondary" className="gap-1 text-xs">
             <HugeiconsIcon icon={Tick02Icon} className="size-3" strokeWidth={2.6} />
             خوانده شد
           </Badge>

@@ -39,7 +39,7 @@ export function EducationBrowser() {
       <ReadingProgressCard />
 
       {visibleArticles.length > 0 ? (
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-3 sm:grid sm:grid-cols-2 xl:grid-cols-3">
           {visibleArticles.map((article) => (
             <ArticleCard key={article.slug} article={article} />
           ))}

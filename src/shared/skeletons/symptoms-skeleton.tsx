@@ -12,7 +12,7 @@ export function SymptomsSkeleton() {
   return (
     <SkeletonScreen
       label="در حال بارگذاری حال امروز…"
-      className="flex flex-col gap-4 px-4 pt-7 pb-4 sm:gap-5"
+      className="flex flex-col gap-4 px-4 pt-7 pb-4 sm:gap-5 md:px-6 md:pt-7 lg:mx-auto lg:max-w-3xl lg:px-8 lg:pt-8"
     >
       {/* Progress */}
       <div className="px-1">

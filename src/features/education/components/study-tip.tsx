@@ -14,7 +14,7 @@ export function StudyTip() {
         className="text-warning size-5 shrink-0"
         strokeWidth={1.8}
       />
-      <p className="text-primary-900/75 xs:text-[0.72rem] text-[0.68rem] leading-relaxed">
+      <p className="text-primary-900/75 text-xs leading-relaxed lg:text-sm">
         {studyTip}
       </p>
     </div>

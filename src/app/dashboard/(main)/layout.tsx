@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { BottomNav } from "@/shared/layout/bottom-nav";
-import { HomeHeader } from "@/shared/layout/home-header";
+import { DashboardHeader } from "@/shared/layout/dashboard-header";
 
 export const metadata: Metadata = {
   title: "خانه | سامانه خودمراقبتی",
@@ -14,8 +14,8 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="relative z-10 flex-1 pb-28">
-      <HomeHeader />
+    <div className="relative z-10 flex flex-1 flex-col pb-28 md:pb-8">
+      <DashboardHeader />
 
       {children}
       <BottomNav />

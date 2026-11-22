@@ -63,18 +63,18 @@ export function RemindersPlanner() {
     : "با فلشها تاریخ دیگری را انتخاب کنید یا به امروز برگردید.";
 
   return (
-    <main className="flex flex-col gap-4 px-4 pt-6 pb-4 sm:gap-5">
+    <main className="flex flex-col gap-4 px-4 pt-6 pb-4 sm:gap-5 md:px-6 md:pt-7 lg:grid lg:grid-cols-12 lg:gap-5 lg:px-8 lg:pt-8">
 
-      <div className="text-center">
-        <h1 className="text-foreground-strong text-2xl font-bold">
+      <div className="text-center lg:col-span-12">
+        <h1 className="text-foreground-strong text-2xl font-bold lg:text-3xl">
           برنامه های امروز
         </h1>
-        <p className="text-subtle-foreground mt-1 text-xs">
+        <p className="text-subtle-foreground mt-1 text-xs lg:text-sm">
           سلامت شما، اولویت ماست
         </p>
       </div>
 
-      <div className="flex items-center justify-between gap-2 rounded-pill border border-white/70 bg-white/65 px-2 py-2 shadow-sm backdrop-blur-xl">
+      <div className="flex items-center justify-between gap-2 rounded-pill border border-white/70 bg-white/65 px-2 py-2 shadow-sm backdrop-blur-xl lg:col-span-12 lg:mx-auto lg:w-full lg:max-w-2xl">
         <Button
           type="button"
           variant="ghost"
@@ -126,39 +126,48 @@ export function RemindersPlanner() {
         </Button>
       </div>
 
-      <CategoryFilters
-        active={activeCategory}
-        counts={counts}
-        onChange={setActiveCategory}
-      />
+      <div className="lg:col-span-12">
+        <CategoryFilters
+          active={activeCategory}
+          counts={counts}
+          onChange={setActiveCategory}
+        />
+      </div>
 
       {visibleReminders.length > 0 ? (
-        <div className="flex flex-col gap-3">
-          {visibleReminders.map((reminder) => {
-            const category = categories.find(
-              (item) => item.id === (reminder.category as CategoryId),
-            );
+        <>
+          <div className="flex flex-col gap-3 lg:col-span-8">
+            {visibleReminders.map((reminder) => {
+              const category = categories.find(
+                (item) => item.id === (reminder.category as CategoryId),
+              );
 
-            if (!category) return null;
+              if (!category) return null;
 
-            return (
-              <ReminderCard
-                key={reminder.id}
-                reminder={{ ...reminder, done: Boolean(completed[reminder.id]) }}
-                category={category}
-                onToggle={() => handleToggle(reminder.id)}
-              />
-            );
-          })}
+              return (
+                <ReminderCard
+                  key={reminder.id}
+                  reminder={{
+                    ...reminder,
+                    done: Boolean(completed[reminder.id]),
+                  }}
+                  category={category}
+                  onToggle={() => handleToggle(reminder.id)}
+                />
+              );
+            })}
+          </div>
 
           {isToday ? (
-            <ProgressCard done={doneCount} total={dayReminders.length} />
+            <div className="lg:col-span-4">
+              <ProgressCard done={doneCount} total={dayReminders.length} />
+            </div>
           ) : null}
-        </div>
+        </>
       ) : (
         <GlassCard
           glass="soft"
-          className="flex flex-col items-center gap-2 px-4 py-10 text-center"
+          className="flex flex-col items-center gap-2 px-4 py-10 text-center lg:col-span-12"
         >
           <span className="bg-primary-100/70 text-primary-600 flex size-12 items-center justify-center rounded-full">
             <HugeiconsIcon

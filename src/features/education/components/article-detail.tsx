@@ -18,7 +18,7 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
   const category = articleCategories[article.category];
 
   return (
-    <main className="flex flex-col gap-4 px-4 pt-4 pb-4 sm:gap-5">
+    <main className="flex flex-col gap-4 px-4 pt-4 pb-4 sm:gap-5 md:px-6 md:pt-6 lg:mx-auto lg:max-w-4xl lg:gap-6 lg:px-8 lg:pt-8">
       <Link
         href="/dashboard/education"
         className="text-primary-700 focus-visible:ring-primary-400/70 hover:text-primary-900 inline-flex w-fit items-center gap-1.5 rounded-full py-1 text-xs font-bold transition-colors outline-none focus-visible:ring-2"
@@ -31,11 +31,11 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
         بازگشت به آموزش‌ها
       </Link>
 
-      <GlassCard glass="card" className="xs:p-5 p-4">
+      <GlassCard glass="card" className="xs:p-5 p-4 lg:p-6">
         <div className="flex flex-wrap items-center gap-2">
           <Badge
             className={cn(
-              "h-6 gap-1 px-2 text-[0.62rem] font-bold",
+              "h-6 gap-1 px-2 text-xs font-bold",
               category.badgeClassName,
             )}
           >
@@ -47,7 +47,7 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
             {category.label}
           </Badge>
 
-          <span className="text-subtle-foreground xs:text-[0.68rem] flex items-center gap-1 text-[0.62rem]">
+          <span className="text-subtle-foreground flex items-center gap-1 text-xs">
             <HugeiconsIcon
               icon={Clock01Icon}
               className="size-3.5"
@@ -57,11 +57,11 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
           </span>
         </div>
 
-        <h1 className="text-foreground-strong xs:text-xl mt-2 text-lg leading-snug font-bold">
+        <h1 className="text-foreground-strong mt-2 text-lg leading-snug font-bold xs:text-xl lg:text-3xl">
           {article.title}
         </h1>
 
-        <p className="text-subtle-foreground xs:text-[0.8rem] mt-2 text-[0.72rem] leading-relaxed">
+        <p className="text-subtle-foreground mt-2 text-sm leading-relaxed lg:text-base">
           {article.excerpt}
         </p>
 
@@ -79,7 +79,7 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
               style={{ width: `${article.progress}%` }}
             />
           </span>
-          <span className="text-primary-700/80 xs:text-[0.66rem] shrink-0 text-[0.62rem] font-bold">
+          <span className="text-primary-700/80 shrink-0 text-xs font-bold">
             {article.progress}٪ مطالعه شده
           </span>
         </div>
@@ -88,7 +88,7 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
       <div
         aria-hidden="true"
         className={cn(
-          "rounded-card relative flex h-36 items-center justify-center overflow-hidden bg-linear-to-br sm:h-40",
+          "rounded-card relative flex h-36 items-center justify-center overflow-hidden bg-linear-to-br sm:h-40 lg:h-56",
           category.placeholderClassName,
         )}
       >
@@ -105,14 +105,14 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
         {article.content.map((paragraph, index) => (
           <p
             key={index}
-            className="text-primary-900/80 xs:text-[0.85rem] text-[0.78rem] leading-6"
+            className="text-primary-900/80 text-sm leading-7 lg:text-base"
           >
             {paragraph}
           </p>
         ))}
       </article>
 
-      <GlassCard glass="soft" className="p-4">
+      <GlassCard glass="soft" className="p-4 lg:p-5">
         <h2 className="text-foreground-strong flex items-center gap-1.5 text-sm font-bold">
           <HugeiconsIcon
             icon={Tick02Icon}
@@ -126,7 +126,7 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
           {article.keyPoints.map((point) => (
             <li
               key={point}
-              className="text-primary-900/80 xs:text-[0.82rem] flex items-start gap-2 text-[0.74rem] leading-relaxed"
+              className="text-primary-900/80 flex items-start gap-2 text-sm leading-relaxed"
             >
               <span className="bg-success-soft text-success mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full">
                 <HugeiconsIcon

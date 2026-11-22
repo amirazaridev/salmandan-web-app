@@ -9,7 +9,7 @@ export function EmergencySkeleton() {
   return (
     <SkeletonScreen
       label="در حال بارگذاری تماس اضطراری…"
-      className="flex flex-col gap-5 px-4 pt-5 pb-4 sm:gap-6"
+      className="flex flex-col gap-5 px-4 pt-5 pb-4 sm:gap-6 md:px-6 lg:px-8 lg:pt-8"
     >
       <SkeletonBlock className="rounded-card mx-auto mt-10 aspect-16/11 w-full max-w-sm" />
 

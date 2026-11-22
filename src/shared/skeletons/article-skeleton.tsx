@@ -13,7 +13,7 @@ export function ArticleSkeleton() {
   return (
     <SkeletonScreen
       label="در حال بارگذاری مقاله…"
-      className="flex flex-col gap-4 px-4 pt-4 pb-4 sm:gap-5"
+      className="flex flex-col gap-4 px-4 pt-4 pb-4 sm:gap-5 md:px-6 md:pt-6 lg:mx-auto lg:max-w-4xl lg:px-8 lg:pt-8"
     >
       <SkeletonBlock className="h-4 w-32 rounded-md" />
 

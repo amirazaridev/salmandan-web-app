@@ -133,6 +133,7 @@
 
   /* Container & breakpoints */
   --container-app: 76rem;
+  --sidebar-width: 15rem;
   --breakpoint-xs: 23.75rem; /* 380px */
   --breakpoint-sm: 40rem;
   --breakpoint-md: 48rem;

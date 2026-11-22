@@ -20,7 +20,7 @@ export function BackButton() {
       asChild
       variant="secondary"
       size="icon-lg"
-      className="xs:size-11 text-primary-700 fixed z-40 ms-5 mt-5 size-10 border-white/70 bg-white/60 shadow-sm backdrop-blur-xl active:scale-95"
+      className="text-primary-700 fixed top-4 right-4 z-[60] xs:size-11 size-10 shrink-0 border-white/70 bg-white/60 shadow-xs backdrop-blur-xl active:scale-95 md:top-6 md:right-[calc(var(--sidebar-width)_+_1.5rem)] lg:top-8 lg:right-[calc(var(--sidebar-width)_+_2rem)]"
     >
       <Link href={safeHref} aria-label="بازگشت">
         <HugeiconsIcon

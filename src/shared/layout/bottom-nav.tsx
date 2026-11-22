@@ -3,42 +3,21 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  BookOpen01Icon,
-  Home01Icon,
-  Notification03Icon,
-  Pulse01Icon,
-  UserCircleIcon,
-} from "@hugeicons/core-free-icons";
-
-import { cn } from "@/shared/lib/utils";
-
-const navItems = [
-  { label: "حال امروز", href: "/dashboard/symptoms", icon: Pulse01Icon },
-  { label: "آموزش‌ها", href: "/dashboard/education", icon: BookOpen01Icon },
-  { label: "خانه", href: "/dashboard", icon: Home01Icon },
-  {
-    label: "برنامه من",
-    href: "/dashboard/reminders",
-    icon: Notification03Icon,
-  },
-  { label: "پروفایل", href: "/dashboard/profile", icon: UserCircleIcon },
-] as const;
+import { cn, isNavItemActive } from "@/shared/lib/utils";
+import { navItems } from "@/shared/constants/nav-items";
 
 export function BottomNav() {
   const pathname = usePathname();
 
   const activeIndex = navItems.findIndex((item) =>
-    item.href === "/dashboard"
-      ? pathname === "/dashboard"
-      : pathname.startsWith(item.href),
+    isNavItemActive(item.href, pathname),
   );
   const currentIndex = activeIndex === -1 ? 2 : activeIndex;
 
   return (
     <nav
       aria-label="منوی اصلی"
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-50 mx-auto w-full max-w-lg px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-50 mx-auto w-full max-w-lg px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden"
     >
       <div className="to-primary-100/55 pointer-events-auto rounded-[2rem] border border-white/70 bg-linear-to-b from-white/80 via-white/65 p-2 shadow-lg backdrop-blur-2xl backdrop-saturate-150">
         <div className="relative grid grid-cols-5 items-start">
@@ -75,7 +54,7 @@ export function BottomNav() {
                 </span>
                 <span
                   className={cn(
-                    "xs:text-[0.75rem] text-[0.7rem] leading-none font-semibold transition-colors duration-300",
+                    "text-xs leading-none font-semibold transition-colors duration-300",
                     isActive ? "text-primary-800" : "text-primary-700/60",
                   )}
                 >

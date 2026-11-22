@@ -63,7 +63,7 @@ export function CategoryFilters({
             {option.label}
             <span
               className={cn(
-                "flex size-5 items-center justify-center rounded-full text-[0.65rem] font-bold",
+                "flex size-5 items-center justify-center rounded-full text-xs font-bold",
                 selected ? "bg-white/25 text-white" : "bg-primary-100/80 text-primary-700",
               )}
             >

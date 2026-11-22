@@ -16,6 +16,7 @@ export function PersonalInfoCard({
   values,
   editing,
   onChange,
+  onRequestEdit,
 }: PersonalInfoCardProps) {
   return (
     <section aria-labelledby="personal-info-title" className="space-y-3">
@@ -39,6 +40,7 @@ export function PersonalInfoCard({
             value={values[field.key]}
             editing={editing}
             onChange={(value) => onChange(field.key, value)}
+            onRequestEdit={onRequestEdit}
           />
         ))}
       </GlassCard>

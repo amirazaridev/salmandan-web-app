@@ -63,7 +63,7 @@ function SkeletonCard({
     <GlassCard
       glass={glass}
       aria-hidden="true"
-      className={cn(padded && "xs:p-4 p-3 sm:p-5", className)}
+      className={cn(padded && "xs:p-4 p-3 sm:p-5 lg:p-6", className)}
       {...props}
     >
       {children}

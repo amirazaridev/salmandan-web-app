@@ -46,7 +46,7 @@ export function ReminderCard({
             <h3 className="text-foreground-strong truncate text-sm font-bold sm:text-base">
               {reminder.title}
             </h3>
-            <span className="bg-primary-50/85 text-primary-700 flex shrink-0 items-center gap-1 rounded-pill px-2 py-1 text-[0.68rem] font-semibold">
+            <span className="bg-primary-50/85 text-primary-700 flex shrink-0 items-center gap-1 rounded-pill px-2 py-1 text-xs font-semibold">
               <HugeiconsIcon
                 icon={Clock01Icon}
                 className="size-3.5"
@@ -67,7 +67,7 @@ export function ReminderCard({
             variant={reminder.done ? "primary" : "secondary"}
             size="xs"
             className={cn(
-              "mt-3 h-8 w-full max-w-44 gap-1.5 text-[0.72rem]",
+              "mt-3 h-10 w-full max-w-44 gap-1.5 text-xs",
               !reminder.done && "bg-white/60",
             )}
           >

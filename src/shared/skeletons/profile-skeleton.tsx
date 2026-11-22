@@ -42,7 +42,7 @@ export function ProfileSkeleton() {
   return (
     <SkeletonScreen
       label="در حال بارگذاری پروفایل…"
-      className="flex flex-col gap-4 px-4 pt-4 pb-4 sm:gap-5"
+      className="flex flex-col gap-4 px-4 pt-4 pb-4 sm:gap-5 md:px-6 md:pt-6 lg:px-8 lg:pt-8"
     >
       <SkeletonCard padded={false} className="p-4 sm:p-5">
         <div className="flex items-center gap-3 sm:gap-4">

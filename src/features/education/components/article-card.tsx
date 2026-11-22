@@ -33,7 +33,7 @@ export function ArticleCard({ article }: { article: EducationArticle }) {
           <div
             aria-hidden="true"
             className={cn(
-              "xs:w-24 xs:h-24 relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-linear-to-br transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none",
+              "xs:w-24 xs:h-24 relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-linear-to-br transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none lg:h-28 lg:w-28",
               category.placeholderClassName,
             )}
           >
@@ -49,7 +49,7 @@ export function ArticleCard({ article }: { article: EducationArticle }) {
             <div className="min-w-0">
               <Badge
                 className={cn(
-                  "h-6 gap-1 px-2 text-[0.62rem] font-bold",
+                  "h-6 gap-1 px-2 text-xs font-bold",
                   category.badgeClassName,
                 )}
               >
@@ -61,13 +61,13 @@ export function ArticleCard({ article }: { article: EducationArticle }) {
                 {category.label}
               </Badge>
 
-              <h3 className="text-foreground-strong xs:text-[0.92rem] group-hover:text-primary-800 mt-1.5 line-clamp-2 text-[0.82rem] leading-snug font-bold transition-colors duration-300">
+              <h3 className="text-foreground-strong group-hover:text-primary-800 mt-1.5 line-clamp-2 text-sm leading-snug font-bold transition-colors duration-300 xs:text-base">
                 {article.title}
               </h3>
             </div>
 
             <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1.5">
-              <span className="text-subtle-foreground xs:text-[0.68rem] flex shrink-0 items-center gap-1 text-[0.62rem]">
+              <span className="text-subtle-foreground flex shrink-0 items-center gap-1 text-xs">
                 <HugeiconsIcon
                   icon={Clock01Icon}
                   className="size-3.5"
@@ -77,7 +77,7 @@ export function ArticleCard({ article }: { article: EducationArticle }) {
               </span>
 
               <div className="xs:gap-1.5 flex min-w-10 flex-1 items-center gap-1">
-                <span className="text-primary-700/80 xs:text-[0.66rem] shrink-0 text-[0.6rem] font-bold">
+                <span className="text-primary-700/80 shrink-0 text-xs font-bold">
                   {article.progress}٪
                 </span>
                 <span
@@ -98,7 +98,7 @@ export function ArticleCard({ article }: { article: EducationArticle }) {
               <span
                 className={cn(
                   buttonVariants({ variant: "secondary", size: "xs" }),
-                  "text-primary-700 xs:h-8 xs:px-2 xs:text-[0.66rem] group-hover:border-primary-600 group-hover:bg-primary-600 h-7 gap-1 border-white/70 bg-white/60 px-2 text-[0.62rem] font-bold shadow-xs backdrop-blur-sm transition-colors duration-300 group-hover:text-white",
+                  "text-primary-700 group-hover:border-primary-600 group-hover:bg-primary-600 h-8 gap-1 border-white/70 bg-white/60 px-2 text-xs font-bold shadow-xs backdrop-blur-sm transition-colors duration-300 group-hover:text-white",
                 )}
               >
                 <HugeiconsIcon
