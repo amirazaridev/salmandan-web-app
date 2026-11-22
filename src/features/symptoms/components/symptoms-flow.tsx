@@ -2,13 +2,9 @@
 
 import { useMemo, useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  ArrowLeft01Icon,
-  ArrowRight01Icon,
-} from "@hugeicons/core-free-icons";
+import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 
 import { Button } from "@/shared/ui/button";
-import { HomeHeader } from "@/features/overview/components/home-header";
 import {
   baseQuestions,
   buildSteps,
@@ -72,20 +68,18 @@ export function SymptomsFlow() {
 
   return (
     <main className="flex flex-col gap-4 px-4 pt-7 pb-4 sm:gap-5">
-      <HomeHeader />
-
       {phase === "questions" ? (
         <>
           <div className="px-1">
-            <div className="mb-1.5 flex items-center justify-between text-[0.68rem] font-semibold text-primary-700">
+            <div className="text-primary-700 mb-1.5 flex items-center justify-between text-[0.68rem] font-semibold">
               <span>
                 مرحله {index + 1} از {steps.length}
               </span>
               <span>{progress}٪</span>
             </div>
-            <div className="bg-primary-100/70 h-2 overflow-hidden rounded-pill">
+            <div className="bg-primary-100/70 rounded-pill h-2 overflow-hidden">
               <div
-                className="bg-primary-600 h-full rounded-pill transition-all duration-500"
+                className="bg-primary-600 rounded-pill h-full transition-all duration-500"
                 style={{ width: `${progress}%` }}
               />
             </div>

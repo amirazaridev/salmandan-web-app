@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 
 import { RemindersPlanner } from "@/features/reminders/components/reminders-planner";
+import { RemindersSkeleton } from "@/shared/skeletons/reminders-skeleton";
 
 export const metadata: Metadata = {
   title: "برنامه من | سامانه خودمراقبتی",
@@ -10,13 +11,7 @@ export const metadata: Metadata = {
 
 export default function RemindersPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="text-subtle-foreground flex min-h-dvh items-center justify-center px-4 text-sm">
-          در حال بارگذاری برنامه…
-        </div>
-      }
-    >
+    <Suspense fallback={<RemindersSkeleton />}>
       <RemindersPlanner />
     </Suspense>
   );

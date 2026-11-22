@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   AmbulanceIcon,
-  ArrowRight01Icon,
   PhoneCallIcon,
 } from "@hugeicons/core-free-icons";
 
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
 import { GlassCard } from "@/shared/ui/glass-card";
+import Image from "next/image";
+import { AspectRatio } from "@/shared/ui/aspect-ratio";
 
 export const metadata: Metadata = {
   title: "تماس اضطراری | سامانه خودمراقبتی",
@@ -21,25 +21,17 @@ const NURSE_PHONE = "tel:+980000000000";
 export default function EmergencyPage() {
   return (
     <main className="flex flex-col gap-5 px-4 pt-5 pb-4 sm:gap-6">
-      <div className="flex items-center">
-        <Button
-          asChild
-          variant="secondary"
-          size="icon-lg"
-          className="xs:size-11 text-primary-700 size-10 border-white/70 bg-white/60 shadow-sm backdrop-blur-xl active:scale-95"
-        >
-          <Link href="/dashboard" aria-label="بازگشت به خانه">
-            <HugeiconsIcon
-              icon={ArrowRight01Icon}
-              className="size-5.5"
-              strokeWidth={2}
-            />
-          </Link>
-        </Button>
-      </div>
+      <AspectRatio ratio={16 / 11} className="w-full max-w-sm rounded-card overflow-hidden bg-muted mx-auto mt-10">
+        <Image
+        className="object-cover"
+          fill
+          alt="emergency"
+          src="/images/emergency.png"
+        />
+      </AspectRatio>
 
       <section className="text-center">
-        <Badge variant="destructive" className="mb-3 px-3 text-[0.7rem]">
+        <Badge variant="destructive" className="mt-6 mb-3 px-3 text-[0.7rem]">
           کمک فوری
         </Badge>
         <h1 className="text-foreground-strong text-2xl font-bold">

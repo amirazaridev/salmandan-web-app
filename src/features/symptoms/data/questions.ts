@@ -16,12 +16,7 @@ export type AnswerValue = string | null;
 export type Answers = Record<string, AnswerValue>;
 
 export type OptionTone =
-  | "green"
-  | "blue"
-  | "yellow"
-  | "orange"
-  | "red"
-  | "purple";
+  "green" | "blue" | "yellow" | "orange" | "red" | "purple";
 
 export type QuestionOption = {
   value: string;
@@ -92,10 +87,13 @@ const appetiteOptions: QuestionOption[] = [
   { value: "good", label: "خوب", icon: Restaurant01Icon },
 ];
 
-const fluidOptions: QuestionOption[] = Array.from({ length: 9 }, (_, index) => ({
-  value: String(index),
-  label: index === 8 ? "۸+" : String(index),
-}));
+const fluidOptions: QuestionOption[] = Array.from(
+  { length: 9 },
+  (_, index) => ({
+    value: String(index),
+    label: index === 8 ? "۸+" : String(index),
+  }),
+);
 
 const bowelOptions: QuestionOption[] = [
   { value: "normal", label: "طبیعی", icon: CheckmarkCircle01Icon },
@@ -289,10 +287,7 @@ export function buildSteps(answers: Answers): Question[] {
   return steps;
 }
 
-export function getOptionLabel(
-  question: Question,
-  value: AnswerValue,
-): string {
+export function getOptionLabel(question: Question, value: AnswerValue): string {
   if (value == null || value === "") {
     return question.kind === "text" ? "بدون توضیح" : "—";
   }
