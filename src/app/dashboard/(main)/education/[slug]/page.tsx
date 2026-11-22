@@ -1,45 +1,55 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 import { ArticleDetail } from "@/features/education/components/article-detail";
-import {
-  educationArticles,
-  getArticleBySlug,
-} from "@/features/education/data/education-data";
-
-export const instant = false;
+import { toEducationArticle, type ApiArticle } from "@/features/education/lib/api";
+import { ApiError, apiFetch, getToken } from "@/shared/lib/api-server";
 
 type ArticlePageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export function generateStaticParams() {
-  return educationArticles.map((article) => ({ slug: article.slug }));
-}
-
 export async function generateMetadata({
   params,
 }: ArticlePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const article = getArticleBySlug(slug);
 
-  if (!article) {
+  try {
+    const article = (await apiFetch<ApiArticle>(`/articles/${encodeURIComponent(slug)}`)).data;
+    return {
+      title: `${article.title} | سامانه خودمراقبتی`,
+      description: article.excerpt,
+    };
+  } catch {
     return { title: "مقاله یافت نشد | سامانه خودمراقبتی" };
   }
-
-  return {
-    title: `${article.title} | سامانه خودمراقبتی`,
-    description: article.excerpt,
-  };
 }
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params;
-  const article = getArticleBySlug(slug);
 
-  if (!article) {
-    notFound();
+  if (!(await getToken())) {
+    redirect("/login");
   }
 
-  return <ArticleDetail article={article} />;
+  let article: ApiArticle;
+  try {
+    article = (await apiFetch<ApiArticle>(`/articles/${encodeURIComponent(slug)}`)).data;
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401) {
+      redirect("/login");
+    }
+    if (error instanceof ApiError && error.status === 404) {
+      notFound();
+    }
+    throw error;
+  }
+
+  // Remount when the saved progress changes after a router.refresh().
+  return (
+    <ArticleDetail
+      key={article.progress}
+      article={toEducationArticle(article)}
+    />
+  );
 }

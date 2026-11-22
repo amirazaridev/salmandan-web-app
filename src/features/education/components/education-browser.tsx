@@ -7,22 +7,27 @@ import { BookOpen02Icon } from "@hugeicons/core-free-icons";
 import { GlassCard } from "@/shared/ui/glass-card";
 import { ArticleCard } from "@/features/education/components/article-card";
 import { CategoryFilter } from "@/features/education/components/category-filter";
-import {
-  educationArticles,
-  type EducationCategoryId,
-} from "@/features/education/data/education-data";
+import type { EducationArticle } from "@/features/education/data/education-data";
+import type { ReadingSummary } from "@/features/education/lib/api";
 import { ReadingProgressCard } from "./reading-progress-card";
 
+type EducationBrowserProps = {
+  articles: EducationArticle[];
+  summary: ReadingSummary;
+};
 
-export function EducationBrowser() {
-  const [category, setCategory] = React.useState<EducationCategoryId>("all");
+export function EducationBrowser({
+  articles,
+  summary,
+}: EducationBrowserProps) {
+  const [category, setCategory] = React.useState<"all" | EducationArticle["category"]>("all");
 
   const visibleArticles = React.useMemo(
     () =>
       category === "all"
-        ? educationArticles
-        : educationArticles.filter((article) => article.category === category),
-    [category],
+        ? articles
+        : articles.filter((article) => article.category === category),
+    [articles, category],
   );
 
   return (
@@ -36,7 +41,7 @@ export function EducationBrowser() {
 
       <CategoryFilter value={category} onChange={setCategory} />
 
-      <ReadingProgressCard />
+      <ReadingProgressCard summary={summary} />
 
       {visibleArticles.length > 0 ? (
         <div className="flex flex-col gap-3 sm:grid sm:grid-cols-2 xl:grid-cols-3">
@@ -50,18 +55,12 @@ export function EducationBrowser() {
           className="flex flex-col items-center gap-2 px-5 py-8 text-center"
         >
           <span className="bg-primary-100/70 text-primary-600 flex size-12 items-center justify-center rounded-full">
-            <HugeiconsIcon
-              icon={BookOpen02Icon}
-              className="size-6"
-              strokeWidth={1.6}
-            />
+            <HugeiconsIcon icon={BookOpen02Icon} className="size-6" strokeWidth={1.6} />
           </span>
           <p className="text-foreground-strong text-sm font-bold">
             مقاله‌ای در این دسته پیدا نشد
           </p>
-          <p className="text-subtle-foreground text-xs">
-            دسته دیگری را انتخاب کنید.
-          </p>
+          <p className="text-subtle-foreground text-xs">دسته دیگری را انتخاب کنید.</p>
         </GlassCard>
       )}
     </section>

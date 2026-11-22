@@ -1,6 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   CreditCardIcon,
@@ -41,6 +43,8 @@ const loginSchema = z.object({
 type LoginValues = z.infer<typeof loginSchema>;
 
 function LoginForm() {
+  const router = useRouter();
+  const [serverError, setServerError] = useState<string | null>(null);
   const form = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
@@ -50,9 +54,39 @@ function LoginForm() {
     },
   });
 
-  function onSubmit(values: LoginValues) {
-    // TODO: send the credentials to the authentication API.
-    void values;
+  async function onSubmit(values: LoginValues) {
+    setServerError(null);
+
+    try {
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      const payload = (await response.json().catch(() => ({}))) as {
+        message?: string;
+        errors?: Record<string, string[]>;
+      };
+
+      if (!response.ok) {
+        if (payload.errors) {
+          for (const [field, messages] of Object.entries(payload.errors)) {
+            if (field in values) {
+              form.setError(field as keyof LoginValues, {
+                message: messages?.[0] ?? "مقدار این فیلد معتبر نیست.",
+              });
+            }
+          }
+        }
+        setServerError(payload.message ?? "ورود با موفقیت انجام نشد.");
+        return;
+      }
+
+      router.replace("/dashboard");
+      router.refresh();
+    } catch {
+      setServerError("ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.");
+    }
   }
 
   return (
@@ -158,23 +192,40 @@ function LoginForm() {
               )}
             />
 
+            {serverError && (
+              <p
+                role="alert"
+                className="bg-danger/10 text-danger rounded-2xl px-3 py-2 text-center text-xs font-bold"
+              >
+                {serverError}
+              </p>
+            )}
+
+            {process.env.NODE_ENV !== "production" && (
+              <p className="text-subtle-foreground text-center text-[11px]">
+                کاربر آزمایشی: <span dir="ltr">1234567891 / password</span>
+              </p>
+            )}
+
             {/* Submit */}
             <Button
               type="submit"
               variant="primary"
               size="full"
               className="mt-2"
-              asChild
+              disabled={form.formState.isSubmitting}
             >
-              <Link href="/dashboard">
-                <span className="w-full text-center">ورود به سامانه</span>
-                <HugeiconsIcon
-                  icon={LogInIcon}
-                  size={30}
-                  strokeWidth={1.9}
-                  className="absolute inset-e-6 top-1/2 -translate-y-1/2"
-                />
-              </Link>
+              <span className="w-full text-center">
+                {form.formState.isSubmitting
+                  ? "در حال ورود..."
+                  : "ورود به سامانه"}
+              </span>
+              <HugeiconsIcon
+                icon={LogInIcon}
+                size={30}
+                strokeWidth={1.9}
+                className="absolute inset-e-6 top-1/2 -translate-y-1/2"
+              />
             </Button>
           </form>
         </Form>

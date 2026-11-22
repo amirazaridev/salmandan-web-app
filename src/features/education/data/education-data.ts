@@ -31,6 +31,8 @@ export type EducationArticle = {
   category: ArticleCategoryId;
   readMinutes: number;
   progress: number;
+  /** Absolute path from the API, e.g. /images/education/zisti.png */
+  coverImage?: string;
   content: string[];
   keyPoints: string[];
 };

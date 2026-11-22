@@ -1,6 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Clock01Icon, PlayIcon } from "@hugeicons/core-free-icons";
+import { Clock01Icon, PlayIcon, Tick02Icon } from "@hugeicons/core-free-icons";
 
 import { Badge } from "@/shared/ui/badge";
 import { buttonVariants } from "@/shared/ui/button";
@@ -10,9 +11,12 @@ import {
   articleCategories,
   type EducationArticle,
 } from "@/features/education/data/education-data";
+import { imageProxyUrl } from "@/features/education/lib/api";
 
 export function ArticleCard({ article }: { article: EducationArticle }) {
   const category = articleCategories[article.category];
+  const imageUrl = imageProxyUrl(article.coverImage);
+  const completed = article.progress === 100;
 
   return (
     <Link
@@ -37,12 +41,28 @@ export function ArticleCard({ article }: { article: EducationArticle }) {
               category.placeholderClassName,
             )}
           >
-            <HugeiconsIcon
-              icon={category.icon}
-              className="xs:size-10 size-9 transition-transform duration-500 ease-out group-hover:scale-110 motion-reduce:transition-none"
-              strokeWidth={1.4}
-            />
+            {imageUrl ? (
+              <Image
+                src={imageUrl}
+                alt=""
+                fill
+                unoptimized
+                sizes="112px"
+                className="object-cover"
+              />
+            ) : (
+              <HugeiconsIcon
+                icon={category.icon}
+                className="xs:size-10 size-9 transition-transform duration-500 ease-out group-hover:scale-110 motion-reduce:transition-none"
+                strokeWidth={1.4}
+              />
+            )}
             <span className="absolute inset-0 bg-linear-to-t from-white/20 to-transparent" />
+            {completed && (
+              <span className="bg-success absolute top-1 right-1 z-10 flex size-6 items-center justify-center rounded-full text-white shadow-md">
+                <HugeiconsIcon icon={Tick02Icon} className="size-3.5" strokeWidth={3} />
+              </span>
+            )}
           </div>
 
           <div className="flex min-w-0 flex-1 flex-col justify-between gap-2">
@@ -53,11 +73,7 @@ export function ArticleCard({ article }: { article: EducationArticle }) {
                   category.badgeClassName,
                 )}
               >
-                <HugeiconsIcon
-                  icon={category.icon}
-                  className="size-3"
-                  strokeWidth={2.2}
-                />
+                <HugeiconsIcon icon={category.icon} className="size-3" strokeWidth={2.2} />
                 {category.label}
               </Badge>
 
@@ -68,11 +84,7 @@ export function ArticleCard({ article }: { article: EducationArticle }) {
 
             <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1.5">
               <span className="text-subtle-foreground flex shrink-0 items-center gap-1 text-xs">
-                <HugeiconsIcon
-                  icon={Clock01Icon}
-                  className="size-3.5"
-                  strokeWidth={1.8}
-                />
+                <HugeiconsIcon icon={Clock01Icon} className="size-3.5" strokeWidth={1.8} />
                 {article.readMinutes} دقیقه
               </span>
 
@@ -102,11 +114,11 @@ export function ArticleCard({ article }: { article: EducationArticle }) {
                 )}
               >
                 <HugeiconsIcon
-                  icon={PlayIcon}
+                  icon={completed ? Tick02Icon : PlayIcon}
                   className="size-3.5"
                   strokeWidth={2.2}
                 />
-                ادامه مطالعه
+                {completed ? "مطالعه شد" : "ادامه مطالعه"}
               </span>
             </div>
           </div>
