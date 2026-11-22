@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { BackButton } from "@/shared/ui/back-button";
+import { DashboardHeader } from "@/shared/layout/dashboard-header";
 
 export const metadata: Metadata = {
   title: "خانه | سامانه خودمراقبتی",
@@ -13,8 +13,9 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div>
-      <BackButton />
+    <div className="relative z-10 flex flex-1 flex-col pb-8">
+      <DashboardHeader showBack />
+
       {children}
     </div>
   );

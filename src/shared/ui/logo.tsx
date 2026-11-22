@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-type Props = { variants?: "default" | "landing" };
+type Props = { variants?: "default" | "landing" | "sidebar" };
 
 const URL_LOGO = "/images/logo.png";
 
@@ -28,6 +28,26 @@ export default function Logo({ variants = "default" }: Props) {
           همراهی هوشمند برای مدیریت بهتر سلامت و افزایش کیفیت زندگی
         </p>
       </div>
+    );
+
+  if (variants == "sidebar")
+    return (
+      <Link className="hidden items-center md:flex" href="/dashboard">
+        <Image
+          src={URL_LOGO}
+          alt="لوگوی سامانه خودمراقبتی"
+          width={60}
+          height={120}
+          loading="eager"
+          fetchPriority="high"
+          className="h-auto w-15 drop-shadow-sm md:w-20"
+        />
+        <h1 className="text-foreground-strong text-md leading-relaxed font-bold">
+          سامانه خودمراقبتی
+          <br />
+          <span className="text-primary-600 text-xs">بیمار سالمند مبتلا به سرطان</span>
+        </h1>
+      </Link>
     );
   return (
     <Link href="/" className="flex items-center gap-x-2">
