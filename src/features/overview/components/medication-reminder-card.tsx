@@ -66,6 +66,8 @@ export function MedicationReminderCard() {
                 src="/images/Pill.png"
                 alt="یادآوری مصرف دارو"
                 fill
+                loading="eager"
+                fetchPriority="high"
                 sizes="(max-width: 23.75rem) 4rem, 7rem"
                 className="object-contain p-1"
               />

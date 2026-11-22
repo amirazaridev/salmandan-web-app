@@ -2,18 +2,20 @@
 
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  Notification03Icon,
-  PhoneCallIcon,
-} from "@hugeicons/core-free-icons";
+import { Notification03Icon, PhoneCallIcon } from "@hugeicons/core-free-icons";
 
 import { Avatar, AvatarFallback } from "@/shared/ui/avatar";
 import { Badge } from "@/shared/ui/badge";
 import { dashboardUser } from "@/features/overview/data/home-data";
 import { useNotifications } from "@/features/notifications/context/notifications-context";
+import { usePathname } from "next/navigation";
 
 export function HomeHeader() {
   const { unreadCount } = useNotifications();
+
+  const pathname = usePathname();
+  const withFrom = (target: string) =>
+    `${target}?from=${encodeURIComponent(pathname)}`;
 
   return (
     <header className="flex items-center justify-between gap-3 px-4 pt-4">
@@ -39,7 +41,7 @@ export function HomeHeader() {
 
       <div className="flex shrink-0 items-center gap-2.5">
         <Link
-          href="/dashboard/notifications"
+          href={withFrom("/dashboard/notifications")}
           aria-label={`اعلانها، ${unreadCount} اعلان خوانده نشده`}
           className="to-primary-100/50 text-primary-700 xs:size-12 relative flex size-11 shrink-0 items-center justify-center rounded-full border border-white/60 bg-linear-to-b from-white/70 shadow-sm backdrop-blur-xl transition-transform duration-300 active:scale-95"
         >
@@ -56,7 +58,7 @@ export function HomeHeader() {
         </Link>
 
         <Link
-          href="/dashboard/emergency"
+          href={withFrom("/dashboard/emergency")}
           aria-label="تماس اضطراری"
           className="to-primary-100/50 text-primary-700 xs:size-12 relative flex size-11 shrink-0 items-center justify-center rounded-full border border-white/60 bg-linear-to-b from-white/70 shadow-sm backdrop-blur-xl transition-transform duration-300 active:scale-95"
         >

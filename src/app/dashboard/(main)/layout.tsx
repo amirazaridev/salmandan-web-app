@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-import { BottomNav } from "@/shared/ui/bottom-nav";
-import { HomeHeader } from "@/features/overview/components/home-header";
+import { BottomNav } from "@/shared/layout/bottom-nav";
+import { HomeHeader } from "@/shared/layout/home-header";
 
 export const metadata: Metadata = {
   title: "خانه | سامانه خودمراقبتی",
