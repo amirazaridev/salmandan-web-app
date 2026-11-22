@@ -23,9 +23,9 @@ export function ProfileIdentityCard({
   onEdit,
 }: ProfileIdentityCardProps) {
   return (
-    <GlassCard glass="card" className="p-4 sm:p-5">
+    <GlassCard glass="card" className="p-4 sm:p-5 lg:p-6">
       <div className="flex items-center gap-3 sm:gap-4">
-        <Avatar className="size-16 shrink-0 border-2 border-white/80 shadow-md after:hidden sm:size-18">
+        <Avatar className="size-16 shrink-0 border-2 border-white/80 shadow-md after:hidden sm:size-18 lg:size-20">
           <AvatarFallback className="from-primary-400 to-primary-700 bg-linear-to-br text-2xl font-bold text-white">
             {profileUser.fallback}
           </AvatarFallback>
@@ -35,7 +35,7 @@ export function ProfileIdentityCard({
           <h1 className="text-primary-700/70 text-xs font-semibold sm:text-sm">
             پروفایل من
           </h1>
-          <p className="text-foreground-strong mt-0.5 truncate text-xl font-bold sm:text-2xl">
+          <p className="text-foreground-strong mt-0.5 truncate text-xl font-bold sm:text-2xl lg:text-3xl">
             {name}
           </p>
           <p className="text-primary-700/80 mt-1.5 flex flex-wrap items-center gap-x-2 text-xs font-semibold sm:text-sm">
