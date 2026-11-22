@@ -1,9 +1,14 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 
 import type { ApiUser } from "@/features/profile/lib/api";
-import { ApiError, apiFetch } from "@/shared/lib/api-server";
+import {
+  ApiError,
+  apiFetch,
+  clearTokenCookie,
+} from "@/shared/lib/api-server";
 
 export type UpdateProfileResult = {
   ok: boolean;
@@ -20,6 +25,8 @@ export async function updateProfileAction(
     gender: values.gender || null,
     cancerType: values.cancerType || null,
     treatmentStage: values.treatmentStage || null,
+    phone: values.phone?.trim() || null,
+    address: values.address?.trim() || null,
   };
 
   try {
@@ -31,6 +38,10 @@ export async function updateProfileAction(
     return { ok: true, message: result.message };
   } catch (error) {
     if (error instanceof ApiError) {
+      if (error.status === 401) {
+        await clearTokenCookie();
+        redirect("/login");
+      }
       const errors: Record<string, string> = {};
       for (const [field, messages] of Object.entries(error.errors ?? {})) {
         errors[field] = messages?.[0] ?? "مقدار این فیلد معتبر نیست.";

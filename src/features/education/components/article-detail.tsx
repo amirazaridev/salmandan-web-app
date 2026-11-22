@@ -48,6 +48,10 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
             body: JSON.stringify({ progress: value }),
           },
         );
+        if (response.status === 401) {
+          router.replace("/login");
+          return;
+        }
         if (!response.ok) throw new Error("save failed");
         router.refresh();
       } catch {
@@ -108,6 +112,10 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
           body: JSON.stringify({ progress: 100 }),
         },
       );
+      if (response.status === 401) {
+        router.replace("/login");
+        return;
+      }
       if (!response.ok) throw new Error("save failed");
 
       progressRef.current = 100;

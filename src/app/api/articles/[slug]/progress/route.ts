@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { ApiError, apiFetch } from "@/shared/lib/api-server";
+import {
+  ApiError,
+  apiFetch,
+  clearTokenCookie,
+} from "@/shared/lib/api-server";
 import type { ApiArticle } from "@/features/education/lib/api";
 
 type ProgressBody = { progress?: number };
@@ -32,6 +36,13 @@ export async function PATCH(
     return NextResponse.json({ message: payload.message, data: payload.data });
   } catch (error) {
     if (error instanceof ApiError) {
+      if (error.status === 401) {
+        await clearTokenCookie();
+        return NextResponse.json(
+          { message: "نشست شما منقضی شد. لطفاً دوباره وارد شوید." },
+          { status: 401 },
+        );
+      }
       return NextResponse.json(
         { message: error.message, errors: error.errors },
         { status: error.status },

@@ -1,7 +1,13 @@
 "use server";
 
+import { redirect } from "next/navigation";
+
 import type { Answers } from "@/features/symptoms/data/questions";
-import { ApiError, apiFetch } from "@/shared/lib/api-server";
+import {
+  ApiError,
+  apiFetch,
+  clearTokenCookie,
+} from "@/shared/lib/api-server";
 
 export type SymptomRecordDTO = {
   id: number;
@@ -39,6 +45,10 @@ export async function saveSymptomsAction(
     return { ok: true, message: result.message, record: result.data };
   } catch (error) {
     if (error instanceof ApiError) {
+      if (error.status === 401) {
+        await clearTokenCookie();
+        redirect("/login");
+      }
       return { ok: false, message: error.message };
     }
 

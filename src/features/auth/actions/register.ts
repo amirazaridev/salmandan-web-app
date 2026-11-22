@@ -43,6 +43,7 @@ export async function registerAction(
         gender: values.gender,
         cancerType: values.cancerType,
         treatmentStage: values.treatmentStage,
+        remember: true,
       }),
       cache: "no-store",
     });
@@ -75,7 +76,7 @@ export async function registerAction(
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
     path: "/",
-    maxAge: 60 * 60 * 24,
+    maxAge: 60 * 60 * 24 * 30,
   });
 
   return { ok: true, message: payload.message ?? "ثبتنام با موفقیت انجام شد." };

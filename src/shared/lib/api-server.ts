@@ -16,6 +16,17 @@ export async function getToken(): Promise<string | null> {
   return store.get(TOKEN_COOKIE)?.value ?? null;
 }
 
+export async function clearTokenCookie(): Promise<void> {
+  const store = await cookies();
+  store.set(TOKEN_COOKIE, "", {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 0,
+  });
+}
+
 export type ApiEnvelope<T> = {
   message: string;
   data: T;

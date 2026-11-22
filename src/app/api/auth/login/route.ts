@@ -12,7 +12,6 @@ export async function POST(request: NextRequest) {
   const body = (await request.json().catch(() => ({}))) as LoginBody;
   const nationalCode = body.nationalCode?.trim() ?? "";
   const password = body.password ?? "";
-  const remember = body.remember === true;
 
   if (!nationalCode || !password) {
     return NextResponse.json(
@@ -34,7 +33,7 @@ export async function POST(request: NextRequest) {
         Accept: "application/json",
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ nationalCode, password, remember }),
+      body: JSON.stringify({ nationalCode, password, remember: true }),
       cache: "no-store",
     });
     payload = await upstream.json().catch(() => ({}));
@@ -74,7 +73,7 @@ export async function POST(request: NextRequest) {
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
     path: "/",
-    maxAge: remember ? 60 * 60 * 24 * 30 : 60 * 60 * 24,
+    maxAge: 60 * 60 * 24 * 30,
   });
 
   return response;

@@ -50,7 +50,7 @@ function LoginForm() {
     defaultValues: {
       nationalCode: "",
       password: "",
-      remember: false,
+      remember: true,
     },
   });
 
