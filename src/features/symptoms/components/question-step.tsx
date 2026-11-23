@@ -216,6 +216,7 @@ export function QuestionStep({ question, value, onChange }: QuestionStepProps) {
             value={value ?? ""}
             onChange={(event) => onChange(event.target.value)}
             placeholder="در صورت تمایل بنویسید…"
+            maxLength={500}
             className="min-h-24 text-sm"
           />
         ) : (

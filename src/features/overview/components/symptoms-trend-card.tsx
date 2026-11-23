@@ -1,34 +1,99 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { BarChartIcon } from "@hugeicons/core-free-icons";
-import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
-
-import { GlassCard } from "@/shared/ui/glass-card";
-import { ChartContainer, type ChartConfig } from "@/shared/ui/chart";
-import { ToggleGroup, ToggleGroupItem } from "@/shared/ui/toggle-group";
 import {
-  monthlySymptomData,
-  symptomChartConfig,
-  weeklySymptomData,
-} from "@/features/overview/data/home-data";
+  CartesianGrid,
+  LabelList,
+  Line,
+  LineChart,
+  XAxis,
+  YAxis,
+} from "recharts";
 
-const chartConfig: ChartConfig = { ...symptomChartConfig };
+import { Button } from "@/shared/ui/button";
+import { GlassCard } from "@/shared/ui/glass-card";
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@/shared/ui/chart";
+import { ToggleGroup, ToggleGroupItem } from "@/shared/ui/toggle-group";
+import { symptomChartConfig } from "@/features/overview/constants";
+import type { SymptomPoint } from "@/features/overview/lib/api";
+
+const metrics = [
+  { value: "pain", label: "درد" },
+  { value: "fatigue", label: "خستگی" },
+  { value: "nausea", label: "تهوع" },
+] as const;
+
+type Metric = (typeof metrics)[number]["value"];
 
 const ranges = [
   { value: "7d", label: "۷ روز اخیر" },
-  { value: "30d", label: "۳۰ روز اخیر" },
+  { value: "30d", label: "۴ هفته اخیر" },
 ] as const;
 
-export function SymptomsTrendCard() {
-  const [range, setRange] = React.useState<"7d" | "30d">("7d");
+type Range = (typeof ranges)[number]["value"];
+
+type SymptomsTrendCardProps = {
+  weekly: SymptomPoint[];
+  monthly: SymptomPoint[];
+};
+
+const toPersianNumber = (value: number) => value.toLocaleString("fa-IR");
+
+export function SymptomsTrendCard({
+  weekly,
+  monthly,
+}: SymptomsTrendCardProps) {
+  const [range, setRange] = React.useState<Range>("7d");
+  const [metric, setMetric] = React.useState<Metric>("pain");
+
+  const metricLabel =
+    metrics.find((item) => item.value === metric)?.label ?? "علائم";
+  const rangeLabel = ranges.find((item) => item.value === range)?.label ?? "";
+
+  const chartConfig: ChartConfig = React.useMemo(
+    () => ({
+      ...symptomChartConfig,
+      value: { label: metricLabel },
+    }),
+    [metricLabel],
+  );
+
+  const source = React.useMemo(
+    // The API sends both ranges oldest → newest, with today as the last weekly
+    // point. Keep that order so "(امروز)" lands on today instead of the oldest
+    // day, and the 4-week range starts at هفته اول.
+    () => (range === "7d" ? weekly : monthly),
+    [range, weekly, monthly],
+  );
 
   const data = React.useMemo(
     () =>
-      [...(range === "7d" ? weeklySymptomData : monthlySymptomData)].reverse(),
-    [range],
+      source.map((point, index) => {
+        const recorded = point.hasRecord !== false;
+        const value = recorded ? point[metric] : null;
+
+        return {
+          label:
+            range === "7d" && index === source.length - 1
+              ? `${point.label} (امروز)`
+              : point.label,
+          value,
+          display: recorded ? toPersianNumber(point[metric]) : "",
+        };
+      }),
+    [source, metric, range],
   );
+
+  const hasAnyRecord = data.some((item) => item.value !== null);
+  const missingCount = data.length - data.filter((item) => item.value !== null).length;
 
   return (
     <GlassCard glass="card" className="xs:p-4 p-3 sm:p-5 lg:p-6">
@@ -67,86 +132,127 @@ export function SymptomsTrendCard() {
         </ToggleGroup>
       </div>
 
-      <div className="text-primary-900/80 mt-4 flex items-center justify-center gap-5 text-xs font-semibold lg:gap-7 lg:text-sm">
-        <span className="flex items-center gap-1.5">
-          <span className="bg-chart-1 size-2.5 rounded-full" />
-          درد
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+        <span className="text-subtle-foreground ml-1 text-xs font-semibold sm:text-sm">
+          نمایش:
         </span>
-        <span className="flex items-center gap-1.5">
-          <span className="bg-chart-2 size-2.5 rounded-full" />
-          خستگی
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span className="bg-chart-3 size-2.5 rounded-full" />
-          تهوع
-        </span>
+        <ToggleGroup
+          type="single"
+          value={metric}
+          onValueChange={(value) => {
+            if (value === "pain" || value === "fatigue" || value === "nausea") {
+              setMetric(value);
+            }
+          }}
+          dir="rtl"
+          spacing={0}
+          aria-label="نوع علامت نمایش داده شده در نمودار"
+          className="rounded-full border border-white/70 bg-white/45 p-1 shadow-xs backdrop-blur-md"
+        >
+          {metrics.map((item) => (
+            <ToggleGroupItem
+              key={item.value}
+              value={item.value}
+              className="text-primary-800/80 hover:bg-primary-50/70 data-[state=on]:from-primary-100 data-[state=on]:to-primary-50 data-[state=on]:border-primary-300 h-9 gap-1.5 rounded-full px-3 text-xs font-bold data-[state=on]:bg-linear-to-b data-[state=on]:text-primary-900 sm:px-4 sm:text-sm"
+            >
+              <span
+                aria-hidden="true"
+                className="size-2.5 rounded-full"
+                style={{ backgroundColor: symptomChartConfig[item.value].color }}
+              />
+              {item.label}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
       </div>
 
-      <ChartContainer
-        config={chartConfig}
-        dir="ltr"
-        aria-label="نمودار روند علائم در روزهای اخیر"
-        className="mt-2 aspect-auto h-52 w-full sm:h-56 lg:h-72"
-      >
-        <LineChart
-          data={data}
-          margin={{ top: 14, right: 8, left: 0, bottom: 0 }}
-        >
-          <CartesianGrid
-            stroke="var(--color-primary-200)"
-            strokeOpacity={0.8}
-            strokeDasharray="0"
-            vertical
-            horizontal
-          />
-          <XAxis
-            dataKey="label"
-            axisLine={false}
-            tickLine={false}
-            tickMargin={10}
-            minTickGap={4}
-            interval="preserveStartEnd"
-            tick={{ fontSize: 11, fill: "var(--color-primary-800)" }}
-          />
-          <YAxis
-            width={30}
-            domain={[0, 8]}
-            ticks={[0, 2, 4, 6, 8]}
-            axisLine={false}
-            tickLine={false}
-            orientation="left"
-            tick={{ fontSize: 12, fill: "var(--color-primary-800)" }}
-          />
+      <div className="bg-primary-50/70 text-primary-900/80 mt-3 rounded-2xl px-3 py-2.5 text-xs leading-relaxed sm:text-sm">
+        <p className="font-bold">
+          نمودار {metricLabel} را در {rangeLabel} نشان میدهد.
+        </p>
+        <p>
+          عدد کمتر یعنی علائم خفیفتر؛ ۰ یعنی بدون علائم و ۱۰ یعنی شدیدترین
+          حالت.
+        </p>
+        {missingCount > 0 ? (
+          <p className="text-subtle-foreground mt-1">
+            در {toPersianNumber(missingCount)} مورد از این بازه علائمی ثبت نشده،
+            بنابراین عددی برای آنها نشان داده نمیشود.
+          </p>
+        ) : null}
+      </div>
 
-          <Line
-            type="monotone"
-            dataKey="pain"
-            stroke="var(--color-pain)"
-            strokeWidth={2.5}
-            dot={{ r: 4, fill: "#ffffff", strokeWidth: 2.5 }}
-            activeDot={false}
-            animationDuration={800}
-          />
-          <Line
-            type="monotone"
-            dataKey="fatigue"
-            stroke="var(--color-fatigue)"
-            strokeWidth={2.5}
-            dot={{ r: 4, fill: "#ffffff", strokeWidth: 2.5 }}
-            activeDot={false}
-            animationDuration={900}
-          />
-          <Line
-            type="monotone"
-            dataKey="nausea"
-            stroke="var(--color-nausea)"
-            strokeWidth={2.5}
-            dot={{ r: 4, fill: "#ffffff", strokeWidth: 2.5 }}
-            activeDot={false}
-            animationDuration={1000}
-          />
-        </LineChart>
-      </ChartContainer>
+      {hasAnyRecord ? (
+        <ChartContainer
+          config={chartConfig}
+          dir="ltr"
+          aria-label={`نمودار روند ${metricLabel} در ${rangeLabel}`}
+          className="mt-2 aspect-auto h-56 w-full sm:h-64 lg:h-72"
+        >
+          <LineChart
+            data={data}
+            margin={{ top: 22, right: 10, left: 0, bottom: 4 }}
+          >
+            <CartesianGrid
+              stroke="var(--color-primary-200)"
+              strokeOpacity={0.75}
+              vertical={false}
+            />
+            <XAxis
+              dataKey="label"
+              axisLine={false}
+              tickLine={false}
+              tickMargin={10}
+              interval={0}
+              tick={{ fontSize: 11, fill: "var(--color-primary-800)" }}
+            />
+            <YAxis
+              width={32}
+              domain={[0, 10]}
+              ticks={[0, 2, 4, 6, 8, 10]}
+              axisLine={false}
+              tickLine={false}
+              tick={{ fontSize: 12, fill: "var(--color-primary-800)" }}
+            />
+            <ChartTooltip
+              cursor={{ stroke: "var(--color-primary-300)", strokeWidth: 1 }}
+              content={<ChartTooltipContent />}
+            />
+            <Line
+              type="monotone"
+              dataKey="value"
+              stroke={`var(--color-${metric})`}
+              strokeWidth={3.5}
+              dot={{ r: 5, fill: "#ffffff", strokeWidth: 3 }}
+              activeDot={{ r: 7, fill: "#ffffff", strokeWidth: 3 }}
+              connectNulls={false}
+              animationDuration={600}
+            >
+              <LabelList
+                dataKey="display"
+                position="top"
+                offset={8}
+                fontSize={12}
+                fontWeight={700}
+                fill="var(--color-foreground-strong)"
+              />
+            </Line>
+          </LineChart>
+        </ChartContainer>
+      ) : (
+        <div className="flex flex-col items-center gap-2 py-8 text-center">
+          <p className="text-foreground-strong text-sm font-bold">
+            هنوز علائمی برای نمایش وجود ندارد
+          </p>
+          <p className="text-subtle-foreground max-w-sm text-xs leading-relaxed">
+            با ثبت علائم امروز، نمودار برای شما نمایش داده میشود و میتوانید
+            تغییرات حال خود را در روزهای آینده ببینید.
+          </p>
+          <Button asChild variant="secondary" size="sm" className="mt-1 h-9 text-xs">
+            <Link href="/dashboard/symptoms">ثبت علائم امروز</Link>
+          </Button>
+        </div>
+      )}
     </GlassCard>
   );
 }

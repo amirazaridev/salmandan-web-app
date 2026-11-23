@@ -3,16 +3,20 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Notification03Icon, PhoneCallIcon } from "@hugeicons/core-free-icons";
+import { PhoneCallIcon } from "@hugeicons/core-free-icons";
 
-import { dashboardUser } from "@/features/overview/data/home-data";
-import { useNotifications } from "@/features/notifications/context/notifications-context";
 import { Avatar, AvatarFallback } from "@/shared/ui/avatar";
-import { Badge } from "@/shared/ui/badge";
 import { BackButton } from "@/shared/ui/back-button";
 
-export function DashboardHeader({ showBack = false }: { showBack?: boolean }) {
-  const { unreadCount } = useNotifications();
+export function DashboardHeader({
+  showBack = false,
+  userName = null,
+}: {
+  showBack?: boolean;
+  userName?: string | null;
+}) {
+  const greeting = userName ? `${userName} عزیز` : "کاربر عزیز";
+  const fallback = userName?.trim().charAt(0) || "ک";
 
   const pathname = usePathname();
   const withFrom = (target: string) =>
@@ -32,13 +36,13 @@ export function DashboardHeader({ showBack = false }: { showBack?: boolean }) {
             className="xs:size-12 size-11 shrink-0 shadow-md ring-2 ring-white/70 after:hidden"
           >
             <AvatarFallback className="from-primary-400 to-primary-700 bg-linear-to-br text-lg font-bold text-white">
-              {dashboardUser.fallback}
+              {fallback}
             </AvatarFallback>
           </Avatar>
 
           <div className="min-w-0">
             <h1 className="text-foreground-strong xs:text-xl truncate text-lg font-bold md:text-2xl">
-              {dashboardUser.greeting}
+              {greeting}
             </h1>
             <p className="text-primary-700/75 xs:text-xs mt-0.5 line-clamp-2 text-xs leading-relaxed md:text-sm">
               به سامانه خودمراقبتی سالمندان خوش آمدید
@@ -48,23 +52,6 @@ export function DashboardHeader({ showBack = false }: { showBack?: boolean }) {
       )}
 
       <div className="flex shrink-0 items-center gap-2.5 md:gap-3">
-        <Link
-          href={withFrom("/dashboard/notifications")}
-          aria-label={`اعلانها، ${unreadCount} اعلان خوانده نشده`}
-          className="to-primary-100/50 text-primary-700 xs:size-12 relative flex size-11 shrink-0 items-center justify-center rounded-full border border-white/60 bg-linear-to-b from-white/70 shadow-sm backdrop-blur-xl transition-transform duration-300 active:scale-95"
-        >
-          <HugeiconsIcon
-            icon={Notification03Icon}
-            className="size-6"
-            strokeWidth={1.8}
-          />
-          {unreadCount > 0 ? (
-            <Badge className="bg-danger ring-background absolute -top-1 -right-1 size-5 justify-center rounded-full p-0 text-xs font-bold text-white ring-2">
-              {unreadCount}
-            </Badge>
-          ) : null}
-        </Link>
-
         <Link
           href={withFrom("/dashboard/emergency")}
           aria-label="تماس اضطراری"

@@ -13,11 +13,13 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm, type Resolver } from "react-hook-form";
 
+import { registerAction } from "@/features/auth/actions/register";
 import SignupDetailsStep from "@/features/auth/components/signup-details-step";
 import SignupPasswordStep from "@/features/auth/components/signup-password-step";
 import SignupSteps from "@/features/auth/components/signup-steps";
-import { type SignupStep } from "@/features/auth/lib/signup-steps";
+import { SIGNUP_STEPS, type SignupStep } from "@/features/auth/lib/signup-steps";
 import {
+  signupSchema,
   stepOneSchema,
   stepThreeSchema,
   stepTwoSchema,
@@ -50,7 +52,7 @@ const stepResolvers: Record<SignupStep, Resolver<SignupValues>> = {
 
 function SignupForm() {
   const [activeStep, setActiveStep] = useState<SignupStep>(1);
-
+  const [serverError, setServerError] = useState<string | null>(null);
   const router = useRouter();
 
   const form = useForm<SignupValues>({
@@ -59,6 +61,7 @@ function SignupForm() {
       nationalCode: "",
       fullName: "",
       password: "",
+      passwordConfirmation: "",
       age: "",
       gender: "",
       cancerType: "",
@@ -66,7 +69,9 @@ function SignupForm() {
     },
   });
 
-  function handleNext() {
+  async function handleNext() {
+    setServerError(null);
+
     if (activeStep === 1) {
       setActiveStep(2);
       return;
@@ -76,8 +81,53 @@ function SignupForm() {
       return;
     }
 
+    /**
+     * Each step uses its own resolver, and zod drops fields that are not in
+     * that schema. The values passed to handleSubmit therefore contain only
+     * the current step. Read the full form state and validate it against the
+     * complete schema before submitting, otherwise earlier steps (name,
+     * national code, password) are missing from the request.
+     */
+    const allValues = form.getValues();
+    const parsed = signupSchema.safeParse(allValues);
+
+    if (!parsed.success) {
+      let firstInvalidStep: SignupStep = 3;
+
+      for (const issue of parsed.error.issues) {
+        const field = issue.path[0];
+        if (typeof field !== "string" || !(field in allValues)) continue;
+
+        form.setError(field as keyof SignupValues, { message: issue.message });
+
+        const step = SIGNUP_STEPS.find((item) =>
+          (item.fields as readonly string[]).includes(field),
+        )?.step;
+
+        if (step && step < firstInvalidStep) {
+          firstInvalidStep = step;
+        }
+      }
+
+      setActiveStep(firstInvalidStep);
+      return;
+    }
+
+    const result = await registerAction(parsed.data);
+    if (!result.ok) {
+      if (result.errors) {
+        for (const [field, message] of Object.entries(result.errors)) {
+          if (field in allValues) {
+            form.setError(field as keyof SignupValues, { message });
+          }
+        }
+      }
+      setServerError(result.message ?? "ثبتنام با موفقیت انجام نشد.");
+      return;
+    }
+
     router.replace("/dashboard");
-    // TODO: submit the registration data.
+    router.refresh();
   }
 
   function handleBack() {
@@ -216,15 +266,28 @@ function SignupForm() {
               </Button>
             )}
 
-            {/* Next */}
+            {serverError && (
+              <p
+                role="alert"
+                className="bg-danger/10 text-danger rounded-2xl px-3 py-2 text-center text-xs font-bold"
+              >
+                {serverError}
+              </p>
+            )}
+
             <Button
               type="submit"
               variant="primary"
               size="full"
               className="mt-2"
+              disabled={form.formState.isSubmitting}
             >
               <span className="w-full text-center">
-                {activeStep === 3 ? "ثبت نام" : "مرحله بعد"}
+                {form.formState.isSubmitting
+                  ? "در حال ثبتنام..."
+                  : activeStep === 3
+                    ? "ثبت نام"
+                    : "مرحله بعد"}
               </span>
               <HugeiconsIcon
                 icon={ArrowLeft01Icon}

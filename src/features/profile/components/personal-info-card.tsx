@@ -1,7 +1,7 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { UserEditIcon } from "@hugeicons/core-free-icons";
 
-import { personalInfoFields } from "@/features/profile/data/profile-data";
+import { personalInfoFields } from "@/features/profile/constants";
 import { ProfileInfoRow } from "@/features/profile/components/profile-info-row";
 import { GlassCard } from "@/shared/ui/glass-card";
 
@@ -20,7 +20,7 @@ export function PersonalInfoCard({
 }: PersonalInfoCardProps) {
   return (
     <section aria-labelledby="personal-info-title" className="space-y-3">
-      <div className="from-primary-100/90 to-primary-100/40 flex items-center justify-between gap-3 rounded-pill border border-white/70 bg-linear-to-l px-5 py-3 shadow-xs">
+      <div className="from-primary-100/90 to-primary-100/40 rounded-pill flex items-center justify-between gap-3 border border-white/70 bg-linear-to-l px-5 py-3 shadow-xs">
         <h2
           id="personal-info-title"
           className="text-primary-800 text-base font-bold sm:text-lg"
@@ -28,7 +28,11 @@ export function PersonalInfoCard({
           اطلاعات شخصی
         </h2>
         <span className="text-primary-700" aria-hidden="true">
-          <HugeiconsIcon icon={UserEditIcon} className="size-5" strokeWidth={2} />
+          <HugeiconsIcon
+            icon={UserEditIcon}
+            className="size-5"
+            strokeWidth={2}
+          />
         </span>
       </div>
 

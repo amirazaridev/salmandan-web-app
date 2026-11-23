@@ -1,7 +1,7 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { InformationCircleIcon, ShieldIcon } from "@hugeicons/core-free-icons";
 
-import { profileNotice } from "@/features/profile/data/profile-data";
+import { profileNotice } from "@/features/profile/constants";
 import { GlassCard } from "@/shared/ui/glass-card";
 
 export function PrivacyNotice() {
@@ -11,11 +11,7 @@ export function PrivacyNotice() {
         aria-hidden="true"
         className="bg-primary-100/80 text-primary-700 flex size-10 shrink-0 items-center justify-center rounded-full"
       >
-        <HugeiconsIcon
-          icon={ShieldIcon}
-          className="size-5"
-          strokeWidth={1.8}
-        />
+        <HugeiconsIcon icon={ShieldIcon} className="size-5" strokeWidth={1.8} />
       </span>
 
       <div className="min-w-0 flex-1">

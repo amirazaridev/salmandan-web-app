@@ -5,6 +5,11 @@ import {
   SkeletonPill,
   SkeletonScreen,
 } from "@/shared/skeletons/skeleton-primitives";
+import {
+  dashboardHomeColumnClass,
+  DASHBOARD_HOME_GRID_CLASS,
+} from "@/shared/constants/dashboard-home";
+import { cn } from "@/shared/lib/utils";
 
 const medicationRows = Array.from({ length: 3 }, (_, index) => index);
 const legendItems = Array.from({ length: 3 }, (_, index) => index);
@@ -13,9 +18,11 @@ export function DashboardHomeSkeleton() {
   return (
     <SkeletonScreen
       label="در حال بارگذاری خانه…"
-      className="flex flex-col gap-4 px-4 pt-6 pb-4 sm:gap-5 md:px-6 md:pt-7 lg:grid lg:grid-cols-12 lg:gap-5 lg:px-8 lg:pt-8"
+      className={DASHBOARD_HOME_GRID_CLASS}
     >
-      <div className="min-w-0 lg:col-span-4">
+      <div
+        className={cn("min-w-0", dashboardHomeColumnClass.todaySymptoms)}
+      >
         <SkeletonCard>
           <div className="xs:gap-3 flex items-center gap-2">
             <SkeletonPill className="xs:w-20 h-9 w-9 shrink-0" />
@@ -32,7 +39,7 @@ export function DashboardHomeSkeleton() {
         </SkeletonCard>
       </div>
 
-      <div className="min-w-0 lg:col-span-8">
+      <div className={cn("min-w-0", dashboardHomeColumnClass.symptomsTrend)}>
         <SkeletonCard>
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5">
@@ -62,7 +69,7 @@ export function DashboardHomeSkeleton() {
         </SkeletonCard>
       </div>
 
-      <div className="min-w-0 lg:col-span-5">
+      <div className={cn("min-w-0", dashboardHomeColumnClass.medications)}>
         <SkeletonCard>
           <div className="xs:flex-row xs:items-center flex flex-col gap-3">
             <div className="min-w-0 flex-1">
@@ -91,7 +98,7 @@ export function DashboardHomeSkeleton() {
         </SkeletonCard>
       </div>
 
-      <div className="min-w-0 lg:col-span-7">
+      <div className={cn("min-w-0", dashboardHomeColumnClass.article)}>
         <SkeletonCard>
           <div className="flex items-center gap-3">
             <div className="min-w-0 flex-1">

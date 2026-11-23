@@ -3,9 +3,15 @@ import { Clock01Icon, TrophyIcon } from "@hugeicons/core-free-icons";
 
 import { CircleProgress } from "@/shared/ui/circle-progress";
 import { GlassCard } from "@/shared/ui/glass-card";
-import { readingSummary } from "@/features/education/data/education-data";
+import type { ReadingSummary } from "@/features/education/lib/api";
 
-export function ReadingProgressCard() {
+const READING_TITLE = "پیشرفت مطالعه شما";
+
+export function ReadingProgressCard({
+  summary,
+}: {
+  summary: ReadingSummary;
+}) {
   return (
     <GlassCard glass="card" className="xs:p-4 p-3 lg:p-5">
       <div className="xs:flex-row xs:items-center xs:gap-2 flex flex-col-reverse gap-3">
@@ -16,11 +22,9 @@ export function ReadingProgressCard() {
             strokeWidth={1.8}
           />
           <div className="xs:text-start text-center">
-            <p className="text-subtle-foreground text-xs">
-              زمان مطالعه کل
-            </p>
+            <p className="text-subtle-foreground text-xs">زمان مطالعه کل</p>
             <p className="text-foreground-strong text-xs font-bold whitespace-nowrap sm:text-sm">
-              {readingSummary.totalTime}
+              {summary.totalTime}
             </p>
           </div>
         </div>
@@ -34,20 +38,20 @@ export function ReadingProgressCard() {
                 strokeWidth={1.8}
               />
               <h2 className="text-foreground-strong text-sm font-bold text-balance">
-                {readingSummary.title}
+                {READING_TITLE}
               </h2>
             </div>
             <p className="text-subtle-foreground mt-1 text-xs">
-              {readingSummary.readCount} از{" "}
-              {readingSummary.totalCount} مقاله مطالعه شده
+              {summary.readCount} از {summary.totalCount} مقاله مطالعه شده
             </p>
           </div>
 
           <CircleProgress
-            value={readingSummary.percent}
+            value={summary.percent}
             size={72}
             strokeWidth={7}
             showCheck={false}
+            label={`${summary.percent} درصد پیشرفت مطالعه`}
           />
         </div>
       </div>

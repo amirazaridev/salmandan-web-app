@@ -1,6 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   CreditCardIcon,
@@ -9,8 +11,9 @@ import {
 } from "@hugeicons/core-free-icons";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { z } from "zod";
 
+import { loginAction, type LoginValues } from "@/features/auth/actions/login";
+import { loginSchema } from "@/features/auth/schemas/login.schema";
 import { Button } from "@/shared/ui/button";
 import { Checkbox } from "@/shared/ui/checkbox";
 import {
@@ -29,30 +32,37 @@ import {
 } from "@/shared/ui/input-group";
 import { PasswordInput } from "@/shared/ui/password-input";
 
-const loginSchema = z.object({
-  nationalCode: z
-    .string()
-    .min(1, "کد ملی را وارد کنید.")
-    .regex(/^\d{10}$/, "کد ملی باید ۱۰ رقم باشد."),
-  password: z.string().min(1, "رمز عبور را وارد کنید."),
-  remember: z.boolean(),
-});
-
-type LoginValues = z.infer<typeof loginSchema>;
-
 function LoginForm() {
+  const router = useRouter();
+  const [serverError, setServerError] = useState<string | null>(null);
   const form = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
       nationalCode: "",
       password: "",
-      remember: false,
+      remember: true,
     },
   });
 
-  function onSubmit(values: LoginValues) {
-    // TODO: send the credentials to the authentication API.
-    void values;
+  async function onSubmit(values: LoginValues) {
+    setServerError(null);
+
+    const result = await loginAction(values);
+
+    if (!result.ok) {
+      if (result.errors) {
+        for (const [field, message] of Object.entries(result.errors)) {
+          if (field in values) {
+            form.setError(field as keyof LoginValues, { message });
+          }
+        }
+      }
+      setServerError(result.message ?? "ورود با موفقیت انجام نشد.");
+      return;
+    }
+
+    router.replace("/dashboard");
+    router.refresh();
   }
 
   return (
@@ -148,15 +158,30 @@ function LoginForm() {
                     </FormLabel>
                   </div>
 
-                  <Link
+                  {/* <Link
                     href="#"
                     className="text-primary-700 hover:text-primary-800 text-xs font-medium transition-colors"
                   >
                     رمز عبور را فراموش کرده ام؟
-                  </Link>
+                  </Link> */}
                 </FormItem>
               )}
             />
+
+            {serverError && (
+              <p
+                role="alert"
+                className="bg-danger/10 text-danger rounded-2xl px-3 py-2 text-center text-xs font-bold"
+              >
+                {serverError}
+              </p>
+            )}
+
+            {process.env.NODE_ENV !== "production" && (
+              <p className="text-subtle-foreground text-center text-[11px]">
+                کاربر آزمایشی: <span dir="ltr">1234567890 / password</span>
+              </p>
+            )}
 
             {/* Submit */}
             <Button
@@ -164,17 +189,19 @@ function LoginForm() {
               variant="primary"
               size="full"
               className="mt-2"
-              asChild
+              disabled={form.formState.isSubmitting}
             >
-              <Link href="/dashboard">
-                <span className="w-full text-center">ورود به سامانه</span>
-                <HugeiconsIcon
-                  icon={LogInIcon}
-                  size={30}
-                  strokeWidth={1.9}
-                  className="absolute inset-e-6 top-1/2 -translate-y-1/2"
-                />
-              </Link>
+              <span className="w-full text-center">
+                {form.formState.isSubmitting
+                  ? "در حال ورود..."
+                  : "ورود به سامانه"}
+              </span>
+              <HugeiconsIcon
+                icon={LogInIcon}
+                size={30}
+                strokeWidth={1.9}
+                className="absolute inset-e-6 top-1/2 -translate-y-1/2"
+              />
             </Button>
           </form>
         </Form>

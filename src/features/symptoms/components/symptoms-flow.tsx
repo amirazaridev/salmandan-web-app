@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 
@@ -13,6 +14,16 @@ import {
   type AnswerValue,
   type Answers,
 } from "@/features/symptoms/data/questions";
+import {
+  saveSymptomsAction,
+  type SymptomRecordDTO,
+} from "@/features/symptoms/actions/save-symptoms";
+import {
+  clearDraft,
+  loadDraft,
+  localDayKey,
+  saveDraft,
+} from "@/features/symptoms/lib/draft";
 import { QuestionStep } from "@/features/symptoms/components/question-step";
 import { SafetyNotice } from "@/features/symptoms/components/safety-notice";
 import {
@@ -22,12 +33,75 @@ import {
 
 type Phase = "questions" | "summary" | "done";
 
-export function SymptomsFlow() {
-  const [answers, setAnswers] = useState<Answers>({});
+type SymptomsFlowProps = {
+  /** Answers already saved for today, used to edit an existing record. */
+  initialAnswers?: Answers;
+  alreadyRecorded?: boolean;
+};
+
+export function SymptomsFlow({
+  initialAnswers = {},
+  alreadyRecorded = false,
+}: SymptomsFlowProps) {
+  const router = useRouter();
+  // Freeze the mode on mount: router.refresh() makes `alreadyRecorded` true
+  // after a first-time save, which must not rewrite the success copy as an edit.
+  const [isEditing] = useState(
+    alreadyRecorded && Object.keys(initialAnswers).length > 0,
+  );
+  const [answers, setAnswers] = useState<Answers>(initialAnswers);
   const [currentId, setCurrentId] = useState<string>(baseQuestions[0].id);
-  const [phase, setPhase] = useState<Phase>("questions");
+  const [phase, setPhase] = useState<Phase>(isEditing ? "summary" : "questions");
+  const [saving, setSaving] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
+  const [record, setRecord] = useState<SymptomRecordDTO | null>(null);
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    const draft = loadDraft();
+    const timer = setTimeout(() => {
+      // A draft may only add/change answers, never erase answers saved on the
+      // server. Otherwise an unfinished draft could silently wipe parts of
+      // today's record on the final submit.
+      if (draft) {
+        setAnswers((previous) => {
+          const merged: Answers = { ...previous };
+
+          for (const [id, value] of Object.entries(draft.answers)) {
+            if (typeof value === "string" && value.trim() !== "") {
+              merged[id] = value;
+            }
+          }
+
+          for (const [baseId, followUpId] of Object.entries(followUpIdsByBase)) {
+            if (merged[baseId] !== "yes") delete merged[followUpId];
+          }
+
+          return merged;
+        });
+        setCurrentId(draft.currentId);
+        setPhase(draft.phase);
+      }
+      setHydrated(true);
+    }, 0);
+
+    return () => clearTimeout(timer);
+  }, []);
 
   const steps = useMemo(() => buildSteps(answers), [answers]);
+
+  useEffect(() => {
+    if (!hydrated || phase === "done") return;
+    saveDraft({
+      date: localDayKey(),
+      answers,
+      currentId,
+      phase,
+      questionIds: steps.map((step) => step.id),
+      savedAt: Date.now(),
+    });
+  }, [hydrated, answers, currentId, phase, steps]);
+
   const foundIndex = steps.findIndex((step) => step.id === currentId);
   const index = foundIndex === -1 ? 0 : foundIndex;
   const current = steps[index];
@@ -66,10 +140,34 @@ export function SymptomsFlow() {
     setPhase("questions");
   };
 
+  const handleFinal = async () => {
+    setSaving(true);
+    setServerError(null);
+
+    const result = await saveSymptomsAction(answers);
+
+    if (!result.ok) {
+      setServerError(result.message ?? "ثبت علائم با خطا مواجه شد.");
+      setSaving(false);
+      return;
+    }
+
+    clearDraft();
+    setRecord(result.record ?? null);
+    setPhase("done");
+    setSaving(false);
+    router.refresh();
+  };
+
   return (
     <main className="flex flex-col gap-4 px-4 pt-6 pb-4 sm:gap-5 md:px-6 md:pt-7 lg:mx-auto lg:w-full lg:max-w-3xl lg:px-8 lg:pt-8">
       {phase === "questions" ? (
         <>
+          {isEditing ? (
+            <h1 className="text-foreground-strong px-1 text-lg font-bold sm:text-xl">
+              ویرایش علائم امروز
+            </h1>
+          ) : null}
           <div className="px-1">
             <div className="text-primary-700 mb-1.5 flex items-center justify-between text-xs font-semibold">
               <span>
@@ -83,6 +181,9 @@ export function SymptomsFlow() {
                 style={{ width: `${progress}%` }}
               />
             </div>
+            <p className="text-subtle-foreground mt-1.5 text-center text-[11px]">
+              پاسخهایتان تا ثبت نهایی در همین دستگاه ذخیره میشود.
+            </p>
           </div>
 
           <QuestionStep
@@ -130,14 +231,26 @@ export function SymptomsFlow() {
           </div>
         </>
       ) : phase === "summary" ? (
-        <SummaryScreen
-          steps={steps}
-          answers={answers}
-          onEdit={handleEdit}
-          onFinal={() => setPhase("done")}
-        />
+        <>
+          <SummaryScreen
+            steps={steps}
+            answers={answers}
+            onEdit={handleEdit}
+            onFinal={handleFinal}
+            saving={saving}
+            editing={isEditing}
+          />
+          {serverError && (
+            <p
+              role="alert"
+              className="bg-danger/10 text-danger rounded-2xl px-3 py-2 text-center text-xs font-bold"
+            >
+              {serverError}
+            </p>
+          )}
+        </>
       ) : (
-        <SuccessScreen />
+        <SuccessScreen record={record} editing={isEditing} />
       )}
     </main>
   );

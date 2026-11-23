@@ -3,26 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  Logout01Icon,
-  Notification03Icon,
-  PhoneCallIcon,
-} from "@hugeicons/core-free-icons";
+import { Logout01Icon, PhoneCallIcon } from "@hugeicons/core-free-icons";
 
-import { useNotifications } from "@/features/notifications/context/notifications-context";
 import { Badge } from "@/shared/ui/badge";
 import { cn, isNavItemActive } from "@/shared/lib/utils";
 import { HOME_HREF, navItems } from "@/shared/constants/nav-items";
 import Logo from "../ui/logo";
 import { Button } from "../ui/button";
-
-const quickLinks = [
-  {
-    label: "اعلانات",
-    href: "/dashboard/notifications",
-    icon: Notification03Icon,
-  },
-] as const;
 
 const sidebarNavItems = [
   ...navItems.filter((item) => item.href === HOME_HREF),
@@ -31,7 +18,6 @@ const sidebarNavItems = [
 
 export function DashboardSidebar() {
   const pathname = usePathname();
-  const { unreadCount } = useNotifications();
 
   return (
     <aside className="border-primary-100/70 sticky top-0 hidden h-dvh w-(--sidebar-width) shrink-0 flex-col border-l bg-white/65 px-3 py-5 backdrop-blur-xl md:flex">
@@ -67,45 +53,6 @@ export function DashboardSidebar() {
         })}
       </nav>
 
-      <div className="border-primary-100/70 mt-5 border-t pt-4">
-        <p className="text-primary-700/60 px-3 text-xs font-semibold">
-          دسترسیهای سریع
-        </p>
-        <nav aria-label="دسترسیهای سریع" className="mt-2 flex flex-col gap-1">
-          {quickLinks.map((item) => {
-            const isActive = isNavItemActive(item.href, pathname);
-
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={isActive ? "page" : undefined}
-                className={cn(
-                  "focus-visible:ring-primary-400/70 flex items-center justify-between gap-2 rounded-2xl px-3 py-2.5 text-sm font-semibold transition-colors duration-200 outline-none focus-visible:ring-2",
-                  isActive
-                    ? "bg-primary-50 text-primary-800"
-                    : "text-primary-800/75 hover:bg-primary-50/80 hover:text-primary-800",
-                )}
-              >
-                <span className="flex min-w-0 items-center gap-3">
-                  <HugeiconsIcon
-                    icon={item.icon}
-                    className="size-5 shrink-0"
-                    strokeWidth={1.8}
-                  />
-                  <span className="truncate">{item.label}</span>
-                </span>
-                {unreadCount > 0 ? (
-                  <Badge className="bg-danger size-5 shrink-0 justify-center rounded-full p-0 text-xs font-bold text-white">
-                    {unreadCount}
-                  </Badge>
-                ) : null}
-              </Link>
-            );
-          })}
-        </nav>
-      </div>
-
       <div className="mt-auto flex flex-col gap-3 pt-4">
         <div className="border-danger/15 bg-danger-soft/70 rounded-3xl border p-3">
           <Link
@@ -134,7 +81,7 @@ export function DashboardSidebar() {
           asChild
           variant="secondary"
           size="md"
-          className="border-primary-100/80 from-primary-50/60 to-white/50 text-primary-800 h-11 w-full gap-2 bg-linear-to-b hover:from-primary-100/70 hover:to-white/70"
+          className="border-primary-100/80 from-primary-50/60 text-primary-800 hover:from-primary-100/70 h-11 w-full gap-2 bg-linear-to-b to-white/50 hover:to-white/70"
         >
           <Link href="/login">
             <HugeiconsIcon

@@ -20,16 +20,6 @@ export function RemindersSkeleton() {
         <SkeletonBlock className="h-3 w-36 rounded-md" />
       </div>
 
-      {/* Date navigator */}
-      <div className="rounded-pill flex items-center justify-between gap-2 border border-white/70 bg-white/65 px-2 py-2 shadow-sm backdrop-blur-xl">
-        <SkeletonCircle className="size-9 shrink-0" />
-        <div className="flex items-center gap-1.5">
-          <SkeletonBlock className="h-4 w-32 rounded-md sm:w-40" />
-          <SkeletonCircle className="size-6 shrink-0" />
-        </div>
-        <SkeletonCircle className="size-9 shrink-0" />
-      </div>
-
       {/* Category filters */}
       <div className="flex gap-2 overflow-x-auto pb-1">
         {filterPlaceholders.map((index) => (

@@ -4,23 +4,39 @@ import { HugeiconsIcon } from "@hugeicons/react";
 
 import { cn } from "@/shared/lib/utils";
 import {
-  educationCategories,
+  allCategoryPresentation,
+  categoryPresentation,
   type EducationCategoryId,
 } from "@/features/education/data/education-data";
+import type { ApiCategory } from "@/features/education/lib/api";
 
 type CategoryFilterProps = {
+  categories: ApiCategory[];
   value: EducationCategoryId;
   onChange: (value: EducationCategoryId) => void;
 };
 
-export function CategoryFilter({ value, onChange }: CategoryFilterProps) {
+export function CategoryFilter({
+  categories,
+  value,
+  onChange,
+}: CategoryFilterProps) {
+  const items = [
+    allCategoryPresentation,
+    ...categories.map((category) => ({
+      id: category.id as EducationCategoryId,
+      label: category.label,
+      icon: categoryPresentation(category.id)?.icon ?? allCategoryPresentation.icon,
+    })),
+  ];
+
   return (
     <div
       role="group"
-      aria-label="دسته‌بندی مقالات آموزشی"
+      aria-label="دسته بندی مقالات آموزشی"
       className="flex flex-wrap justify-center gap-2"
     >
-      {educationCategories.map((category) => {
+      {items.map((category) => {
         const isActive = category.id === value;
 
         return (
