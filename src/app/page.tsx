@@ -7,8 +7,11 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
 import Logo from "@/shared/ui/logo";
 import Container from "@/shared/ui/container";
+import { redirectIfAuthenticated } from "@/shared/lib/api-server";
 
-export default function LandingPage() {
+export default async function LandingPage() {
+  await redirectIfAuthenticated();
+
   return (
     <Container className="relative flex min-h-dvh w-full flex-col overflow-hidden">
       {/* Decorative glow — mobile */}

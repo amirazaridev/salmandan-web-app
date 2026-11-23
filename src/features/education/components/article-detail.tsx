@@ -187,7 +187,7 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
             disabled={completed || saving}
           >
             <HugeiconsIcon icon={Tick02Icon} className="size-4" strokeWidth={2.6} />
-            {completed ? "مقاله خوانده شد" : "مقاله را خواندهام"}
+            {completed ? "مقاله خوانده شد" : "مقاله را خوانده ام"}
           </Button>
           {saving && (
             <span className="text-subtle-foreground text-xs">در حال ذخیره...</span>
@@ -207,7 +207,7 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
       <div
         aria-hidden="true"
         className={cn(
-          "rounded-card relative flex h-36 items-center justify-center overflow-hidden bg-linear-to-br sm:h-40 lg:h-56",
+          "rounded-card relative flex h-48 items-center justify-center overflow-hidden bg-linear-to-br sm:h-56 lg:h-64",
           category.placeholderClassName,
         )}
       >
@@ -218,7 +218,7 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
             fill
             unoptimized
             sizes="(max-width: 1024px) 100vw, 896px"
-            className="object-cover"
+            className="object-contain p-3 sm:p-10 rounded-card"
             priority
           />
         ) : (
@@ -228,7 +228,6 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
             strokeWidth={1.2}
           />
         )}
-        <span className="absolute inset-0 bg-linear-to-t from-white/20 to-transparent" />
       </div>
 
       <article ref={contentRef} className="flex flex-col gap-3">

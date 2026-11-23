@@ -1,9 +1,11 @@
 import Image from "next/image";
 
 import Logo from "@/shared/ui/logo";
+import { redirectIfAuthenticated } from "@/shared/lib/api-server";
 
+export default async function AuthLayout({ children }: LayoutProps<"/">) {
+  await redirectIfAuthenticated();
 
-export default function AuthLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="relative flex min-h-dvh flex-col items-center justify-center px-4 pt-5 pb-20 md:py-4">
 

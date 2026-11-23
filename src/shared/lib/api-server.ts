@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 
 export const TOKEN_COOKIE = "salmandan_token";
 
@@ -84,4 +85,27 @@ export async function apiFetch<T>(
     message: payload.message ?? "",
     data: payload.data as T,
   };
+}
+
+/**
+ * Guard for guest-only routes (landing, login, signup). Sends an authenticated
+ * user to the dashboard. The session is validated against the API rather than
+ * trusting the cookie alone: a stale token would otherwise bounce the user
+ * between /login and /dashboard forever, since the dashboard redirects back to
+ * /login on 401. On 401 the stale cookie is cleared; if the API is unreachable
+ * we fail open and render the guest page instead of redirecting.
+ */
+export async function redirectIfAuthenticated(): Promise<void> {
+  if (!(await getToken())) return;
+
+  try {
+    await apiFetch("/me");
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401) {
+      await clearTokenCookie();
+    }
+    return;
+  }
+
+  redirect("/dashboard");
 }
