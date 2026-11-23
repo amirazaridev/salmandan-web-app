@@ -33,11 +33,25 @@ import {
 
 type Phase = "questions" | "summary" | "done";
 
-export function SymptomsFlow() {
+type SymptomsFlowProps = {
+  /** Answers already saved for today, used to edit an existing record. */
+  initialAnswers?: Answers;
+  alreadyRecorded?: boolean;
+};
+
+export function SymptomsFlow({
+  initialAnswers = {},
+  alreadyRecorded = false,
+}: SymptomsFlowProps) {
   const router = useRouter();
-  const [answers, setAnswers] = useState<Answers>({});
+  // Freeze the mode on mount: router.refresh() makes `alreadyRecorded` true
+  // after a first-time save, which must not rewrite the success copy as an edit.
+  const [isEditing] = useState(
+    alreadyRecorded && Object.keys(initialAnswers).length > 0,
+  );
+  const [answers, setAnswers] = useState<Answers>(initialAnswers);
   const [currentId, setCurrentId] = useState<string>(baseQuestions[0].id);
-  const [phase, setPhase] = useState<Phase>("questions");
+  const [phase, setPhase] = useState<Phase>(isEditing ? "summary" : "questions");
   const [saving, setSaving] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const [record, setRecord] = useState<SymptomRecordDTO | null>(null);
@@ -46,8 +60,25 @@ export function SymptomsFlow() {
   useEffect(() => {
     const draft = loadDraft();
     const timer = setTimeout(() => {
+      // A draft may only add/change answers, never erase answers saved on the
+      // server. Otherwise an unfinished draft could silently wipe parts of
+      // today's record on the final submit.
       if (draft) {
-        setAnswers(draft.answers);
+        setAnswers((previous) => {
+          const merged: Answers = { ...previous };
+
+          for (const [id, value] of Object.entries(draft.answers)) {
+            if (typeof value === "string" && value.trim() !== "") {
+              merged[id] = value;
+            }
+          }
+
+          for (const [baseId, followUpId] of Object.entries(followUpIdsByBase)) {
+            if (merged[baseId] !== "yes") delete merged[followUpId];
+          }
+
+          return merged;
+        });
         setCurrentId(draft.currentId);
         setPhase(draft.phase);
       }
@@ -132,6 +163,11 @@ export function SymptomsFlow() {
     <main className="flex flex-col gap-4 px-4 pt-6 pb-4 sm:gap-5 md:px-6 md:pt-7 lg:mx-auto lg:w-full lg:max-w-3xl lg:px-8 lg:pt-8">
       {phase === "questions" ? (
         <>
+          {isEditing ? (
+            <h1 className="text-foreground-strong px-1 text-lg font-bold sm:text-xl">
+              ویرایش علائم امروز
+            </h1>
+          ) : null}
           <div className="px-1">
             <div className="text-primary-700 mb-1.5 flex items-center justify-between text-xs font-semibold">
               <span>
@@ -202,6 +238,7 @@ export function SymptomsFlow() {
             onEdit={handleEdit}
             onFinal={handleFinal}
             saving={saving}
+            editing={isEditing}
           />
           {serverError && (
             <p
@@ -213,7 +250,7 @@ export function SymptomsFlow() {
           )}
         </>
       ) : (
-        <SuccessScreen record={record} />
+        <SuccessScreen record={record} editing={isEditing} />
       )}
     </main>
   );

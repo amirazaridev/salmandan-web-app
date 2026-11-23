@@ -24,6 +24,7 @@ type SummaryScreenProps = {
   onEdit: () => void;
   onFinal: () => void;
   saving: boolean;
+  editing?: boolean;
 };
 
 export function SummaryScreen({
@@ -32,6 +33,7 @@ export function SummaryScreen({
   onEdit,
   onFinal,
   saving,
+  editing = false,
 }: SummaryScreenProps) {
   const answeredSteps = steps.filter((step) => answers[step.id] != null);
   const safety = hasSafetyFlag(answers);
@@ -48,10 +50,12 @@ export function SummaryScreen({
         </span>
 
         <h2 className="text-foreground-strong text-xl font-bold">
-          خلاصه وضعیت امروز
+          {editing ? "ویرایش علائم امروز" : "خلاصه وضعیت امروز"}
         </h2>
         <p className="text-subtle-foreground mt-1 text-sm">
-          پاسخهایی که ثبت کردید:
+          {editing
+            ? "پاسخهای قبلی امروز را میتوانید تغییر دهید:"
+            : "پاسخهایی که ثبت کردید:"}
         </p>
 
         <div className="mt-4 overflow-hidden rounded-2xl border border-white/70 bg-white/60 text-right">
@@ -103,7 +107,13 @@ export function SummaryScreen({
           className="h-12 gap-1.5 text-sm"
         >
           <HugeiconsIcon icon={Tick01Icon} className="size-4" strokeWidth={2.5} />
-          {saving ? "در حال ثبت..." : "ثبت نهایی"}
+          {saving
+            ? editing
+              ? "در حال ذخیره..."
+              : "در حال ثبت..."
+            : editing
+              ? "ذخیره تغییرات"
+              : "ثبت نهایی"}
         </Button>
       </div>
     </div>
@@ -112,8 +122,10 @@ export function SummaryScreen({
 
 export function SuccessScreen({
   record,
+  editing = false,
 }: {
   record: SymptomRecordDTO | null;
+  editing?: boolean;
 }) {
   return (
     <GlassCard glass="card" className="px-4 py-10 text-center">
@@ -125,11 +137,15 @@ export function SuccessScreen({
         />
       </span>
       <h2 className="text-foreground-strong mt-5 text-xl font-bold">
-        پاسخهای امروز با موفقیت ثبت شد
+        {editing
+          ? "تغییرات علائم امروز ذخیره شد"
+          : "پاسخهای امروز با موفقیت ثبت شد"}
       </h2>
       <p className="text-subtle-foreground mt-2 text-sm leading-relaxed">
         {record
-          ? `علائم تاریخ ${record.date} در سامانه ذخیره شد.`
+          ? editing
+            ? `تغییرات علائم تاریخ ${record.date} ذخیره شد.`
+            : `علائم تاریخ ${record.date} در سامانه ذخیره شد.`
           : "از اینکه وضعیت خود را با ما در میان گذاشتید متشکریم."}
       </p>
       {record?.safetyFlag ? (
