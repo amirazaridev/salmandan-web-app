@@ -3,18 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  Logout01Icon,
-  PhoneCallIcon,
-} from "@hugeicons/core-free-icons";
+import { Logout01Icon, PhoneCallIcon } from "@hugeicons/core-free-icons";
 
 import { Badge } from "@/shared/ui/badge";
 import { cn, isNavItemActive } from "@/shared/lib/utils";
 import { HOME_HREF, navItems } from "@/shared/constants/nav-items";
 import Logo from "../ui/logo";
 import { Button } from "../ui/button";
-
-
 
 const sidebarNavItems = [
   ...navItems.filter((item) => item.href === HOME_HREF),
@@ -58,13 +53,6 @@ export function DashboardSidebar() {
         })}
       </nav>
 
-      <div className="border-primary-100/70 mt-5 border-t pt-4">
-        <p className="text-primary-700/60 px-3 text-xs font-semibold">
-          دسترسیهای سریع
-        </p>
-        
-      </div>
-
       <div className="mt-auto flex flex-col gap-3 pt-4">
         <div className="border-danger/15 bg-danger-soft/70 rounded-3xl border p-3">
           <Link
@@ -93,7 +81,7 @@ export function DashboardSidebar() {
           asChild
           variant="secondary"
           size="md"
-          className="border-primary-100/80 from-primary-50/60 to-white/50 text-primary-800 h-11 w-full gap-2 bg-linear-to-b hover:from-primary-100/70 hover:to-white/70"
+          className="border-primary-100/80 from-primary-50/60 text-primary-800 hover:from-primary-100/70 h-11 w-full gap-2 bg-linear-to-b to-white/50 hover:to-white/70"
         >
           <Link href="/login">
             <HugeiconsIcon

@@ -43,23 +43,3 @@ export type Reminder = {
   done: boolean;
 };
 
-export function addDays(date: Date, days: number): Date {
-  const next = new Date(date);
-  next.setDate(next.getDate() + days);
-  return next;
-}
-
-export function formatPersianDate(date: Date): string {
-  const parts = new Intl.DateTimeFormat("fa-IR", {
-    calendar: "persian",
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  }).formatToParts(date);
-
-  const part = (type: Intl.DateTimeFormatPartTypes) =>
-    parts.find((item) => item.type === type)?.value ?? "";
-
-  return `${part("weekday")} ${part("day")} ${part("month")} ${part("year")}`;
-}

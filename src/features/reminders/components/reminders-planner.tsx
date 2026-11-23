@@ -3,8 +3,6 @@
 import { useEffect, useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  ArrowLeft01Icon,
-  ArrowRight01Icon,
   CalendarCheckIcon,
   RefreshIcon,
 } from "@hugeicons/core-free-icons";
@@ -12,9 +10,7 @@ import {
 import { Button } from "@/shared/ui/button";
 import { GlassCard } from "@/shared/ui/glass-card";
 import {
-  addDays,
   categories,
-  formatPersianDate,
   type CategoryId,
   type Reminder,
 } from "@/features/reminders/data/reminders";
@@ -32,8 +28,6 @@ type RemindersPlannerProps = {
 };
 
 export function RemindersPlanner({ initial }: RemindersPlannerProps) {
-  const [today] = useState(() => new Date());
-  const [dayOffset, setDayOffset] = useState(0);
   const [activeCategory, setActiveCategory] = useState<FilterValue>("all");
   const [items, setItems] = useState<Reminder[]>(() => initial?.items ?? []);
   const [pendingIds, setPendingIds] = useState<Set<string>>(() => new Set());
@@ -46,9 +40,7 @@ export function RemindersPlanner({ initial }: RemindersPlannerProps) {
     return () => clearTimeout(timer);
   }, [initial]);
 
-  const displayDate = addDays(today, dayOffset);
-  const isToday = dayOffset === 0;
-  const dayReminders = isToday ? items : [];
+  const dayReminders = items;
 
   const counts: Record<FilterValue, number> = {
     all: dayReminders.length,
@@ -104,12 +96,9 @@ export function RemindersPlanner({ initial }: RemindersPlannerProps) {
     }
   };
 
-  const emptyTitle = isToday
-    ? "یادآوریای در این دسته نیست"
-    : "برنامهای برای این روز ثبت نشده";
-  const emptyDescription = isToday
-    ? "دسته دیگری را انتخاب کنید تا یادآوریهایش را ببینید."
-    : "با فلشها تاریخ دیگری را انتخاب کنید یا به امروز برگردید.";
+  const emptyTitle = "یادآوریای در این دسته نیست";
+  const emptyDescription =
+    "دسته دیگری را انتخاب کنید تا یادآوریهایش را ببینید.";
 
   return (
     <main className="flex flex-col gap-4 px-4 pt-6 pb-4 sm:gap-5 md:px-6 md:pt-7 lg:grid lg:grid-cols-12 lg:gap-5 lg:px-8 lg:pt-8">
@@ -156,58 +145,6 @@ export function RemindersPlanner({ initial }: RemindersPlannerProps) {
         </GlassCard>
       ) : (
         <>
-          <div className="flex items-center justify-between gap-2 rounded-pill border border-white/70 bg-white/65 px-2 py-2 shadow-sm backdrop-blur-xl lg:col-span-12 lg:mx-auto lg:w-full lg:max-w-2xl">
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              aria-label="روز قبل"
-              onClick={() => setDayOffset((offset) => offset - 1)}
-            >
-              <HugeiconsIcon
-                icon={ArrowRight01Icon}
-                className="text-primary-700 size-5"
-                strokeWidth={2}
-              />
-            </Button>
-
-            <div className="flex items-center gap-1.5">
-              <span
-                suppressHydrationWarning
-                className="text-foreground-strong text-center text-sm font-bold sm:text-base"
-              >
-                {formatPersianDate(displayDate)}
-              </span>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon-xs"
-                aria-label="بازگشت به امروز"
-                onClick={() => setDayOffset(0)}
-              >
-                <HugeiconsIcon
-                  icon={CalendarCheckIcon}
-                  className="text-primary-600 size-4.5"
-                  strokeWidth={1.9}
-                />
-              </Button>
-            </div>
-
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              aria-label="روز بعد"
-              onClick={() => setDayOffset((offset) => offset + 1)}
-            >
-              <HugeiconsIcon
-                icon={ArrowLeft01Icon}
-                className="text-primary-700 size-5"
-                strokeWidth={2}
-              />
-            </Button>
-          </div>
-
           <div className="lg:col-span-12">
             <CategoryFilters
               active={activeCategory}
@@ -238,11 +175,9 @@ export function RemindersPlanner({ initial }: RemindersPlannerProps) {
                 })}
               </div>
 
-              {isToday ? (
-                <div className="lg:col-span-4">
-                  <ProgressCard done={doneCount} total={dayReminders.length} />
-                </div>
-              ) : null}
+              <div className="lg:col-span-4">
+                <ProgressCard done={doneCount} total={dayReminders.length} />
+              </div>
             </>
           ) : (
             <GlassCard
@@ -267,12 +202,9 @@ export function RemindersPlanner({ initial }: RemindersPlannerProps) {
                 variant="secondary"
                 size="sm"
                 className="mt-2 h-8 text-xs"
-                onClick={() => {
-                  setDayOffset(0);
-                  setActiveCategory("all");
-                }}
+                onClick={() => setActiveCategory("all")}
               >
-                بازگشت به امروز
+                نمایش همه یادآوریها
               </Button>
             </GlassCard>
           )}
