@@ -11,9 +11,9 @@ import {
 } from "@hugeicons/core-free-icons";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { z } from "zod";
 
 import { loginAction, type LoginValues } from "@/features/auth/actions/login";
+import { loginSchema } from "@/features/auth/schemas/login.schema";
 import { Button } from "@/shared/ui/button";
 import { Checkbox } from "@/shared/ui/checkbox";
 import {
@@ -31,15 +31,6 @@ import {
   InputGroupInput,
 } from "@/shared/ui/input-group";
 import { PasswordInput } from "@/shared/ui/password-input";
-
-const loginSchema = z.object({
-  nationalCode: z
-    .string()
-    .min(1, "کد ملی را وارد کنید.")
-    .regex(/^\d{10}$/, "کد ملی باید ۱۰ رقم باشد."),
-  password: z.string().min(1, "رمز عبور را وارد کنید."),
-  remember: z.boolean(),
-});
 
 function LoginForm() {
   const router = useRouter();
@@ -167,12 +158,12 @@ function LoginForm() {
                     </FormLabel>
                   </div>
 
-                  <Link
+                  {/* <Link
                     href="#"
                     className="text-primary-700 hover:text-primary-800 text-xs font-medium transition-colors"
                   >
                     رمز عبور را فراموش کرده ام؟
-                  </Link>
+                  </Link> */}
                 </FormItem>
               )}
             />
@@ -188,7 +179,7 @@ function LoginForm() {
 
             {process.env.NODE_ENV !== "production" && (
               <p className="text-subtle-foreground text-center text-[11px]">
-                کاربر آزمایشی: <span dir="ltr">1234567891 / password</span>
+                کاربر آزمایشی: <span dir="ltr">1234567890 / password</span>
               </p>
             )}
 

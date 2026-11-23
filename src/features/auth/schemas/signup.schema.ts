@@ -1,10 +1,9 @@
 import { z } from "zod";
 
+import { nationalCodeSchema } from "@/features/auth/schemas/national-code";
+
 export const stepOneSchema = z.object({
-  nationalCode: z
-    .string()
-    .min(1, "کد ملی را وارد کنید.")
-    .regex(/^\d{10}$/, "کد ملی باید ۱۰ رقم باشد."),
+  nationalCode: nationalCodeSchema,
   fullName: z.string().min(1, "نام و نام خانوادگی را وارد کنید."),
 });
 

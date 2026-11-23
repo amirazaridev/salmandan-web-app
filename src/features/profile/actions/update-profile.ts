@@ -9,6 +9,7 @@ import {
   apiFetch,
   clearTokenCookie,
 } from "@/shared/lib/api-server";
+import { toFieldErrors } from "@/shared/lib/form-errors";
 
 export type UpdateProfileResult = {
   ok: boolean;
@@ -42,14 +43,10 @@ export async function updateProfileAction(
         await clearTokenCookie();
         redirect("/login");
       }
-      const errors: Record<string, string> = {};
-      for (const [field, messages] of Object.entries(error.errors ?? {})) {
-        errors[field] = messages?.[0] ?? "مقدار این فیلد معتبر نیست.";
-      }
       return {
         ok: false,
         message: error.message,
-        errors,
+        errors: toFieldErrors(error.errors),
       };
     }
 

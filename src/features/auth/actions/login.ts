@@ -1,70 +1,33 @@
 "use server";
 
-import { apiBaseUrl, setTokenCookie } from "@/shared/lib/api-server";
+import {
+  loginSchema,
+  type LoginValues,
+} from "@/features/auth/schemas/login.schema";
+import { authenticate, type AuthResult } from "@/shared/lib/auth-api";
+import { toZodFieldErrors } from "@/shared/lib/form-errors";
 
-export type LoginValues = {
-  nationalCode: string;
-  password: string;
-  remember: boolean;
-};
-
-export type LoginResult = {
-  ok: boolean;
-  message?: string;
-  errors?: Record<string, string>;
-};
+export type { LoginValues };
+export type LoginResult = AuthResult;
 
 export async function loginAction(values: LoginValues): Promise<LoginResult> {
-  const nationalCode = values.nationalCode?.trim() ?? "";
-  const password = values.password ?? "";
-
-  if (!nationalCode || !password) {
-    return { ok: false, message: "کد ملی و رمز عبور الزامی است." };
+  const parsed = loginSchema.safeParse(values);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      message: "ورودیهای وارد شده معتبر نیستند.",
+      errors: toZodFieldErrors(parsed.error),
+    };
   }
 
-  let payload: {
-    message?: string;
-    data?: { token?: string; token_type?: string; user?: unknown };
-    errors?: Record<string, string[]>;
-  };
-
-  try {
-    const response = await fetch(`${apiBaseUrl()}/login`, {
-      method: "POST",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        nationalCode,
-        password,
-        remember: values.remember,
-      }),
-      cache: "no-store",
-    });
-    payload = await response.json().catch(() => ({}));
-
-    if (!response.ok) {
-      const errors: Record<string, string> = {};
-      for (const [field, messages] of Object.entries(payload.errors ?? {})) {
-        errors[field] = messages?.[0] ?? "مقدار این فیلد معتبر نیست.";
-      }
-      return {
-        ok: false,
-        message: payload.message ?? "ورود با موفقیت انجام نشد.",
-        errors,
-      };
-    }
-  } catch {
-    return { ok: false, message: "سرور API در دسترس نیست." };
-  }
-
-  const token = payload.data?.token;
-  if (!token) {
-    return { ok: false, message: "توکنی از سرور API دریافت نشد." };
-  }
-
-  await setTokenCookie(token);
-
-  return { ok: true, message: payload.message ?? "ورود با موفقیت انجام شد." };
+  return authenticate({
+    path: "/login",
+    body: {
+      nationalCode: parsed.data.nationalCode,
+      password: parsed.data.password,
+      remember: parsed.data.remember,
+    },
+    successMessage: "ورود با موفقیت انجام شد.",
+    failureMessage: "ورود انجام نشد.",
+  });
 }
