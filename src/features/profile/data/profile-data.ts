@@ -31,6 +31,8 @@ export const personalInfoFields: ProfileField[] = [
   { key: "fullName", label: "نام و نام خانوادگی", type: "text" },
   { key: "age", label: "سن", type: "number" },
   { key: "gender", label: "جنسیت", type: "select", options: genderOptions },
+  { key: "phone", label: "شماره تماس", type: "text" },
+  { key: "address", label: "نشانی", type: "text" },
   {
     key: "nationalCode",
     label: "کد ملی",
