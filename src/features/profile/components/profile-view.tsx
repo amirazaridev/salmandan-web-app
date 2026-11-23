@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Logout01Icon, Tick01Icon } from "@hugeicons/core-free-icons";
 
-import { logoutAction } from "@/features/profile/actions/logout";
+import { logoutAction } from "@/features/auth/actions/logout";
 import { updateProfileAction } from "@/features/profile/actions/update-profile";
 import { MedicalInfoCard } from "@/features/profile/components/medical-info-card";
 import { PersonalInfoCard } from "@/features/profile/components/personal-info-card";

@@ -1,8 +1,11 @@
-import { NextResponse } from "next/server";
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
 
 import { apiBaseUrl, getToken, TOKEN_COOKIE } from "@/shared/lib/api-server";
 
-export async function POST() {
+export async function logoutAction() {
   const token = await getToken();
 
   if (token) {
@@ -16,20 +19,19 @@ export async function POST() {
         cache: "no-store",
       });
     } catch {
-      void 0;
+        console.error("Logout API failed:", error);
     }
   }
 
-  const response = NextResponse.json({
-    message: "خروج از حساب انجام شد.",
-  });
-  response.cookies.set(TOKEN_COOKIE, "", {
+  const store = await cookies();
+  store.set(TOKEN_COOKIE, "", {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
     path: "/",
     maxAge: 0,
   });
+  revalidatePath("/");
 
-  return response;
+  return { ok: true };
 }

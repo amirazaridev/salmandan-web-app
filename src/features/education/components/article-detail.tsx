@@ -20,6 +20,7 @@ import {
   type EducationArticle,
 } from "@/features/education/data/education-data";
 import { imageProxyUrl } from "@/features/education/lib/api";
+import { updateProgressAction } from "@/features/education/actions/update-progress";
 
 export function ArticleDetail({ article }: { article: EducationArticle }) {
   const router = useRouter();
@@ -40,19 +41,12 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
       setSaving(true);
       setNotice(null);
       try {
-        const response = await fetch(
-          `/api/articles/${encodeURIComponent(article.slug)}/progress`,
-          {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ progress: value }),
-          },
-        );
-        if (response.status === 401) {
+        const result = await updateProgressAction(article.slug, value);
+        if (result.unauthorized) {
           router.replace("/login");
           return;
         }
-        if (!response.ok) throw new Error("save failed");
+        if (!result.ok) throw new Error("save failed");
         router.refresh();
       } catch {
         setNotice("ذخیره پیشرفت با خطا مواجه شد. لطفاً دوباره تلاش کنید.");
@@ -104,19 +98,12 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
     setNotice(null);
 
     try {
-      const response = await fetch(
-        `/api/articles/${encodeURIComponent(article.slug)}/progress`,
-        {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ progress: 100 }),
-        },
-      );
-      if (response.status === 401) {
+      const result = await updateProgressAction(article.slug, 100);
+      if (result.unauthorized) {
         router.replace("/login");
         return;
       }
-      if (!response.ok) throw new Error("save failed");
+      if (!result.ok) throw new Error("save failed");
 
       progressRef.current = 100;
       setProgress(100);

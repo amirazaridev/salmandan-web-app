@@ -13,6 +13,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
+import { loginAction, type LoginValues } from "@/features/auth/actions/login";
 import { Button } from "@/shared/ui/button";
 import { Checkbox } from "@/shared/ui/checkbox";
 import {
@@ -40,8 +41,6 @@ const loginSchema = z.object({
   remember: z.boolean(),
 });
 
-type LoginValues = z.infer<typeof loginSchema>;
-
 function LoginForm() {
   const router = useRouter();
   const [serverError, setServerError] = useState<string | null>(null);
@@ -57,36 +56,22 @@ function LoginForm() {
   async function onSubmit(values: LoginValues) {
     setServerError(null);
 
-    try {
-      const response = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
-      const payload = (await response.json().catch(() => ({}))) as {
-        message?: string;
-        errors?: Record<string, string[]>;
-      };
+    const result = await loginAction(values);
 
-      if (!response.ok) {
-        if (payload.errors) {
-          for (const [field, messages] of Object.entries(payload.errors)) {
-            if (field in values) {
-              form.setError(field as keyof LoginValues, {
-                message: messages?.[0] ?? "مقدار این فیلد معتبر نیست.",
-              });
-            }
+    if (!result.ok) {
+      if (result.errors) {
+        for (const [field, message] of Object.entries(result.errors)) {
+          if (field in values) {
+            form.setError(field as keyof LoginValues, { message });
           }
         }
-        setServerError(payload.message ?? "ورود با موفقیت انجام نشد.");
-        return;
       }
-
-      router.replace("/dashboard");
-      router.refresh();
-    } catch {
-      setServerError("ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.");
+      setServerError(result.message ?? "ورود با موفقیت انجام نشد.");
+      return;
     }
+
+    router.replace("/dashboard");
+    router.refresh();
   }
 
   return (
