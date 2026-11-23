@@ -5,14 +5,22 @@ import {
   ArrowLeft01Icon,
   Clock01Icon,
   Notification03Icon,
+  Tick02Icon,
 } from "@hugeicons/core-free-icons";
 
 import { AspectRatio } from "@/shared/ui/aspect-ratio";
 import { Button } from "@/shared/ui/button";
 import { GlassCard } from "@/shared/ui/glass-card";
-import { medications } from "@/features/overview/data/home-data";
+import type { TodayMedications } from "@/features/reminders/lib/api";
 
-export function MedicationReminderCard() {
+type MedicationReminderCardProps = {
+  today: TodayMedications | null;
+};
+
+export function MedicationReminderCard({ today }: MedicationReminderCardProps) {
+  const pills = (today?.items ?? []).filter((item) => item.category === "pill");
+  const donePills = pills.filter((item) => item.done).length;
+
   return (
     <GlassCard glass="card" className="xs:p-4 p-3 sm:p-5 lg:p-6">
       <div className="xs:flex-row xs:items-center flex flex-col gap-3">
@@ -31,29 +39,43 @@ export function MedicationReminderCard() {
           </div>
 
           <div className="border-primary-200/60 divide-primary-200/50 mt-3 divide-y border-t">
-            {medications.map((medication) => (
-              <div
-                key={medication.name}
-                className="xs:gap-2.5 flex items-center gap-2 py-2.5"
-              >
-                <HugeiconsIcon
-                  icon={Clock01Icon}
-                  className="text-primary-600 size-4.5 shrink-0"
-                  strokeWidth={1.8}
-                />
-                <span className="text-foreground-strong min-w-0 flex-1 truncate text-xs font-semibold lg:text-sm">
-                  {medication.name}
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="bg-primary-200/70 h-4 w-px shrink-0"
-                />
-                <span className="text-subtle-foreground shrink-0 text-xs lg:text-sm">
-                  ساعت {medication.time} {medication.period}
-                </span>
-              </div>
-            ))}
+            {pills.length > 0 ? (
+              pills.map((medication) => (
+                <div
+                  key={medication.id}
+                  className="xs:gap-2.5 flex items-center gap-2 py-2.5"
+                >
+                  <HugeiconsIcon
+                    icon={medication.done ? Tick02Icon : Clock01Icon}
+                    className={`size-4.5 shrink-0 ${
+                      medication.done ? "text-success" : "text-primary-600"
+                    }`}
+                    strokeWidth={medication.done ? 2.6 : 1.8}
+                  />
+                  <span className="text-foreground-strong min-w-0 flex-1 truncate text-xs font-semibold lg:text-sm">
+                    {medication.title}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="bg-primary-200/70 h-4 w-px shrink-0"
+                  />
+                  <span className="text-subtle-foreground shrink-0 text-xs lg:text-sm">
+                    ساعت {medication.time} {medication.period}
+                  </span>
+                </div>
+              ))
+            ) : (
+              <p className="text-subtle-foreground py-3 text-xs leading-relaxed">
+                برنامج دارویی برای امروز ثبت نشده است.
+              </p>
+            )}
           </div>
+
+          {pills.length > 0 ? (
+            <p className="text-subtle-foreground mt-2 text-xs">
+              امروز {donePills} از {pills.length} دارو مصرف شد.
+            </p>
+          ) : null}
         </div>
 
         <div className="max-xs:flex-row-reverse xs:w-22 xs:shrink-0 xs:flex-col xs:items-stretch flex items-center gap-3 sm:w-28 lg:w-32">
