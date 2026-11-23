@@ -17,8 +17,9 @@ import { registerAction } from "@/features/auth/actions/register";
 import SignupDetailsStep from "@/features/auth/components/signup-details-step";
 import SignupPasswordStep from "@/features/auth/components/signup-password-step";
 import SignupSteps from "@/features/auth/components/signup-steps";
-import { type SignupStep } from "@/features/auth/lib/signup-steps";
+import { SIGNUP_STEPS, type SignupStep } from "@/features/auth/lib/signup-steps";
 import {
+  signupSchema,
   stepOneSchema,
   stepThreeSchema,
   stepTwoSchema,
@@ -68,7 +69,7 @@ function SignupForm() {
     },
   });
 
-  async function handleNext(values: SignupValues) {
+  async function handleNext() {
     setServerError(null);
 
     if (activeStep === 1) {
@@ -80,11 +81,43 @@ function SignupForm() {
       return;
     }
 
-    const result = await registerAction(values);
+    /**
+     * Each step uses its own resolver, and zod drops fields that are not in
+     * that schema. The values passed to handleSubmit therefore contain only
+     * the current step. Read the full form state and validate it against the
+     * complete schema before submitting, otherwise earlier steps (name,
+     * national code, password) are missing from the request.
+     */
+    const allValues = form.getValues();
+    const parsed = signupSchema.safeParse(allValues);
+
+    if (!parsed.success) {
+      let firstInvalidStep: SignupStep = 3;
+
+      for (const issue of parsed.error.issues) {
+        const field = issue.path[0];
+        if (typeof field !== "string" || !(field in allValues)) continue;
+
+        form.setError(field as keyof SignupValues, { message: issue.message });
+
+        const step = SIGNUP_STEPS.find((item) =>
+          (item.fields as readonly string[]).includes(field),
+        )?.step;
+
+        if (step && step < firstInvalidStep) {
+          firstInvalidStep = step;
+        }
+      }
+
+      setActiveStep(firstInvalidStep);
+      return;
+    }
+
+    const result = await registerAction(parsed.data);
     if (!result.ok) {
       if (result.errors) {
         for (const [field, message] of Object.entries(result.errors)) {
-          if (field in values) {
+          if (field in allValues) {
             form.setError(field as keyof SignupValues, { message });
           }
         }
