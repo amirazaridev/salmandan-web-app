@@ -1,9 +1,12 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { cookies } from "next/headers";
 
-import { apiBaseUrl, getToken, TOKEN_COOKIE } from "@/shared/lib/api-server";
+import {
+  apiBaseUrl,
+  clearTokenCookie,
+  getToken,
+} from "@/shared/lib/api-server";
 
 export async function logoutAction() {
   const token = await getToken();
@@ -18,19 +21,12 @@ export async function logoutAction() {
         },
         cache: "no-store",
       });
-    } catch {
-        console.error("Logout API failed:", error);
+    } catch (error) {
+      console.error("Logout API failed:", error);
     }
   }
 
-  const store = await cookies();
-  store.set(TOKEN_COOKIE, "", {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    maxAge: 0,
-  });
+  await clearTokenCookie();
   revalidatePath("/");
 
   return { ok: true };

@@ -11,7 +11,7 @@ import { MedicalInfoCard } from "@/features/profile/components/medical-info-card
 import { PersonalInfoCard } from "@/features/profile/components/personal-info-card";
 import { PrivacyNotice } from "@/features/profile/components/privacy-notice";
 import { ProfileIdentityCard } from "@/features/profile/components/profile-identity-card";
-import { genderOptions } from "@/features/profile/data/profile-data";
+import { genderOptions } from "@/features/profile/constants";
 import {
   displayAge,
   labelFor,
@@ -50,7 +50,10 @@ export function ProfileView({ user }: { user: ApiUser }) {
       setNotice({ text: result.message ?? "پروفایل بهروز شد.", ok: true });
       router.refresh();
     } else {
-      setNotice({ text: result.message ?? "ذخیره پروفایل ناموفق بود.", ok: false });
+      setNotice({
+        text: result.message ?? "ذخیره پروفایل ناموفق بود.",
+        ok: false,
+      });
     }
 
     setSaving(false);
@@ -74,9 +77,7 @@ export function ProfileView({ user }: { user: ApiUser }) {
       <div className="min-w-0 lg:col-span-12">
         <ProfileIdentityCard
           name={values.fullName}
-          age={displayAge(
-            values.age === "" ? null : Number(values.age),
-          )}
+          age={displayAge(values.age === "" ? null : Number(values.age))}
           gender={labelFor(genderOptions, values.gender || null)}
           fallback={values.fullName.trim().charAt(0) || "س"}
           editing={editing}
@@ -109,8 +110,10 @@ export function ProfileView({ user }: { user: ApiUser }) {
       {notice && (
         <p
           role={notice.ok ? "status" : "alert"}
-          className={`lg:col-span-12 rounded-2xl px-3 py-2 text-center text-xs font-bold ${
-            notice.ok ? "text-success bg-success/10" : "text-danger bg-danger/10"
+          className={`rounded-2xl px-3 py-2 text-center text-xs font-bold lg:col-span-12 ${
+            notice.ok
+              ? "text-success bg-success/10"
+              : "text-danger bg-danger/10"
           }`}
         >
           {notice.text}

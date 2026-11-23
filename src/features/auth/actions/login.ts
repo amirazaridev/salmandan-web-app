@@ -1,8 +1,6 @@
 "use server";
 
-import { cookies } from "next/headers";
-
-import { apiBaseUrl, TOKEN_COOKIE } from "@/shared/lib/api-server";
+import { apiBaseUrl, setTokenCookie } from "@/shared/lib/api-server";
 
 export type LoginValues = {
   nationalCode: string;
@@ -66,14 +64,7 @@ export async function loginAction(values: LoginValues): Promise<LoginResult> {
     return { ok: false, message: "توکنی از سرور API دریافت نشد." };
   }
 
-  const store = await cookies();
-  store.set(TOKEN_COOKIE, token, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    maxAge: 60 * 60 * 24 * 30,
-  });
+  await setTokenCookie(token);
 
   return { ok: true, message: payload.message ?? "ورود با موفقیت انجام شد." };
 }

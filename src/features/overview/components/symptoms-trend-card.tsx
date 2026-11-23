@@ -22,7 +22,7 @@ import {
   type ChartConfig,
 } from "@/shared/ui/chart";
 import { ToggleGroup, ToggleGroupItem } from "@/shared/ui/toggle-group";
-import { symptomChartConfig } from "@/features/overview/data/home-data";
+import { symptomChartConfig } from "@/features/overview/constants";
 import type { SymptomPoint } from "@/features/overview/lib/api";
 
 const metrics = [
@@ -67,7 +67,10 @@ export function SymptomsTrendCard({
   );
 
   const source = React.useMemo(
-    () => [...(range === "7d" ? weekly : monthly)].reverse(),
+    // The API sends both ranges oldest → newest, with today as the last weekly
+    // point. Keep that order so "(امروز)" lands on today instead of the oldest
+    // day, and the 4-week range starts at هفته اول.
+    () => (range === "7d" ? weekly : monthly),
     [range, weekly, monthly],
   );
 

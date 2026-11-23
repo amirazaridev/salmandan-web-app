@@ -1,7 +1,24 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
-export const TOKEN_COOKIE = "salmandan_token";
+import { TOKEN_COOKIE, tokenCookieOptions } from "@/shared/lib/auth-cookie";
+
+export { TOKEN_COOKIE } from "@/shared/lib/auth-cookie";
+
+/**
+ * Route Handler that drops a rejected token and sends the user back to /login.
+ * Server Components may only read cookies, so clearing a stale token during
+ * render has to happen here instead of inside `redirectIfAuthenticated`.
+ */
+export const SESSION_EXPIRED_PATH = "/api/auth/session-expired";
+
+export async function setTokenCookie(
+  token: string,
+  options: { maxAge?: number } = {},
+): Promise<void> {
+  const store = await cookies();
+  store.set(TOKEN_COOKIE, token, tokenCookieOptions(options.maxAge));
+}
 
 export function apiBaseUrl(): string {
   const raw = process.env.INTERNAL_API_URL ?? "http://localhost:8000/api";
@@ -18,14 +35,7 @@ export async function getToken(): Promise<string | null> {
 }
 
 export async function clearTokenCookie(): Promise<void> {
-  const store = await cookies();
-  store.set(TOKEN_COOKIE, "", {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    maxAge: 0,
-  });
+  await setTokenCookie("", { maxAge: 0 });
 }
 
 export type ApiEnvelope<T> = {
@@ -87,14 +97,6 @@ export async function apiFetch<T>(
   };
 }
 
-/**
- * Guard for guest-only routes (landing, login, signup). Sends an authenticated
- * user to the dashboard. The session is validated against the API rather than
- * trusting the cookie alone: a stale token would otherwise bounce the user
- * between /login and /dashboard forever, since the dashboard redirects back to
- * /login on 401. On 401 the stale cookie is cleared; if the API is unreachable
- * we fail open and render the guest page instead of redirecting.
- */
 export async function redirectIfAuthenticated(): Promise<void> {
   if (!(await getToken())) return;
 
@@ -102,7 +104,7 @@ export async function redirectIfAuthenticated(): Promise<void> {
     await apiFetch("/me");
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
-      await clearTokenCookie();
+      redirect(SESSION_EXPIRED_PATH);
     }
     return;
   }

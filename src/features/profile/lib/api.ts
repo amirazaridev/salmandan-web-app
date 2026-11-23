@@ -12,11 +12,6 @@ export type ApiUser = {
 
 export type ProfileValues = Record<string, string>;
 
-/**
- * The API returns Persian display labels for profile enums while the profile
- * form works with the canonical codes. These maps keep the select boxes in
- * sync with the values the user picked.
- */
 const genderCodes: Record<string, string> = {
   زن: "female",
   مرد: "male",

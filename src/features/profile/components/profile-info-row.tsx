@@ -1,7 +1,7 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Edit02Icon } from "@hugeicons/core-free-icons";
 
-import type { ProfileField } from "@/features/profile/data/profile-data";
+import type { ProfileField } from "@/features/profile/constants";
 import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
 import {
@@ -79,7 +79,7 @@ export function ProfileInfoRow({
         <p className="text-subtle-foreground text-xs font-semibold sm:text-sm">
           {field.label}
         </p>
-        <p className="text-foreground text-sm leading-snug font-medium wrap-break-words sm:text-base">
+        <p className="text-foreground wrap-break-words text-sm leading-snug font-medium sm:text-base">
           {displayValue || "ثبت نشده"}
         </p>
       </div>

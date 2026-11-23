@@ -1,7 +1,7 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { StethoscopeIcon } from "@hugeicons/core-free-icons";
 
-import { medicalInfoFields } from "@/features/profile/data/profile-data";
+import { medicalInfoFields } from "@/features/profile/constants";
 import { ProfileInfoRow } from "@/features/profile/components/profile-info-row";
 import { GlassCard } from "@/shared/ui/glass-card";
 
@@ -20,7 +20,7 @@ export function MedicalInfoCard({
 }: MedicalInfoCardProps) {
   return (
     <section aria-labelledby="medical-info-title" className="space-y-3">
-      <div className="from-primary-100/90 to-primary-100/40 flex items-center justify-between gap-3 rounded-pill border border-white/70 bg-linear-to-l px-5 py-3 shadow-xs">
+      <div className="from-primary-100/90 to-primary-100/40 rounded-pill flex items-center justify-between gap-3 border border-white/70 bg-linear-to-l px-5 py-3 shadow-xs">
         <h2
           id="medical-info-title"
           className="text-primary-800 text-base font-bold sm:text-lg"

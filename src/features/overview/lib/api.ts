@@ -5,7 +5,6 @@ export type SymptomPoint = {
   pain: number;
   fatigue: number;
   nausea: number;
-  /** False when no symptom record exists for that day/week. */
   hasRecord?: boolean;
 };
 
@@ -46,11 +45,6 @@ function shiftDate(iso: string, days: number): string {
     .slice(0, 10);
 }
 
-/**
- * The summary API reports `0` for days without a saved record, which looks
- * like "no symptoms at all" on a chart. Cross-check with the actual records so
- * the chart can show those days as "not recorded" instead of a fake zero.
- */
 export function withRecordFlags(
   summary: SymptomsSummary,
   records: DatedRecord[],

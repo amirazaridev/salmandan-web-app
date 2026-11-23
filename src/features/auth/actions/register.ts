@@ -1,9 +1,7 @@
 "use server";
 
-import { cookies } from "next/headers";
-
 import type { SignupValues } from "@/features/auth/schemas/signup.schema";
-import { apiBaseUrl, TOKEN_COOKIE } from "@/shared/lib/api-server";
+import { apiBaseUrl, setTokenCookie } from "@/shared/lib/api-server";
 
 export type RegisterResult = {
   ok: boolean;
@@ -70,14 +68,7 @@ export async function registerAction(
     return { ok: false, message: "توکنی از سرور API دریافت نشد." };
   }
 
-  const store = await cookies();
-  store.set(TOKEN_COOKIE, token, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    maxAge: 60 * 60 * 24 * 30,
-  });
+  await setTokenCookie(token);
 
   return { ok: true, message: payload.message ?? "ثبتنام با موفقیت انجام شد." };
 }
