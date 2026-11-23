@@ -29,12 +29,14 @@ type ReminderCardProps = {
   reminder: Reminder;
   category: Category;
   onToggle: () => void;
+  pending?: boolean;
 };
 
 export function ReminderCard({
   reminder,
   category,
   onToggle,
+  pending = false,
 }: ReminderCardProps) {
   const tone = toneClasses[category.tone];
 
@@ -63,6 +65,8 @@ export function ReminderCard({
           <Button
             type="button"
             aria-pressed={reminder.done}
+            aria-busy={pending}
+            disabled={pending}
             onClick={onToggle}
             variant={reminder.done ? "primary" : "secondary"}
             size="xs"
@@ -71,18 +75,18 @@ export function ReminderCard({
               !reminder.done && "bg-white/60",
             )}
           >
-            {reminder.done ? (
-              <>
-                انجام شد
-                <HugeiconsIcon
-                  icon={Tick02Icon}
-                  className="size-3.5"
-                  strokeWidth={2.8}
-                />
-              </>
-            ) : (
-              "علامت انجام شد"
-            )}
+            {pending
+              ? "در حال ذخیره…"
+              : reminder.done
+                ? "انجام شد"
+                : "علامت انجام شد"}
+            {!pending && reminder.done ? (
+              <HugeiconsIcon
+                icon={Tick02Icon}
+                className="size-3.5"
+                strokeWidth={2.8}
+              />
+            ) : null}
           </Button>
         </div>
 
