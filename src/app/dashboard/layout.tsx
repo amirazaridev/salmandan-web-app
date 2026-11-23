@@ -1,11 +1,4 @@
-import type { Metadata } from "next";
-
 import { DashboardSidebar } from "@/shared/layout/dashboard-sidebar";
-
-export const metadata: Metadata = {
-  title: "خانه | سامانه خودمراقبتی",
-  description: "خانه سامانه خودمراقبتی بیمار سالمند مبتلا به سرطان",
-};
 
 export default function DashboardLayout({
   children,

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import { ArticleCard } from "@/features/overview/components/article-card";
@@ -11,7 +12,16 @@ import {
   type SymptomsSummary,
 } from "@/features/overview/lib/api";
 import { getTodayMedications } from "@/features/reminders/lib/api";
+import {
+  dashboardHomeColumnClass,
+  DASHBOARD_HOME_GRID_CLASS,
+} from "@/shared/constants/dashboard-home";
 import { ApiError, apiFetch, getToken } from "@/shared/lib/api-server";
+import { cn } from "@/shared/lib/utils";
+
+export const metadata: Metadata = {
+  title: "خانه",
+};
 
 export default async function DashboardHomePage() {
   if (!(await getToken())) {
@@ -44,25 +54,27 @@ export default async function DashboardHomePage() {
   const suggestedArticle = pickSuggestedArticle(articles);
 
   return (
-    <main className="flex flex-col gap-4 px-4 pt-6 pb-4 sm:gap-5 md:px-6 md:pt-7 xl:grid lg:grid-cols-12 lg:gap-5 lg:px-8 lg:pt-8">
-      <div className="min-w-0 xl:col-span-3">
+    <main className={DASHBOARD_HOME_GRID_CLASS}>
+      <div
+        className={cn("min-w-0", dashboardHomeColumnClass.todaySymptoms)}
+      >
         <TodaySymptomsCard
           recorded={summary.today.recorded}
           progress={summary.today.progress}
           safetyFlag={summary.today.safetyFlag}
         />
       </div>
-      <div className="min-w-0 xl:col-span-9">
+      <div className={cn("min-w-0", dashboardHomeColumnClass.symptomsTrend)}>
         <SymptomsTrendCard
           weekly={summary.weekly}
           monthly={summary.monthly}
         />
       </div>
-      <div className="min-w-0 xl:col-span-6">
+      <div className={cn("min-w-0", dashboardHomeColumnClass.medications)}>
         <MedicationReminderCard today={medications} />
       </div>
       {suggestedArticle ? (
-        <div className="min-w-0 xl:col-span-6">
+        <div className={cn("min-w-0", dashboardHomeColumnClass.article)}>
           <ArticleCard article={suggestedArticle} />
         </div>
       ) : null}

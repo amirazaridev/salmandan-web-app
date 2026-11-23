@@ -6,7 +6,7 @@ import { getTodaySymptoms } from "@/features/symptoms/lib/api";
 import { ApiError, getToken } from "@/shared/lib/api-server";
 
 export const metadata: Metadata = {
-  title: "حال امروز | سامانه خودمراقبتی",
+  title: "حال امروز",
   description: "ثبت وضعیت و علائم روزانه به‌صورت ساده و گام‌به‌گام",
 };
 

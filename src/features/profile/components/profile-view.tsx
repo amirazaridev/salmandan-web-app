@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Logout01Icon, Tick01Icon } from "@hugeicons/core-free-icons";
@@ -30,6 +30,20 @@ export function ProfileView({ user }: { user: ApiUser }) {
   const [notice, setNotice] = useState<{ text: string; ok: boolean } | null>(
     null,
   );
+  
+  const userVersion = JSON.stringify(user);
+  const previousVersion = useRef(userVersion);
+
+  useEffect(() => {
+    if (previousVersion.current === userVersion) return;
+    previousVersion.current = userVersion;
+
+    const next = toProfileValues(user);
+    setValues(next);
+    setSavedValues(next);
+    setEditing(false);
+    setNotice(null);
+  }, [userVersion, user]);
 
   const dirty = Object.keys(savedValues).some(
     (key) => values[key] !== savedValues[key],

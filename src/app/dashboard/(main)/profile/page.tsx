@@ -6,7 +6,7 @@ import type { ApiUser } from "@/features/profile/lib/api";
 import { ApiError, apiFetch, getToken } from "@/shared/lib/api-server";
 
 export const metadata: Metadata = {
-  title: "پروفایل | سامانه خودمراقبتی",
+  title: "پروفایل",
 };
 
 export default async function ProfilePage() {

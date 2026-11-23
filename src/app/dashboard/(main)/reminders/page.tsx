@@ -8,7 +8,7 @@ import { RemindersSkeleton } from "@/shared/skeletons/reminders-skeleton";
 import { ApiError, getToken } from "@/shared/lib/api-server";
 
 export const metadata: Metadata = {
-  title: "برنامه من | سامانه خودمراقبتی",
+  title: "برنامه من",
   description: "یادآوریهای روزانه دارو، فعالیت و تغذیه",
 };
 

@@ -17,11 +17,11 @@ export async function generateMetadata({
   try {
     const article = (await apiFetch<ApiArticle>(`/articles/${encodeURIComponent(slug)}`)).data;
     return {
-      title: `${article.title} | سامانه خودمراقبتی`,
+      title: article.title,
       description: article.excerpt,
     };
   } catch {
-    return { title: "مقاله یافت نشد | سامانه خودمراقبتی" };
+    return { title: "مقاله یافت نشد" };
   }
 }
 
