@@ -10,7 +10,7 @@ import {
 import { ApiError, apiFetch, getToken } from "@/shared/lib/api-server";
 
 export const metadata: Metadata = {
-  title: "آموزش‌ها | سامانه خودمراقبتی",
+  title: "آموزش‌ها",
   description: "مقالات آموزشی خودمراقبتی برای بیماران سالمند",
 };
 
@@ -33,6 +33,7 @@ export default async function EducationPage() {
     <main className="flex flex-col gap-4 px-4 pt-6 pb-4 sm:gap-5 md:px-6 md:pt-7 lg:px-8 lg:pt-8">
       <EducationBrowser
         articles={payload.articles.map(toEducationArticle)}
+        categories={payload.categories}
         summary={payload.readingSummary}
       />
       <StudyTip />

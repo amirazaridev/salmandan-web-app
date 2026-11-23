@@ -5,11 +5,6 @@ import { TOKEN_COOKIE, tokenCookieOptions } from "@/shared/lib/auth-cookie";
 
 export { TOKEN_COOKIE } from "@/shared/lib/auth-cookie";
 
-/**
- * Route Handler that drops a rejected token and sends the user back to /login.
- * Server Components may only read cookies, so clearing a stale token during
- * render has to happen here instead of inside `redirectIfAuthenticated`.
- */
 export const SESSION_EXPIRED_PATH = "/api/auth/session-expired";
 
 export async function setTokenCookie(

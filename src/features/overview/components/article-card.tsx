@@ -15,7 +15,10 @@ export function ArticleCard({ article }: { article: SuggestedArticle }) {
   const imageUrl = imageProxyUrl(article.coverImage) ?? fallbackImage;
 
   return (
-    <GlassCard glass="card" className="xs:p-4 p-3 sm:p-5 xl:p-6 xl:h-full xl:flex xl:items-center xl:justify-center">
+    <GlassCard
+      glass="card"
+      className="xs:p-4 p-3 sm:p-5 xl:flex xl:h-full xl:items-center xl:justify-center xl:p-6"
+    >
       <div className="flex items-center gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-start gap-2">
@@ -53,7 +56,7 @@ export function ArticleCard({ article }: { article: SuggestedArticle }) {
         </div>
 
         <div className="ring-primary-100/60 xs:w-28 relative w-24 shrink-0 overflow-hidden rounded-2xl shadow-sm ring-1 sm:w-32 lg:w-40">
-          <AspectRatio ratio={4 / 3} className="size-full">
+          <AspectRatio ratio={4 / 4} className="size-full">
             <Image
               src={imageUrl}
               alt={article.title}
@@ -63,16 +66,6 @@ export function ArticleCard({ article }: { article: SuggestedArticle }) {
               className="object-cover object-center"
             />
             <span className="from-primary-900/35 pointer-events-none absolute inset-0 bg-linear-to-t via-transparent to-transparent" />
-            <span className="absolute bottom-1.5 left-1.5 flex items-center justify-center rounded-full bg-white/80 p-1 shadow-sm backdrop-blur-sm">
-              <Image
-                src="/images/logo.png"
-                alt=""
-                aria-hidden="true"
-                width={52}
-                height={34}
-                className="xs:h-5.5 h-5 w-auto drop-shadow-sm"
-              />
-            </span>
           </AspectRatio>
         </div>
       </div>

@@ -8,16 +8,18 @@ import { GlassCard } from "@/shared/ui/glass-card";
 import { ArticleCard } from "@/features/education/components/article-card";
 import { CategoryFilter } from "@/features/education/components/category-filter";
 import type { EducationArticle } from "@/features/education/data/education-data";
-import type { ReadingSummary } from "@/features/education/lib/api";
+import type { ApiCategory, ReadingSummary } from "@/features/education/lib/api";
 import { ReadingProgressCard } from "./reading-progress-card";
 
 type EducationBrowserProps = {
   articles: EducationArticle[];
+  categories: ApiCategory[];
   summary: ReadingSummary;
 };
 
 export function EducationBrowser({
   articles,
+  categories,
   summary,
 }: EducationBrowserProps) {
   const [category, setCategory] = React.useState<"all" | EducationArticle["category"]>("all");
@@ -39,7 +41,11 @@ export function EducationBrowser({
         فهرست مقالات آموزشی
       </h2>
 
-      <CategoryFilter value={category} onChange={setCategory} />
+      <CategoryFilter
+        categories={categories}
+        value={category}
+        onChange={setCategory}
+      />
 
       <ReadingProgressCard summary={summary} />
 
