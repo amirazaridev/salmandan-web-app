@@ -35,9 +35,9 @@ const PERIODS = new Set<Period>(["صبح", "ظهر", "عصر", "شب"]);
 export async function getTodayMedications(): Promise<TodayMedications> {
   const { data } = await apiFetch<ApiTodayMedications>("/medications/today");
 
-  const items: Reminder[] = data.items.map((item, index) => ({
+  const items: Reminder[] = data.items.map((item) => ({
     id: item.id,
-    takeId: index + 1,
+    takeId: item.id,
     category: CATEGORY_IDS.has(item.category as CategoryId)
       ? (item.category as CategoryId)
       : "pill",

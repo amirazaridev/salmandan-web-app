@@ -31,10 +31,8 @@ export const categories: Category[] = [
 ];
 
 export type Reminder = {
-  /** Slug returned as `id` by the API. Used as a stable React key. */
   id: string;
-  /** Numeric medication id required by `/medications/{id}/taken`. */
-  takeId: number;
+  takeId: string;
   category: CategoryId;
   title: string;
   description: string;

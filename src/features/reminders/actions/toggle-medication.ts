@@ -8,15 +8,15 @@ export type ToggleMedicationResult = {
 };
 
 export async function toggleMedicationAction(
-  medicationId: number,
+  medicationId: string,
   done: boolean,
 ): Promise<ToggleMedicationResult> {
-  if (!Number.isInteger(medicationId) || medicationId < 1) {
+  if (!medicationId?.trim()) {
     return { ok: false, message: "شناسه یادآوری معتبر نیست." };
   }
 
   try {
-    await apiFetch(`/medications/${medicationId}/taken`, {
+    await apiFetch(`/medications/${encodeURIComponent(medicationId)}/taken`, {
       method: done ? "POST" : "DELETE",
     });
     return { ok: true };
