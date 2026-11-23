@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
@@ -21,9 +21,9 @@ import {
 import {
   clearDraft,
   loadDraft,
-  localDayKey,
   saveDraft,
 } from "@/features/symptoms/lib/draft";
+import { dayKeyInTehran } from "@/shared/lib/date";
 import { QuestionStep } from "@/features/symptoms/components/question-step";
 import { SafetyNotice } from "@/features/symptoms/components/safety-notice";
 import {
@@ -46,7 +46,7 @@ export function SymptomsFlow({
   const router = useRouter();
   // Freeze the mode on mount: router.refresh() makes `alreadyRecorded` true
   // after a first-time save, which must not rewrite the success copy as an edit.
-  const [isEditing] = useState(
+  const [isEditing, setIsEditing] = useState(
     alreadyRecorded && Object.keys(initialAnswers).length > 0,
   );
   const [answers, setAnswers] = useState<Answers>(initialAnswers);
@@ -56,14 +56,19 @@ export function SymptomsFlow({
   const [serverError, setServerError] = useState<string | null>(null);
   const [record, setRecord] = useState<SymptomRecordDTO | null>(null);
   const [hydrated, setHydrated] = useState(false);
+  const [dayKey, setDayKey] = useState(() => dayKeyInTehran());
+  // Keep the first save time; autosave must not refresh a draft's lifetime.
+  const draftStartedAt = useRef<number | null>(null);
 
   useEffect(() => {
     const draft = loadDraft();
+    draftStartedAt.current = draft?.savedAt ?? Date.now();
     const timer = setTimeout(() => {
       // A draft may only add/change answers, never erase answers saved on the
       // server. Otherwise an unfinished draft could silently wipe parts of
-      // today's record on the final submit.
-      if (draft) {
+      // today's record on the final submit. The day is re-checked here in case
+      // midnight passed between loading the draft and this timer.
+      if (draft && draft.date === dayKeyInTehran()) {
         setAnswers((previous) => {
           const merged: Answers = { ...previous };
 
@@ -93,14 +98,43 @@ export function SymptomsFlow({
   useEffect(() => {
     if (!hydrated || phase === "done") return;
     saveDraft({
-      date: localDayKey(),
+      date: dayKey,
       answers,
       currentId,
       phase,
       questionIds: steps.map((step) => step.id),
-      savedAt: Date.now(),
+      savedAt: draftStartedAt.current ?? Date.now(),
     });
   }, [hydrated, answers, currentId, phase, steps]);
+
+  // A tab can stay open across midnight. Reset the flow when the API's day
+  // changes so yesterday's answers cannot reappear as today's draft.
+  useEffect(() => {
+    const checkDay = () => {
+      const current = dayKeyInTehran();
+      if (current === dayKey) return;
+
+      clearDraft();
+      draftStartedAt.current = Date.now();
+      setDayKey(current);
+      setIsEditing(false);
+      setAnswers({});
+      setCurrentId(baseQuestions[0].id);
+      setPhase("questions");
+      setSaving(false);
+      setServerError(null);
+      setRecord(null);
+      setHydrated(true);
+      router.refresh();
+    };
+
+    const timer = setInterval(checkDay, 60_000);
+    document.addEventListener("visibilitychange", checkDay);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", checkDay);
+    };
+  }, [dayKey, router]);
 
   const foundIndex = steps.findIndex((step) => step.id === currentId);
   const index = foundIndex === -1 ? 0 : foundIndex;
