@@ -5,14 +5,22 @@ import { usePathname } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Notification03Icon, PhoneCallIcon } from "@hugeicons/core-free-icons";
 
-import { dashboardUser } from "@/features/overview/data/home-data";
 import { useNotifications } from "@/features/notifications/context/notifications-context";
 import { Avatar, AvatarFallback } from "@/shared/ui/avatar";
 import { Badge } from "@/shared/ui/badge";
 import { BackButton } from "@/shared/ui/back-button";
 
-export function DashboardHeader({ showBack = false }: { showBack?: boolean }) {
+export function DashboardHeader({
+  showBack = false,
+  userName = null,
+}: {
+  showBack?: boolean;
+  userName?: string | null;
+}) {
   const { unreadCount } = useNotifications();
+
+  const greeting = userName ? `${userName} عزیز` : "کاربر عزیز";
+  const fallback = userName?.trim().charAt(0) || "ک";
 
   const pathname = usePathname();
   const withFrom = (target: string) =>
@@ -32,13 +40,13 @@ export function DashboardHeader({ showBack = false }: { showBack?: boolean }) {
             className="xs:size-12 size-11 shrink-0 shadow-md ring-2 ring-white/70 after:hidden"
           >
             <AvatarFallback className="from-primary-400 to-primary-700 bg-linear-to-br text-lg font-bold text-white">
-              {dashboardUser.fallback}
+              {fallback}
             </AvatarFallback>
           </Avatar>
 
           <div className="min-w-0">
             <h1 className="text-foreground-strong xs:text-xl truncate text-lg font-bold md:text-2xl">
-              {dashboardUser.greeting}
+              {greeting}
             </h1>
             <p className="text-primary-700/75 xs:text-xs mt-0.5 line-clamp-2 text-xs leading-relaxed md:text-sm">
               به سامانه خودمراقبتی سالمندان خوش آمدید
