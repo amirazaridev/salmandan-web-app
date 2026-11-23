@@ -7,6 +7,7 @@ import { Logout01Icon, Tick01Icon } from "@hugeicons/core-free-icons";
 
 import { logoutAction } from "@/features/auth/actions/logout";
 import { updateProfileAction } from "@/features/profile/actions/update-profile";
+import { toast } from "sonner";
 import { MedicalInfoCard } from "@/features/profile/components/medical-info-card";
 import { PersonalInfoCard } from "@/features/profile/components/personal-info-card";
 import { PrivacyNotice } from "@/features/profile/components/privacy-notice";
@@ -27,10 +28,7 @@ export function ProfileView({ user }: { user: ApiUser }) {
   const [savedValues, setSavedValues] = useState(initial);
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [notice, setNotice] = useState<{ text: string; ok: boolean } | null>(
-    null,
-  );
-  
+
   const userVersion = JSON.stringify(user);
   const previousVersion = useRef(userVersion);
 
@@ -42,7 +40,6 @@ export function ProfileView({ user }: { user: ApiUser }) {
     setValues(next);
     setSavedValues(next);
     setEditing(false);
-    setNotice(null);
   }, [userVersion, user]);
 
   const dirty = Object.keys(savedValues).some(
@@ -55,19 +52,15 @@ export function ProfileView({ user }: { user: ApiUser }) {
 
   const handleSave = async () => {
     setSaving(true);
-    setNotice(null);
     const result = await updateProfileAction(values);
 
     if (result.ok) {
       setSavedValues(values);
       setEditing(false);
-      setNotice({ text: result.message ?? "پروفایل بهروز شد.", ok: true });
+      toast.success(result.message ?? "پروفایل بهروز شد.");
       router.refresh();
     } else {
-      setNotice({
-        text: result.message ?? "ذخیره پروفایل ناموفق بود.",
-        ok: false,
-      });
+      toast.error(result.message ?? "ذخیره پروفایل ناموفق بود.");
     }
 
     setSaving(false);
@@ -76,7 +69,6 @@ export function ProfileView({ user }: { user: ApiUser }) {
   const handleCancel = () => {
     setValues(savedValues);
     setEditing(false);
-    setNotice(null);
   };
 
   const handleLogout = async () => {
@@ -120,19 +112,6 @@ export function ProfileView({ user }: { user: ApiUser }) {
       <div className="min-w-0 lg:col-span-12">
         <PrivacyNotice />
       </div>
-
-      {notice && (
-        <p
-          role={notice.ok ? "status" : "alert"}
-          className={`rounded-2xl px-3 py-2 text-center text-xs font-bold lg:col-span-12 ${
-            notice.ok
-              ? "text-success bg-success/10"
-              : "text-danger bg-danger/10"
-          }`}
-        >
-          {notice.text}
-        </p>
-      )}
 
       <div className="flex flex-col gap-2.5 pt-1 lg:col-span-12 lg:mx-auto lg:w-80">
         <Button

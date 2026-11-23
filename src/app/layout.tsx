@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { fonts } from "@/shared/constants/fonts";
 import "./globals.css";
 import { cn } from "@/shared/lib/utils";
+import { Toaster } from "@/shared/ui/sonner";
 
 export const metadata: Metadata = {
   title: {
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body suppressHydrationWarning className="">
         {children}
+        <Toaster />
       </body>
     </html>
   );

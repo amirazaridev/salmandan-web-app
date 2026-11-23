@@ -21,8 +21,7 @@ import {
 } from "@/features/education/data/education-data";
 import { imageProxyUrl } from "@/features/education/lib/api";
 import { updateProgressAction } from "@/features/education/actions/update-progress";
-
-type Notice = { message: string; kind: "success" | "error" };
+import { toast } from "sonner";
 
 export function ArticleDetail({ article }: { article: EducationArticle }) {
   const router = useRouter();
@@ -32,7 +31,6 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
   const [progress, setProgress] = useState(article.progress);
   const progressRef = useRef(article.progress);
   const [saving, setSaving] = useState(false);
-  const [notice, setNotice] = useState<Notice | null>(null);
   const contentRef = useRef<HTMLElement | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -41,7 +39,6 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
   const persist = useCallback(
     async (value: number) => {
       setSaving(true);
-      setNotice(null);
       try {
         const result = await updateProgressAction(article.slug, value);
         if (result.unauthorized) {
@@ -51,10 +48,7 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
         if (!result.ok) throw new Error("save failed");
         router.refresh();
       } catch {
-        setNotice({
-          message: "ذخیره پیشرفت با خطا مواجه شد. لطفاً دوباره تلاش کنید.",
-          kind: "error",
-        });
+        toast.error("ذخیره پیشرفت با خطا مواجه شد. لطفاً دوباره تلاش کنید.");
       } finally {
         setSaving(false);
       }
@@ -100,7 +94,6 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
   async function handleComplete() {
     if (timerRef.current) clearTimeout(timerRef.current);
     setSaving(true);
-    setNotice(null);
 
     try {
       const result = await updateProgressAction(article.slug, 100);
@@ -112,13 +105,10 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
 
       progressRef.current = 100;
       setProgress(100);
-      setNotice({ message: "مقاله به عنوان خوانده شده ثبت شد.", kind: "success" });
+      toast.success("مقاله به عنوان خوانده شده ثبت شد.");
       router.refresh();
     } catch {
-      setNotice({
-        message: "ثبت مقاله با خطا مواجه شد. لطفاً دوباره تلاش کنید.",
-        kind: "error",
-      });
+      toast.error("ثبت مقاله با خطا مواجه شد. لطفاً دوباره تلاش کنید.");
     } finally {
       setSaving(false);
     }
@@ -284,18 +274,6 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
 
           {saving && (
             <span className="text-subtle-foreground text-xs">در حال ذخیره...</span>
-          )}
-
-          {notice && (
-            <p
-              role="status"
-              className={cn(
-                "text-xs font-bold",
-                notice.kind === "success" ? "text-success" : "text-danger",
-              )}
-            >
-              {notice.message}
-            </p>
           )}
         </div>
       </GlassCard>
