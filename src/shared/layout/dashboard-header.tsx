@@ -3,11 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Notification03Icon, PhoneCallIcon } from "@hugeicons/core-free-icons";
+import { PhoneCallIcon } from "@hugeicons/core-free-icons";
 
-import { useNotifications } from "@/features/notifications/context/notifications-context";
 import { Avatar, AvatarFallback } from "@/shared/ui/avatar";
-import { Badge } from "@/shared/ui/badge";
 import { BackButton } from "@/shared/ui/back-button";
 
 export function DashboardHeader({
@@ -17,8 +15,6 @@ export function DashboardHeader({
   showBack?: boolean;
   userName?: string | null;
 }) {
-  const { unreadCount } = useNotifications();
-
   const greeting = userName ? `${userName} عزیز` : "کاربر عزیز";
   const fallback = userName?.trim().charAt(0) || "ک";
 
@@ -56,23 +52,6 @@ export function DashboardHeader({
       )}
 
       <div className="flex shrink-0 items-center gap-2.5 md:gap-3">
-        <Link
-          href={withFrom("/dashboard/notifications")}
-          aria-label={`اعلانها، ${unreadCount} اعلان خوانده نشده`}
-          className="to-primary-100/50 text-primary-700 xs:size-12 relative flex size-11 shrink-0 items-center justify-center rounded-full border border-white/60 bg-linear-to-b from-white/70 shadow-sm backdrop-blur-xl transition-transform duration-300 active:scale-95"
-        >
-          <HugeiconsIcon
-            icon={Notification03Icon}
-            className="size-6"
-            strokeWidth={1.8}
-          />
-          {unreadCount > 0 ? (
-            <Badge className="bg-danger ring-background absolute -top-1 -right-1 size-5 justify-center rounded-full p-0 text-xs font-bold text-white ring-2">
-              {unreadCount}
-            </Badge>
-          ) : null}
-        </Link>
-
         <Link
           href={withFrom("/dashboard/emergency")}
           aria-label="تماس اضطراری"
