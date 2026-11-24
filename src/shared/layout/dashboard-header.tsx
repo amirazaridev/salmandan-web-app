@@ -44,7 +44,7 @@ export function DashboardHeader({
             <h1 className="text-foreground-strong xs:text-xl truncate text-lg font-bold md:text-2xl">
               {greeting}
             </h1>
-            <p className="text-primary-700/75 xs:text-xs mt-0.5 line-clamp-2 text-xs leading-relaxed md:text-sm">
+            <p className="text-primary-700/75 xs:text-xs  mt-0.5 line-clamp-2 text-xs leading-relaxed md:text-sm max-w-45 md:max-w-full">
               به سامانه خودمراقبتی سالمندان خوش آمدید
             </p>
           </div>
