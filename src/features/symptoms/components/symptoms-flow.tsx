@@ -1,7 +1,14 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 
@@ -34,81 +41,82 @@ import {
 type Phase = "questions" | "summary" | "done";
 
 type SymptomsFlowProps = {
-  /** Answers already saved for today, used to edit an existing record. */
   initialAnswers?: Answers;
   alreadyRecorded?: boolean;
 };
+
+const subscribe = () => () => {};
+
+function useIsClient() {
+  return useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
+}
 
 export function SymptomsFlow({
   initialAnswers = {},
   alreadyRecorded = false,
 }: SymptomsFlowProps) {
   const router = useRouter();
-  // Freeze the mode on mount: router.refresh() makes `alreadyRecorded` true
-  // after a first-time save, which must not rewrite the success copy as an edit.
+  const isClient = useIsClient();
   const [isEditing, setIsEditing] = useState(
     alreadyRecorded && Object.keys(initialAnswers).length > 0,
   );
   const [answers, setAnswers] = useState<Answers>(initialAnswers);
   const [currentId, setCurrentId] = useState<string>(baseQuestions[0].id);
-  const [phase, setPhase] = useState<Phase>(isEditing ? "summary" : "questions");
+  const [phase, setPhase] = useState<Phase>(
+    isEditing ? "summary" : "questions",
+  );
   const [saving, setSaving] = useState(false);
-  const [serverError, setServerError] = useState<string | null>(null);
   const [record, setRecord] = useState<SymptomRecordDTO | null>(null);
   const [hydrated, setHydrated] = useState(false);
+  const [restoredSavedAt, setRestoredSavedAt] = useState<number | null>(null);
   const [dayKey, setDayKey] = useState(() => dayKeyInTehran());
-  // Keep the first save time; autosave must not refresh a draft's lifetime.
   const draftStartedAt = useRef<number | null>(null);
 
-  useEffect(() => {
+  if (isClient && !hydrated) {
+    setHydrated(true);
+
     const draft = loadDraft();
-    draftStartedAt.current = draft?.savedAt ?? Date.now();
-    const timer = setTimeout(() => {
-      // A draft may only add/change answers, never erase answers saved on the
-      // server. Otherwise an unfinished draft could silently wipe parts of
-      // today's record on the final submit. The day is re-checked here in case
-      // midnight passed between loading the draft and this timer.
-      if (draft && draft.date === dayKeyInTehran()) {
-        setAnswers((previous) => {
-          const merged: Answers = { ...previous };
+    if (draft && draft.date === dayKey) {
+      const merged: Answers = { ...answers };
 
-          for (const [id, value] of Object.entries(draft.answers)) {
-            if (typeof value === "string" && value.trim() !== "") {
-              merged[id] = value;
-            }
-          }
-
-          for (const [baseId, followUpId] of Object.entries(followUpIdsByBase)) {
-            if (merged[baseId] !== "yes") delete merged[followUpId];
-          }
-
-          return merged;
-        });
-        setCurrentId(draft.currentId);
-        setPhase(draft.phase);
+      for (const [id, value] of Object.entries(draft.answers)) {
+        if (typeof value === "string" && value.trim() !== "") {
+          merged[id] = value;
+        }
       }
-      setHydrated(true);
-    }, 0);
 
-    return () => clearTimeout(timer);
-  }, []);
+      for (const [baseId, followUpId] of Object.entries(followUpIdsByBase)) {
+        if (merged[baseId] !== "yes") delete merged[followUpId];
+      }
+
+      setRestoredSavedAt(draft.savedAt ?? null);
+      setAnswers(merged);
+      setCurrentId(draft.currentId);
+      setPhase(draft.phase);
+    }
+  }
 
   const steps = useMemo(() => buildSteps(answers), [answers]);
 
   useEffect(() => {
     if (!hydrated || phase === "done") return;
+
+    draftStartedAt.current ??= restoredSavedAt ?? Date.now();
+
     saveDraft({
       date: dayKey,
       answers,
       currentId,
       phase,
       questionIds: steps.map((step) => step.id),
-      savedAt: draftStartedAt.current ?? Date.now(),
+      savedAt: draftStartedAt.current,
     });
-  }, [hydrated, answers, currentId, phase, steps]);
+  }, [hydrated, answers, currentId, phase, steps, dayKey, restoredSavedAt]);
 
-  // A tab can stay open across midnight. Reset the flow when the API's day
-  // changes so yesterday's answers cannot reappear as today's draft.
   useEffect(() => {
     const checkDay = () => {
       const current = dayKeyInTehran();
@@ -122,7 +130,6 @@ export function SymptomsFlow({
       setCurrentId(baseQuestions[0].id);
       setPhase("questions");
       setSaving(false);
-      setServerError(null);
       setRecord(null);
       setHydrated(true);
       router.refresh();
@@ -176,12 +183,11 @@ export function SymptomsFlow({
 
   const handleFinal = async () => {
     setSaving(true);
-    setServerError(null);
 
     const result = await saveSymptomsAction(answers);
 
     if (!result.ok) {
-      setServerError(result.message ?? "ثبت علائم با خطا مواجه شد.");
+      toast.error(result.message ?? "ثبت علائم با خطا مواجه شد.");
       setSaving(false);
       return;
     }
@@ -265,24 +271,14 @@ export function SymptomsFlow({
           </div>
         </>
       ) : phase === "summary" ? (
-        <>
-          <SummaryScreen
-            steps={steps}
-            answers={answers}
-            onEdit={handleEdit}
-            onFinal={handleFinal}
-            saving={saving}
-            editing={isEditing}
-          />
-          {serverError && (
-            <p
-              role="alert"
-              className="bg-danger/10 text-danger rounded-2xl px-3 py-2 text-center text-xs font-bold"
-            >
-              {serverError}
-            </p>
-          )}
-        </>
+        <SummaryScreen
+          steps={steps}
+          answers={answers}
+          onEdit={handleEdit}
+          onFinal={handleFinal}
+          saving={saving}
+          editing={isEditing}
+        />
       ) : (
         <SuccessScreen record={record} editing={isEditing} />
       )}
