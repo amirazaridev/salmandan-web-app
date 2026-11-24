@@ -8,7 +8,7 @@ const URL_LOGO = "/images/logo.png";
 export default function Logo({ variants = "default" }: Props) {
   if (variants === "landing")
     return (
-      <div className="flex flex-col items-start">
+      <div className="flex flex-col items-start mb-20 xs:mb-0">
         <Image
           src={URL_LOGO}
           alt="لوگوی سامانه خودمراقبتی"

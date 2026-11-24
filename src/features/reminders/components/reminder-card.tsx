@@ -70,7 +70,7 @@ export function ReminderCard({
       <div className="flex items-center gap-3">
         <span
           className={cn(
-            "flex size-11 shrink-0 items-center justify-center rounded-2xl border border-white/70 bg-linear-to-b shadow-xs transition-opacity sm:size-12",
+            "xs:flex hidden size-11 shrink-0 items-center justify-center rounded-2xl border border-white/70 bg-linear-to-b shadow-xs transition-opacity sm:size-12",
             tone.surface,
             done && "opacity-80",
           )}
@@ -94,7 +94,7 @@ export function ReminderCard({
             </h3>
             <span
               className={cn(
-                "rounded-pill flex shrink-0 items-center gap-1 px-2 py-1 text-xs font-semibold transition-colors",
+                "rounded-pill xs:text-xs flex shrink-0 items-center gap-1 px-2 py-1 text-[12px] font-semibold transition-colors",
                 done
                   ? "bg-success-soft/85 text-success"
                   : "bg-primary-50/85 text-primary-700",

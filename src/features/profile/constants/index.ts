@@ -1,31 +1,17 @@
-export type ProfileOption = {
-  value: string;
-  label: string;
-};
+import {
+  cancerTypeOptions,
+  genderOptions,
+  treatmentStageOptions,
+  type SelectOption,
+} from "@/shared/constants/profile-options";
 
 export type ProfileField = {
   key: string;
   label: string;
   type: "text" | "number" | "select";
-  options?: ProfileOption[];
+  options?: SelectOption[];
   readOnly?: boolean;
 };
-
-export const genderOptions: ProfileOption[] = [
-  { value: "female", label: "زن" },
-  { value: "male", label: "مرد" },
-];
-
-export const cancerTypeOptions: ProfileOption[] = [
-  { value: "breast", label: "سرطان پستان" },
-  { value: "prostate", label: "سرطان پروستات" },
-  { value: "urinary", label: "سرطان دستگاه ادراری-تناسلی" },
-];
-
-export const treatmentStageOptions: ProfileOption[] = [
-  { value: "active", label: "درمان فعال" },
-  { value: "post", label: "مراقبت پس از درمان" },
-];
 
 export const personalInfoFields: ProfileField[] = [
   { key: "fullName", label: "نام و نام خانوادگی", type: "text" },

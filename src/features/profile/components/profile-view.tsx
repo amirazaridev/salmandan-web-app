@@ -12,13 +12,13 @@ import { MedicalInfoCard } from "@/features/profile/components/medical-info-card
 import { PersonalInfoCard } from "@/features/profile/components/personal-info-card";
 import { PrivacyNotice } from "@/features/profile/components/privacy-notice";
 import { ProfileIdentityCard } from "@/features/profile/components/profile-identity-card";
-import { genderOptions } from "@/features/profile/constants";
 import {
   displayAge,
   labelFor,
   toProfileValues,
   type ApiUser,
 } from "@/features/profile/lib/api";
+import { genderOptions } from "@/shared/constants/profile-options";
 import { Button } from "@/shared/ui/button";
 
 export function ProfileView({ user }: { user: ApiUser }) {

@@ -287,7 +287,7 @@ function SignupForm() {
                 size={30}
                 strokeWidth={1.9}
                 aria-hidden="true"
-                className="absolute end-6 top-1/2 -translate-y-1/2"
+                className="absolute inset-e-6 top-1/2 -translate-y-1/2"
               />
             </Button>
           </form>

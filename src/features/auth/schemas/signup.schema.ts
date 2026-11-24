@@ -32,7 +32,7 @@ export const stepThreeSchema = z.object({
 });
 
 export const signupSchema = stepOneSchema
-  .merge(stepTwoSchema)
-  .merge(stepThreeSchema);
+  .safeExtend(stepTwoSchema._zod.def.shape)
+  .safeExtend(stepThreeSchema.shape);
 
 export type SignupValues = z.infer<typeof signupSchema>;
