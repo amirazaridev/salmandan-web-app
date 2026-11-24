@@ -4,11 +4,7 @@ import { useSyncExternalStore } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  Add01Icon,
-  Clock01Icon,
-  Tick02Icon,
-} from "@hugeicons/core-free-icons";
+import { Add01Icon, Clock01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 
 import { Button } from "@/shared/ui/button";
 import {
@@ -91,7 +87,11 @@ function getDesktopSnapshot() {
 }
 
 function useIsDesktop() {
-  return useSyncExternalStore(subscribeToDesktop, getDesktopSnapshot, () => false);
+  return useSyncExternalStore(
+    subscribeToDesktop,
+    getDesktopSnapshot,
+    () => false,
+  );
 }
 
 function getDefaultValues(reminder?: Reminder | null): ReminderFormValues {
@@ -193,7 +193,7 @@ function ReminderFormBody({
                   {...field}
                   placeholder="مثلاً: قرص فشار خون"
                   autoComplete="off"
-                  className="border-white/80 bg-white/80 h-12 rounded-2xl px-4 text-base shadow-xs"
+                  className="h-12 rounded-2xl border-white/80 bg-white/80 px-4 text-base shadow-xs"
                 />
               </FormControl>
               <FormMessage />
@@ -230,7 +230,7 @@ function ReminderFormBody({
                         "focus-visible:ring-primary-500 focus-visible:ring-2 focus-visible:ring-offset-2",
                         selected
                           ? "border-primary-500 from-primary-500 via-primary-600 to-primary-700 shadow-primary bg-linear-to-b text-white"
-                          : "border-white/80 text-primary-700 hover:border-primary-300 bg-white/70 hover:bg-white",
+                          : "text-primary-700 hover:border-primary-300 border-white/80 bg-white/70 hover:bg-white",
                       )}
                     >
                       <span
@@ -277,48 +277,6 @@ function ReminderFormBody({
           <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2">
             <div className="space-y-1.5">
               <Label
-                htmlFor="reminder-hour"
-                className="text-subtle-foreground text-xs"
-              >
-                ساعت
-              </Label>
-              <Controller
-                control={form.control}
-                name="hour"
-                render={({ field }) => (
-                  <Input
-                    id="reminder-hour"
-                    type="number"
-                    inputMode="numeric"
-                    min={0}
-                    max={23}
-                    name={field.name}
-                    ref={field.ref}
-                    value={field.value}
-                    onChange={(event) => field.onChange(event.target.value)}
-                    onBlur={() => {
-                      field.onBlur();
-                      const clamped = clampTimeInput(field.value, 23);
-                      if (clamped !== undefined && clamped !== field.value) {
-                        field.onChange(clamped);
-                      }
-                    }}
-                    aria-invalid={Boolean(form.formState.errors.hour)}
-                    className="border-white/80 bg-white/80 h-12 rounded-2xl px-2 text-center text-lg font-bold shadow-xs [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                  />
-                )}
-              />
-            </div>
-
-            <span
-              aria-hidden="true"
-              className="text-subtle-foreground pb-2.5 text-xl font-bold"
-            >
-              :
-            </span>
-
-            <div className="space-y-1.5">
-              <Label
                 htmlFor="reminder-minute"
                 className="text-subtle-foreground text-xs"
               >
@@ -346,7 +304,49 @@ function ReminderFormBody({
                       }
                     }}
                     aria-invalid={Boolean(form.formState.errors.minute)}
-                    className="border-white/80 bg-white/80 h-12 rounded-2xl px-2 text-center text-lg font-bold shadow-xs [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                    className="h-12 [appearance:textfield] rounded-2xl border-white/80 bg-white/80 px-2 text-center text-lg font-bold shadow-xs [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                  />
+                )}
+              />
+            </div>
+
+            <span
+              aria-hidden="true"
+              className="text-subtle-foreground pb-2.5 text-xl font-bold"
+            >
+              :
+            </span>
+
+            <div className="space-y-1.5">
+              <Label
+                htmlFor="reminder-hour"
+                className="text-subtle-foreground text-xs"
+              >
+                ساعت
+              </Label>
+              <Controller
+                control={form.control}
+                name="hour"
+                render={({ field }) => (
+                  <Input
+                    id="reminder-hour"
+                    type="number"
+                    inputMode="numeric"
+                    min={0}
+                    max={23}
+                    name={field.name}
+                    ref={field.ref}
+                    value={field.value}
+                    onChange={(event) => field.onChange(event.target.value)}
+                    onBlur={() => {
+                      field.onBlur();
+                      const clamped = clampTimeInput(field.value, 23);
+                      if (clamped !== undefined && clamped !== field.value) {
+                        field.onChange(clamped);
+                      }
+                    }}
+                    aria-invalid={Boolean(form.formState.errors.hour)}
+                    className="h-12 [appearance:textfield] rounded-2xl border-white/80 bg-white/80 px-2 text-center text-lg font-bold shadow-xs [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                   />
                 )}
               />
@@ -370,7 +370,10 @@ function ReminderFormBody({
           </div>
 
           {timeError ? (
-            <p role="alert" className="text-destructive mt-2 text-xs font-medium">
+            <p
+              role="alert"
+              className="text-destructive mt-2 text-xs font-medium"
+            >
               {timeError}
             </p>
           ) : null}
@@ -392,7 +395,7 @@ function ReminderFormBody({
                   {...field}
                   rows={3}
                   placeholder="مثلاً: یک قرص بعد از ناهار همراه با آب"
-                  className="border-white/80 bg-white/80 rounded-2xl px-4 py-3 text-base shadow-xs"
+                  className="rounded-2xl border-white/80 bg-white/80 px-4 py-3 text-base shadow-xs"
                 />
               </FormControl>
               <FormMessage />
