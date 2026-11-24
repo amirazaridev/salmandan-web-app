@@ -7,6 +7,7 @@ import {
 } from "@/shared/skeletons/skeleton-primitives";
 
 const filterPlaceholders = Array.from({ length: 4 }, (_, index) => index);
+const stripPlaceholders = Array.from({ length: 5 }, (_, index) => index);
 const reminderPlaceholders = Array.from({ length: 3 }, (_, index) => index);
 
 export function RemindersSkeleton() {
@@ -18,6 +19,22 @@ export function RemindersSkeleton() {
       <div className="flex flex-col items-center gap-2">
         <SkeletonBlock className="h-7 w-48 max-w-full rounded-lg" />
         <SkeletonBlock className="h-3 w-36 rounded-md" />
+      </div>
+
+      {/* Date picker strip */}
+      <div className="flex items-center gap-2">
+        <SkeletonCircle className="size-8 shrink-0" />
+        <div className="flex min-w-0 flex-1 items-center justify-center gap-2">
+          {stripPlaceholders.map((index) => (
+            <SkeletonBlock
+              key={index}
+              className={`h-24 w-14 shrink-0 rounded-card ${
+                index === 2 ? "bg-primary-200/60" : ""
+              }`}
+            />
+          ))}
+        </div>
+        <SkeletonCircle className="size-8 shrink-0" />
       </div>
 
       {/* Category filters */}

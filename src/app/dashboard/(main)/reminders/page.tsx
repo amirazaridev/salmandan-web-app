@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { RemindersPlanner } from "@/features/reminders/components/reminders-planner";
 import { getTodayMedications } from "@/features/reminders/lib/api";
 import { RemindersSkeleton } from "@/shared/skeletons/reminders-skeleton";
+import { dayKeyInTehran } from "@/shared/lib/date";
 import { ApiError, getToken } from "@/shared/lib/api-server";
 
 export const metadata: Metadata = {
@@ -27,7 +28,7 @@ async function RemindersContent() {
     }
   }
 
-  return <RemindersPlanner initial={initial} />;
+  return <RemindersPlanner initial={initial} todayKey={dayKeyInTehran()} />;
 }
 
 export default function RemindersPage() {
