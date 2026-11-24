@@ -19,16 +19,42 @@ export type Category = {
   tone: CategoryTone;
 };
 
-export const categories: Category[] = [
-  { id: "pill", label: "دارو", icon: PillIcon, tone: "blue" },
-  { id: "activity", label: "فعالیت", icon: WalkingIcon, tone: "green" },
-  {
-    id: "nutrition",
-    label: "آب/تغذیه",
-    icon: GlassWaterIcon,
-    tone: "orange",
-  },
+/** Plain, serializable payload returned by GET /reminder-categories. */
+export type ApiCategory = { id: string; label: string; tone: string };
+
+export const CATEGORY_IDS: readonly CategoryId[] = [
+  "pill",
+  "activity",
+  "nutrition",
 ];
+
+const categoryIcons: Record<CategoryId, Icon> = {
+  pill: PillIcon,
+  activity: WalkingIcon,
+  nutrition: GlassWaterIcon,
+};
+
+const categoryTones: Record<CategoryId, CategoryTone> = {
+  pill: "blue",
+  activity: "green",
+  nutrition: "orange",
+};
+
+export function buildCategories(apiCategories: ApiCategory[]): Category[] {
+  return CATEGORY_IDS.flatMap((id) => {
+    const category = apiCategories.find((item) => item.id === id);
+    if (!category) return [];
+
+    const tone: CategoryTone =
+      category.tone === "green" || category.tone === "orange"
+        ? category.tone
+        : categoryTones[id];
+
+    return [
+      { id, label: category.label, icon: categoryIcons[id], tone },
+    ];
+  });
+}
 
 export type Reminder = {
   id: string;
@@ -40,4 +66,3 @@ export type Reminder = {
   period: Period;
   done: boolean;
 };
-

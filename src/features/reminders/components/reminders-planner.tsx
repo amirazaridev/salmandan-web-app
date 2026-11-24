@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Add01Icon, CalendarCheckIcon } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
@@ -13,12 +13,12 @@ import {
   formatJalaliLong,
 } from "@/shared/lib/date";
 import {
-  categories,
+  buildCategories,
+  type ApiCategory,
   type CategoryId,
   type Reminder,
 } from "@/features/reminders/data/reminders";
-import { buildMockReminders } from "@/features/reminders/data/mock-reminders";
-import { formatTimeValue, periodFromHour } from "@/features/reminders/lib/time";
+import { formatTimeValue } from "@/features/reminders/lib/time";
 import {
   CategoryFilters,
   type FilterValue,
@@ -30,6 +30,12 @@ import {
   ReminderForm,
   type ReminderFormPayload,
 } from "@/features/reminders/components/reminder-form";
+import {
+  createReminderAction,
+  deleteReminderAction,
+  getRemindersForDateAction,
+  updateReminderAction,
+} from "@/features/reminders/actions/reminders";
 
 // Selectable window of the date carousel: 30 days back, 60 days ahead.
 const PAST_DAYS = 30;
@@ -37,22 +43,40 @@ const FUTURE_DAYS = 60;
 
 type RemindersPlannerProps = {
   todayKey: string;
+  apiCategories: ApiCategory[];
+  initialItems: Reminder[];
 };
 
 type DrawerState =
   | { mode: "create"; dayKey: string }
   | { mode: "edit"; dayKey: string; reminder: Reminder };
 
+function byTime(a: Reminder, b: Reminder): number {
+  return a.time.localeCompare(b.time);
+}
+
 export function RemindersPlanner({
   todayKey: initialTodayKey,
+  apiCategories,
+  initialItems,
 }: RemindersPlannerProps) {
   const [activeCategory, setActiveCategory] = useState<FilterValue>("all");
-  const [itemsByDay, setItemsByDay] = useState<Record<string, Reminder[]>>(() =>
-    buildMockReminders(initialTodayKey),
+  const [itemsByDay, setItemsByDay] = useState<Record<string, Reminder[]>>(
+    () => ({ [initialTodayKey]: initialItems }),
+  );
+  const [loadedDays, setLoadedDays] = useState<Set<string>>(
+    () => new Set([initialTodayKey]),
   );
   const [todayKey, setTodayKey] = useState(initialTodayKey);
   const [selectedDayKey, setSelectedDayKey] = useState(initialTodayKey);
   const [drawer, setDrawer] = useState<DrawerState | null>(null);
+  const [isPending, startTransition] = useTransition();
+
+  // Labels/tones come from the API; icons are a client-only concern.
+  const categories = useMemo(
+    () => buildCategories(apiCategories),
+    [apiCategories],
+  );
 
   // Roll the carousel over to the new day when midnight passes in Tehran.
   useEffect(() => {
@@ -66,6 +90,28 @@ export function RemindersPlanner({
 
     return () => window.clearInterval(timer);
   }, [todayKey]);
+
+  const loadDay = useCallback(
+    (dayKey: string) => {
+      if (loadedDays.has(dayKey)) return;
+
+      startTransition(async () => {
+        const result = await getRemindersForDateAction(dayKey);
+        if (!result.ok) {
+          toast.error(result.message);
+          return;
+        }
+
+        setItemsByDay((previous) => ({ ...previous, [dayKey]: result.data }));
+        setLoadedDays((previous) => new Set(previous).add(dayKey));
+      });
+    },
+    [loadedDays],
+  );
+
+  useEffect(() => {
+    loadDay(selectedDayKey);
+  }, [selectedDayKey, loadDay]);
 
   const days = useMemo(
     () => buildDayRange(todayKey, PAST_DAYS, FUTURE_DAYS),
@@ -95,60 +141,112 @@ export function RemindersPlanner({
     setDrawer({ mode: "create", dayKey: selectedDayKey });
 
   const handleToggle = (reminder: Reminder) => {
+    const dayKey = selectedDayKey;
+    const nextDone = !reminder.done;
+
+    // Optimistic update; rolled back if the API rejects the change.
     setItemsByDay((previous) => ({
       ...previous,
-      [selectedDayKey]: (previous[selectedDayKey] ?? []).map((entry) =>
-        entry.id === reminder.id ? { ...entry, done: !entry.done } : entry,
+      [dayKey]: (previous[dayKey] ?? []).map((entry) =>
+        entry.id === reminder.id ? { ...entry, done: nextDone } : entry,
       ),
     }));
+
+    startTransition(async () => {
+      const result = await updateReminderAction(reminder.id, {
+        done: nextDone,
+      });
+
+      if (!result.ok) {
+        setItemsByDay((previous) => ({
+          ...previous,
+          [dayKey]: (previous[dayKey] ?? []).map((entry) =>
+            entry.id === reminder.id ? reminder : entry,
+          ),
+        }));
+        toast.error(result.message);
+        return;
+      }
+
+      setItemsByDay((previous) => ({
+        ...previous,
+        [dayKey]: (previous[dayKey] ?? []).map((entry) =>
+          entry.id === result.data.id ? result.data : entry,
+        ),
+      }));
+    });
   };
 
   const handleSubmit = (payload: ReminderFormPayload) => {
     if (!drawer) return;
 
+    const { dayKey } = drawer;
     const time = formatTimeValue(payload.hour, payload.minute);
-    const period = periodFromHour(payload.hour);
+    const previous = drawer.mode === "edit" ? drawer.reminder : null;
 
-    if (drawer.mode === "edit") {
-      const { dayKey, reminder } = drawer;
-
-      setItemsByDay((previous) => ({
-        ...previous,
-        [dayKey]: (previous[dayKey] ?? []).map((entry) =>
-          entry.id === reminder.id
+    if (previous) {
+      setItemsByDay((current) => ({
+        ...current,
+        [dayKey]: (current[dayKey] ?? []).map((entry) =>
+          entry.id === previous.id
             ? {
                 ...entry,
                 category: payload.category,
                 title: payload.title,
                 description: payload.description,
                 time,
-                period,
               }
             : entry,
         ),
       }));
-      toast.success("تغییرات برنامه ذخیره شد.");
-    } else {
-      const id = `local-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-      const reminder: Reminder = {
-        id,
-        takeId: id,
-        category: payload.category,
-        title: payload.title,
-        description: payload.description,
-        time,
-        period,
-        done: false,
-      };
-
-      setItemsByDay((previous) => ({
-        ...previous,
-        [drawer.dayKey]: [...(previous[drawer.dayKey] ?? []), reminder],
-      }));
-      toast.success("برنامه جدید افزوده شد.");
     }
 
     setDrawer(null);
+
+    startTransition(async () => {
+      const result = previous
+        ? await updateReminderAction(previous.id, {
+            category: payload.category,
+            title: payload.title,
+            description: payload.description,
+            time,
+          })
+        : await createReminderAction({
+            category: payload.category,
+            title: payload.title,
+            description: payload.description,
+            date: dayKey,
+            time,
+          });
+
+      if (!result.ok) {
+        if (previous) {
+          setItemsByDay((current) => ({
+            ...current,
+            [dayKey]: (current[dayKey] ?? []).map((entry) =>
+              entry.id === previous.id ? previous : entry,
+            ),
+          }));
+        }
+        toast.error(result.message);
+        return;
+      }
+
+      setItemsByDay((current) => {
+        const list = current[dayKey] ?? [];
+        const exists = list.some((entry) => entry.id === result.data.id);
+        const next = exists
+          ? list.map((entry) =>
+              entry.id === result.data.id ? result.data : entry,
+            )
+          : [...list, result.data];
+
+        return { ...current, [dayKey]: next.sort(byTime) };
+      });
+      toast.success(
+        previous ? "تغییرات برنامه ذخیره شد." : "برنامه جدید افزوده شد.",
+      );
+    });
   };
 
   const handleDelete = (dayKey: string, reminder: Reminder) => {
@@ -158,7 +256,21 @@ export function RemindersPlanner({
         (entry) => entry.id !== reminder.id,
       ),
     }));
-    toast.success("برنامه حذف شد.");
+
+    startTransition(async () => {
+      const result = await deleteReminderAction(reminder.id);
+
+      if (!result.ok) {
+        setItemsByDay((previous) => ({
+          ...previous,
+          [dayKey]: [...(previous[dayKey] ?? []), reminder].sort(byTime),
+        }));
+        toast.error(result.message);
+        return;
+      }
+
+      toast.success("برنامه حذف شد.");
+    });
   };
 
   const emptyTitle =
@@ -169,10 +281,7 @@ export function RemindersPlanner({
     activeCategory === "all"
       ? "با دکمه افزودن برنامه، اولین برنامه این روز را ثبت کنید."
       : "دسته دیگری را انتخاب کنید یا یک برنامه جدید اضافه کنید.";
-  const emptyAction =
-    activeCategory === "all"
-      ? openCreateDrawer
-      : () => setActiveCategory("all");
+  const emptyAction = activeCategory === "all" ? openCreateDrawer : () => setActiveCategory("all");
   const emptyActionLabel =
     activeCategory === "all" ? "افزودن برنامه" : "نمایش همه برنامه‌ها";
 
@@ -246,6 +355,7 @@ export function RemindersPlanner({
 
       <div className="lg:col-span-12">
         <CategoryFilters
+          categories={categories}
           active={activeCategory}
           counts={counts}
           onChange={setActiveCategory}
@@ -267,6 +377,7 @@ export function RemindersPlanner({
                   key={reminder.id}
                   reminder={reminder}
                   category={category}
+                  pending={isPending}
                   onToggle={() => handleToggle(reminder)}
                   onEdit={() =>
                     setDrawer({
@@ -319,6 +430,7 @@ export function RemindersPlanner({
       )}
 
       <ReminderForm
+        categories={categories}
         open={drawer !== null}
         onOpenChange={(nextOpen) => {
           if (!nextOpen) setDrawer(null);

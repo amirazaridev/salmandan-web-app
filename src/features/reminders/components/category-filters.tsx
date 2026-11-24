@@ -3,20 +3,22 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 
 import { cn } from "@/shared/lib/utils";
-import {
-  categories,
-  type CategoryId,
+import type {
+  Category,
+  CategoryId,
 } from "@/features/reminders/data/reminders";
 
 export type FilterValue = CategoryId | "all";
 
 type CategoryFiltersProps = {
+  categories: Category[];
   active: FilterValue;
   counts: Record<FilterValue, number>;
   onChange: (value: FilterValue) => void;
 };
 
 export function CategoryFilters({
+  categories,
   active,
   counts,
   onChange,

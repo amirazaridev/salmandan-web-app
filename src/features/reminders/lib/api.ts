@@ -5,6 +5,19 @@ import type {
 } from "@/features/reminders/data/reminders";
 import { apiFetch } from "@/shared/lib/api-server";
 
+export type ApiReminderCategory = {
+  id: string;
+  label: string;
+  tone: string;
+};
+
+export type ReminderDay = {
+  date: string;
+  items: Reminder[];
+  doneCount: number;
+  total: number;
+};
+
 type ApiMedicationItem = {
   id: string;
   category: string;
@@ -31,6 +44,33 @@ export type TodayMedications = {
 
 const CATEGORY_IDS = new Set<CategoryId>(["pill", "activity", "nutrition"]);
 const PERIODS = new Set<Period>(["صبح", "ظهر", "عصر", "شب"]);
+
+/** Categories come from the API seeder; the client only maps icons onto them. */
+export async function getReminderCategories(): Promise<ApiReminderCategory[]> {
+  const { data } = await apiFetch<ApiReminderCategory[]>(
+    "/reminder-categories",
+  );
+  return Array.isArray(data) ? data : [];
+}
+
+/** Dated, user-owned planner items for the «برنامه من» screen. */
+export async function getReminderDay(date: string): Promise<ReminderDay> {
+  const { data } = await apiFetch<{
+    date: string;
+    items?: Reminder[];
+    doneCount?: number;
+    total?: number;
+  }>(`/reminders?date=${encodeURIComponent(date)}`);
+
+  const items = Array.isArray(data?.items) ? data.items : [];
+
+  return {
+    date: data?.date ?? date,
+    items,
+    doneCount: typeof data?.doneCount === "number" ? data.doneCount : 0,
+    total: typeof data?.total === "number" ? data.total : items.length,
+  };
+}
 
 export async function getTodayMedications(): Promise<TodayMedications> {
   const { data } = await apiFetch<ApiTodayMedications>("/medications/today");
