@@ -81,13 +81,6 @@ function SignupForm() {
       return;
     }
 
-    /**
-     * Each step uses its own resolver, and zod drops fields that are not in
-     * that schema. The values passed to handleSubmit therefore contain only
-     * the current step. Read the full form state and validate it against the
-     * complete schema before submitting, otherwise earlier steps (name,
-     * national code, password) are missing from the request.
-     */
     const allValues = form.getValues();
     const parsed = signupSchema.safeParse(allValues);
 
