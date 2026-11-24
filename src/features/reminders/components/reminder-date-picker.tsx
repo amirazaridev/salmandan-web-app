@@ -33,7 +33,6 @@ export function ReminderDatePicker({
 }: ReminderDatePickerProps) {
   const [api, setApi] = React.useState<CarouselApi>();
 
-  // Swiping/dragging selects the day that lands in the center.
   React.useEffect(() => {
     if (!api) return;
 
@@ -48,8 +47,7 @@ export function ReminderDatePicker({
     };
   }, [api, days, onSelect]);
 
-  // Keep the carousel in sync when the selection changes from outside
-  // (e.g. the «بازگشت به امروز» button).
+
   React.useEffect(() => {
     if (!api) return;
 
@@ -85,15 +83,14 @@ export function ReminderDatePicker({
             {days.map((dayKey, index) => {
               const selected = dayKey === selectedDayKey;
               const isToday = dayKey === todayKey;
-              // فاصلهٔ این کارت تا کارت انتخاب‌شده؛ هر چه بیشتر، کوچک‌تر و کم‌رنگ‌تر.
               const distance = Math.abs(index - selectedIndex);
 
               return (
                 <CarouselItem
                   key={dayKey}
-                  className="p-0! basis-[25%] xs:basis-[20%] sm:basis-[14.2857%]"
+                  className="p-0! basis-[33.333%] sm:basis-[14.2857%]"
                 >
-                  <div className="flex h-24 items-center justify-center px-1">
+                  <div className="flex h-24 items-center justify-center px-1.5 sm:px-1">
                     <DayCard
                       dayKey={dayKey}
                       selected={selected}
@@ -141,8 +138,6 @@ function NavArrow({ direction }: { direction: "prev" | "next" }) {
   );
 }
 
-// سطح‌بندی عمق: فاصلهٔ ۰ یا ۱ از مرکز = حالت عادی، ۲ = کمی کوچک‌تر/کم‌رنگ‌تر،
-// ۳ به بعد = کوچک‌ترین و کم‌رنگ‌ترین. فقط از کلاس‌های پیش‌فرض Tailwind استفاده شده.
 function getDepthClasses(distance: number) {
   if (distance <= 1) return "scale-100 opacity-100";
   if (distance === 2) return "scale-90 opacity-60";
@@ -174,7 +169,7 @@ function DayCard({
       aria-label={`${formatJalaliLong(dayKey)}${isToday ? " (امروز)" : ""}`}
       aria-current={selected ? "date" : undefined}
       className={cn(
-        "flex w-full flex-col items-center justify-center gap-1 rounded-card border select-none",
+        "flex w-full flex-col items-center justify-center gap-1.5 rounded-lg border select-none sm:gap-1 sm:rounded-card",
         "transition-all duration-300 ease-standard transform-gpu",
         "focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:outline-none",
         selected
@@ -197,7 +192,7 @@ function DayCard({
       </span>
       <span
         className={cn(
-          "text-xs leading-none font-semibold",
+          "text-xs leading-4 font-semibold sm:leading-none",
           selected ? "text-white" : "text-foreground-strong",
         )}
       >
@@ -205,7 +200,7 @@ function DayCard({
       </span>
       <span
         className={cn(
-          "text-lg leading-none font-bold",
+          "text-lg leading-5 font-bold sm:leading-none",
           selected ? "text-white" : "text-foreground-strong",
         )}
       >
