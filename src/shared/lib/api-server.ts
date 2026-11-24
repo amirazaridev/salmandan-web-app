@@ -5,8 +5,6 @@ import { TOKEN_COOKIE, tokenCookieOptions } from "@/shared/lib/auth-cookie";
 
 export { TOKEN_COOKIE } from "@/shared/lib/auth-cookie";
 
-export const SESSION_EXPIRED_PATH = "/api/auth/session-expired";
-
 export async function setTokenCookie(
   token: string,
   options: { maxAge?: number } = {},
@@ -42,7 +40,11 @@ export class ApiError extends Error {
   readonly status: number;
   readonly errors?: Record<string, string[]>;
 
-  constructor(status: number, message: string, errors?: Record<string, string[]>) {
+  constructor(
+    status: number,
+    message: string,
+    errors?: Record<string, string[]>,
+  ) {
     super(message);
     this.name = "ApiError";
     this.status = status;
@@ -99,7 +101,7 @@ export async function redirectIfAuthenticated(): Promise<void> {
     await apiFetch("/me");
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
-      redirect(SESSION_EXPIRED_PATH);
+      await clearTokenCookie();
     }
     return;
   }

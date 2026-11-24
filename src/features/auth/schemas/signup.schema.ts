@@ -7,10 +7,15 @@ export const stepOneSchema = z.object({
   fullName: z.string().min(1, "نام و نام خانوادگی را وارد کنید."),
 });
 
-export const stepTwoSchema = z.object({
-  password: z.string().min(8, "رمز عبور باید حداقل ۸ کاراکتر باشد."),
-  passwordConfirmation: z.string().min(1, "تکرار رمز عبور را وارد کنید."),
-});
+export const stepTwoSchema = z
+  .object({
+    password: z.string().min(8, "رمز عبور باید حداقل ۸ کاراکتر باشد."),
+    passwordConfirmation: z.string().min(1, "تکرار رمز عبور را وارد کنید."),
+  })
+  .refine((data) => data.password === data.passwordConfirmation, {
+    message: "رمز عبور و تکرار آن یکسان نیستند.",
+    path: ["passwordConfirmation"],
+  });
 
 export const stepThreeSchema = z.object({
   age: z
