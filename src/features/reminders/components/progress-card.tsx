@@ -7,9 +7,14 @@ import { GlassCard } from "@/shared/ui/glass-card";
 type ProgressCardProps = {
   done: number;
   total: number;
+  title?: string;
 };
 
-export function ProgressCard({ done, total }: ProgressCardProps) {
+export function ProgressCard({
+  done,
+  total,
+  title = "پیشرفت امروز",
+}: ProgressCardProps) {
   const percent = total === 0 ? 0 : Math.round((done / total) * 100);
 
   return (
@@ -24,7 +29,7 @@ export function ProgressCard({ done, total }: ProgressCardProps) {
 
         <div className="min-w-0 flex-1 text-center">
           <h3 className="text-foreground-strong text-sm font-bold sm:text-base">
-            پیشرفت امروز
+            {title}
           </h3>
           <p className="text-subtle-foreground mt-1 text-xs sm:text-sm">
             {done} از {total} برنامه انجام شد

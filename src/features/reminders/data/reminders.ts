@@ -20,7 +20,7 @@ export type Category = {
 };
 
 export const categories: Category[] = [
-  { id: "pill", label: "قرص", icon: PillIcon, tone: "blue" },
+  { id: "pill", label: "دارو", icon: PillIcon, tone: "blue" },
   { id: "activity", label: "فعالیت", icon: WalkingIcon, tone: "green" },
   {
     id: "nutrition",

@@ -4,7 +4,7 @@ import {
   signupSchema,
   type SignupValues,
 } from "@/features/auth/schemas/signup.schema";
-import { authenticate, type AuthResult } from "@/shared/lib/auth-api";
+import { authenticate, type AuthResult } from "@/features/auth/lib/auth-api";
 import { toZodFieldErrors } from "@/shared/lib/form-errors";
 
 export type RegisterResult = AuthResult;

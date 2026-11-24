@@ -1,4 +1,5 @@
 import type { Answers } from "@/features/symptoms/data/questions";
+import { dayKeyInTehran } from "@/shared/lib/date";
 
 const DRAFT_KEY = "salmandan_symptom_draft_v1";
 const MAX_AGE_MS = 24 * 60 * 60 * 1000;
@@ -12,15 +13,6 @@ export type SymptomDraft = {
   savedAt: number;
 };
 
-export function localDayKey(): string {
-  const now = new Date();
-  return [
-    now.getFullYear(),
-    String(now.getMonth() + 1).padStart(2, "0"),
-    String(now.getDate()).padStart(2, "0"),
-  ].join("-");
-}
-
 export function loadDraft(): SymptomDraft | null {
   try {
     const raw = window.localStorage.getItem(DRAFT_KEY);
@@ -28,7 +20,7 @@ export function loadDraft(): SymptomDraft | null {
 
     const value = JSON.parse(raw) as Partial<SymptomDraft>;
     if (
-      value.date !== localDayKey() ||
+      value.date !== dayKeyInTehran() ||
       typeof value.savedAt !== "number" ||
       Date.now() - value.savedAt > MAX_AGE_MS ||
       !value.answers ||
@@ -37,7 +29,7 @@ export function loadDraft(): SymptomDraft | null {
       (value.phase !== "questions" && value.phase !== "summary") ||
       !Array.isArray(value.questionIds)
     ) {
-      window.localStorage.removeItem(DRAFT_KEY);
+      clearDraft();
       return null;
     }
 

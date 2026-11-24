@@ -34,7 +34,7 @@ export function DashboardHomeSkeleton() {
 
             <span className="bg-primary-200/50 h-10 w-px shrink-0" />
 
-            <SkeletonCircle className="xs:scale-[0.94] size-[78px] shrink-0 scale-[0.88] sm:scale-100" />
+            <SkeletonCircle className="xs:scale-[0.94] size-19.5 shrink-0 scale-[0.88] sm:scale-100" />
           </div>
         </SkeletonCard>
       </div>

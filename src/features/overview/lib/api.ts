@@ -1,4 +1,5 @@
 import type { ApiArticle } from "@/features/education/lib/api";
+import { dayKeyInTehran } from "@/shared/lib/date";
 
 export type SymptomPoint = {
   label: string;
@@ -29,15 +30,6 @@ export type SuggestedArticle = {
 
 type DatedRecord = { date: string | null };
 
-function todayInTehran(): string {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Tehran",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(new Date());
-}
-
 function shiftDate(iso: string, days: number): string {
   const [year, month, day] = iso.split("-").map(Number);
   return new Date(Date.UTC(year, month - 1, day + days))
@@ -54,7 +46,7 @@ export function withRecordFlags(
       .map((record) => record.date)
       .filter((date): date is string => Boolean(date)),
   );
-  const today = todayInTehran();
+  const today = dayKeyInTehran();
 
   return {
     ...summary,
