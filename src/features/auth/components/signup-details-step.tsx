@@ -25,13 +25,13 @@ const genderOptions = [
 
 const sharedCancer = {
   value: "urinary",
-  label: "سرطان مثانه / دستگاه ادراری-تناسلی (مشترک)",
+  label: "سرطان مثانه / دستگاه ادراری-تناسلی ",
 };
 
 const cancerOptionsByGender = {
-  female: [{ value: "breast", label: "سرطان پستان (ویژه زنان)" }, sharedCancer],
+  female: [{ value: "breast", label: "سرطان پستان" }, sharedCancer],
   male: [
-    { value: "prostate", label: "سرطان پروستات (ویژه مردان)" },
+    { value: "prostate", label: "سرطان پروستات" },
     sharedCancer,
   ],
 };
