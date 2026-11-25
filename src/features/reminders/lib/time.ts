@@ -19,6 +19,13 @@ export function parseTimeValue(time: string): { hour: number; minute: number } {
   };
 }
 
+/** Whether an `HH:MM` clock value is strictly earlier than another one. */
+export function hasTimePassed(time: string, now: string): boolean {
+  const { hour, minute } = parseTimeValue(time);
+  const { hour: nowHour, minute: nowMinute } = parseTimeValue(now);
+  return hour * 60 + minute < nowHour * 60 + nowMinute;
+}
+
 /** Derives the Persian day period from a 24-hour clock value. */
 export function periodFromHour(hour: number): Period {
   if (hour >= 5 && hour < 12) return "صبح";

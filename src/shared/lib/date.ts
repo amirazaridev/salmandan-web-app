@@ -17,8 +17,20 @@ const jalaliFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
   year: "numeric",
 });
 
+const clockFormatter = new Intl.DateTimeFormat("en-GB", {
+  timeZone: TEHRAN_TIME_ZONE,
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+
 export function dayKeyInTehran(date: Date = new Date()): string {
   return dayKeyFormatter.format(date);
+}
+
+/** Returns the current Tehran clock time as a zero-padded `HH:MM` string. */
+export function timeKeyInTehran(date: Date = new Date()): string {
+  return clockFormatter.format(date);
 }
 
 /** Converts a `YYYY-MM-DD` day key to a Date anchored at UTC noon so day
