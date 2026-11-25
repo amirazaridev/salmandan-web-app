@@ -66,14 +66,14 @@ export function MedicationReminderCard({ today }: MedicationReminderCardProps) {
               ))
             ) : (
               <p className="text-subtle-foreground py-3 text-xs leading-relaxed">
-                برنامج دارویی برای امروز ثبت نشده است.
+                یادآوری داروی دیگری برای امروز وجود ندارد.
               </p>
             )}
           </div>
 
           {pills.length > 0 ? (
             <p className="text-subtle-foreground mt-2 text-xs">
-              امروز {donePills} از {pills.length} دارو مصرف شد.
+              از {pills.length} داروی پیشِرو، {donePills} مصرف شد.
             </p>
           ) : null}
         </div>
