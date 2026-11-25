@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Logout01Icon, PhoneCallIcon } from "@hugeicons/core-free-icons";
 
-import { Badge } from "@/shared/ui/badge";
 import { cn, isNavItemActive } from "@/shared/lib/utils";
 import { HOME_HREF, navItems } from "@/shared/constants/nav-items";
 import Logo from "../ui/logo";

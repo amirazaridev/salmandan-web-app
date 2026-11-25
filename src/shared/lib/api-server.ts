@@ -101,7 +101,7 @@ export async function redirectIfAuthenticated(): Promise<void> {
     await apiFetch("/me");
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
-      await clearTokenCookie();
+      redirect("/api/auth/clear-session");
     }
     return;
   }

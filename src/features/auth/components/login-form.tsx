@@ -57,7 +57,7 @@ function LoginForm() {
           }
         }
       }
-      setServerError(result.message ?? "ورود با موفقیت انجام نشد.");
+      setServerError(result.message ?? "ورود انجام نشد.");
       return;
     }
 

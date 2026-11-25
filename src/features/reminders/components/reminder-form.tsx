@@ -34,11 +34,11 @@ import { Label } from "@/shared/ui/label";
 import { Textarea } from "@/shared/ui/textarea";
 import { cn } from "@/shared/lib/utils";
 import { formatJalaliLong } from "@/shared/lib/date";
-import {
-  categories,
-  type CategoryId,
-  type CategoryTone,
-  type Reminder,
+import type {
+  Category,
+  CategoryId,
+  CategoryTone,
+  Reminder,
 } from "@/features/reminders/data/reminders";
 import {
   reminderFormSchema,
@@ -68,6 +68,7 @@ export type ReminderFormPayload = {
 };
 
 type ReminderFormProps = {
+  categories: Category[];
   open: boolean;
   onOpenChange: (open: boolean) => void;
   dayKey: string;
@@ -126,11 +127,13 @@ function clampTimeInput(value: string, max: number) {
 }
 
 function ReminderFormBody({
+  categories,
   reminder,
   isEditing,
   onSubmit,
   onCancel,
 }: {
+  categories: Category[];
   reminder?: Reminder | null;
   isEditing: boolean;
   onSubmit: (payload: ReminderFormPayload) => void;
@@ -434,6 +437,7 @@ function ReminderFormBody({
 }
 
 export function ReminderForm({
+  categories,
   open,
   onOpenChange,
   dayKey,
@@ -453,6 +457,7 @@ export function ReminderForm({
   );
   const body = (
     <ReminderFormBody
+      categories={categories}
       reminder={reminder}
       isEditing={isEditing}
       onSubmit={onSubmit}

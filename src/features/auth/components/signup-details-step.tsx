@@ -2,6 +2,11 @@
 
 import type { SignupValues } from "@/features/auth/schemas/signup.schema";
 import {
+  cancerTypeOptionsByGender,
+  genderOptions,
+  treatmentStageOptions,
+} from "@/shared/constants/profile-options";
+import {
   FormControl,
   FormField,
   FormItem,
@@ -18,29 +23,6 @@ import {
 } from "@/shared/ui/select";
 import { useWatch, type UseFormReturn } from "react-hook-form";
 
-const genderOptions = [
-  { value: "female", label: "زن" },
-  { value: "male", label: "مرد" },
-];
-
-const sharedCancer = {
-  value: "urinary",
-  label: "سرطان مثانه / دستگاه ادراری-تناسلی ",
-};
-
-const cancerOptionsByGender = {
-  female: [{ value: "breast", label: "سرطان پستان" }, sharedCancer],
-  male: [
-    { value: "prostate", label: "سرطان پروستات" },
-    sharedCancer,
-  ],
-};
-
-const treatmentOptions = [
-  { value: "active", label: "در حال دریافت درمان فعال" },
-  { value: "post", label: "دوره مراقبت‌های پس از درمان" },
-];
-
 type Props = {
   form: UseFormReturn<SignupValues>;
 };
@@ -49,9 +31,9 @@ function SignupDetailsStep({ form }: Props) {
   const gender = useWatch({ control: form.control, name: "gender" });
   const cancerOptions =
     gender === "female"
-      ? cancerOptionsByGender.female
+      ? cancerTypeOptionsByGender.female
       : gender === "male"
-        ? cancerOptionsByGender.male
+        ? cancerTypeOptionsByGender.male
         : [];
 
   return (
@@ -160,7 +142,7 @@ function SignupDetailsStep({ form }: Props) {
                 </SelectTrigger>
               </FormControl>
               <SelectContent>
-                {treatmentOptions.map((option) => (
+                {treatmentStageOptions.map((option) => (
                   <SelectItem key={option.value} value={option.value}>
                     {option.label}
                   </SelectItem>

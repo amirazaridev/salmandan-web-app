@@ -1,11 +1,11 @@
 import { z } from "zod";
 
 import {
-  categories,
+  CATEGORY_IDS,
   type CategoryId,
 } from "@/features/reminders/data/reminders";
 
-const categoryIds = categories.map((category) => category.id) as [
+const categoryIds = CATEGORY_IDS as unknown as [
   CategoryId,
   ...CategoryId[],
 ];

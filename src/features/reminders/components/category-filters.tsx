@@ -3,20 +3,22 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 
 import { cn } from "@/shared/lib/utils";
-import {
-  categories,
-  type CategoryId,
+import type {
+  Category,
+  CategoryId,
 } from "@/features/reminders/data/reminders";
 
 export type FilterValue = CategoryId | "all";
 
 type CategoryFiltersProps = {
+  categories: Category[];
   active: FilterValue;
   counts: Record<FilterValue, number>;
   onChange: (value: FilterValue) => void;
 };
 
 export function CategoryFilters({
+  categories,
   active,
   counts,
   onChange,
@@ -34,7 +36,7 @@ export function CategoryFilters({
     <div
       role="group"
       aria-label="فیلتر دستههای برنامه"
-      className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      className="flex gap-2 overflow-x-auto pb-1 scrollbar-none [&::-webkit-scrollbar]:hidden"
     >
       {options.map((option) => {
         const selected = active === option.value;

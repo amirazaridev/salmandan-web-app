@@ -24,7 +24,7 @@ export default async function LandingPage() {
 
       <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 md:px-10 md:pb-10">
         <div className="relative flex flex-1 flex-col md:grid md:grid-cols-2 md:items-center md:gap-10 md:py-10 lg:gap-16 lg:py-12">
-          <div className="relative z-10 pt-10 md:pt-0">
+          <div className="relative z-10 pt-5 xs:pt-10 md:pt-0">
             <Logo variants="landing" />
 
             {/* Hero Desktop */}
