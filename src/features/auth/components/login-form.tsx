@@ -108,6 +108,7 @@ function LoginForm() {
                         inputMode="numeric"
                         autoComplete="username"
                         placeholder="کد ملی"
+                        max={10}
                       />
                     </FormControl>
                   </InputGroup>

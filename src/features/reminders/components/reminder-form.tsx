@@ -410,8 +410,8 @@ function ReminderFormBody({
           <Button
             type="button"
             variant="secondary"
-            size="lg"
-            className="h-12 flex-1 text-sm"
+            size="full"
+            className="h-20 flex-1 text-sm py-2"
             onClick={onCancel}
           >
             انصراف
@@ -419,8 +419,8 @@ function ReminderFormBody({
           <Button
             type="submit"
             variant="primary"
-            size="lg"
-            className="h-12 flex-1 text-sm"
+            size="full"
+            className="h-15 flex-1 text-sm py-2"
             disabled={form.formState.isSubmitting}
           >
             <HugeiconsIcon
