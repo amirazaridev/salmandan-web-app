@@ -5,11 +5,14 @@ import {
   signupSchema,
   type SignupValues,
 } from "@/features/auth/schemas/signup.schema";
-import { setTokenCookie } from "@/shared/lib/api-server";
+import { signSessionToken } from "@/server/auth/jwt";
+import { hashPassword } from "@/server/auth/password";
+import { setTokenCookie } from "@/server/http/api-server";
+import {
+  createUser,
+  isNationalCodeTaken,
+} from "@/server/repositories/user.repository";
 import { toZodFieldErrors } from "@/shared/lib/form-errors";
-import { signSessionToken, tokenLifetimeSeconds } from "@/shared/lib/jwt";
-import { hashPassword } from "@/shared/lib/password";
-import { createUser, isNationalCodeTaken } from "@/shared/lib/users";
 
 export type RegisterResult = AuthResult;
 
@@ -80,7 +83,7 @@ export async function registerAction(
   }
 
   const token = await signSessionToken(user.id);
-  await setTokenCookie(token, tokenLifetimeSeconds());
+  await setTokenCookie(token);
 
   return { ok: true, message: "ثبت‌نام با موفقیت انجام شد." };
 }

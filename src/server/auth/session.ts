@@ -2,9 +2,10 @@ import "server-only";
 
 import { cache } from "react";
 
-import { getToken } from "@/shared/lib/api-server";
-import { verifySessionToken } from "@/shared/lib/jwt";
-import { findUserById, toApiUser } from "@/shared/lib/users";
+import { verifySessionToken } from "@/server/auth/jwt";
+import { toApiUser } from "@/server/auth/user.mapper";
+import { getToken } from "@/server/http/api-server";
+import { findUserById } from "@/server/repositories/user.repository";
 import type { ApiUser } from "@/shared/types/api-user";
 
 export const getCurrentUser = cache(async (): Promise<ApiUser | null> => {

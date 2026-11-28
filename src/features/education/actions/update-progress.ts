@@ -6,7 +6,7 @@ import {
   ApiError,
   apiFetch,
   clearTokenCookie,
-} from "@/shared/lib/api-server";
+} from "@/server/http/api-server";
 import type { ApiArticle } from "@/features/education/lib/api";
 
 export type UpdateProgressResult = {

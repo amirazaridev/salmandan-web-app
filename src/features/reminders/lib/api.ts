@@ -1,7 +1,7 @@
 import type { Reminder } from "@/features/reminders/data/reminders";
 import { hasTimePassed } from "@/features/reminders/lib/time";
 import { dayKeyInTehran, timeKeyInTehran } from "@/shared/lib/date";
-import { apiFetch } from "@/shared/lib/api-server";
+import { apiFetch } from "@/server/http/api-server";
 
 export type ApiReminderCategory = {
   id: string;

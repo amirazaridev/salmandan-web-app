@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 
 import { SymptomsFlow } from "@/features/symptoms/components/symptoms-flow";
 import { getTodaySymptoms } from "@/features/symptoms/lib/api";
-import { ApiError, getToken } from "@/shared/lib/api-server";
+import { ApiError, getToken } from "@/server/http/api-server";
 
 export const metadata: Metadata = {
   title: "حال امروز",

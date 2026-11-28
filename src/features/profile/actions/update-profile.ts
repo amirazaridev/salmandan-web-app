@@ -8,7 +8,7 @@ import {
   ApiError,
   apiFetch,
   clearTokenCookie,
-} from "@/shared/lib/api-server";
+} from "@/server/http/api-server";
 import { toFieldErrors } from "@/shared/lib/form-errors";
 
 export type UpdateProfileResult = {

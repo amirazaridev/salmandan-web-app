@@ -1,6 +1,6 @@
 "use server";
 
-import { ApiError, apiFetch } from "@/shared/lib/api-server";
+import { ApiError, apiFetch } from "@/server/http/api-server";
 
 export type ToggleMedicationResult = {
   ok: boolean;

@@ -3,17 +3,21 @@ import "server-only";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
-import { TOKEN_COOKIE, tokenCookieOptions } from "@/shared/lib/auth-cookie";
-import { verifySessionToken } from "@/shared/lib/jwt";
+import { TOKEN_COOKIE, tokenCookieOptions } from "@/server/auth/auth-cookie";
+import { tokenLifetimeSeconds, verifySessionToken } from "@/server/auth/jwt";
 
-export { TOKEN_COOKIE } from "@/shared/lib/auth-cookie";
+export { TOKEN_COOKIE } from "@/server/auth/auth-cookie";
 
 export async function setTokenCookie(
   token: string,
-  maxAge: number,
+  maxAge?: number,
 ): Promise<void> {
   const store = await cookies();
-  store.set(TOKEN_COOKIE, token, tokenCookieOptions(maxAge));
+  store.set(
+    TOKEN_COOKIE,
+    token,
+    tokenCookieOptions(maxAge || tokenLifetimeSeconds()),
+  );
 }
 
 export function apiBaseUrl(): string {
@@ -96,7 +100,6 @@ export async function apiFetch<T>(
     data: payload.data as T,
   };
 }
-
 
 export async function redirectIfAuthenticated(): Promise<void> {
   const token = await getToken();

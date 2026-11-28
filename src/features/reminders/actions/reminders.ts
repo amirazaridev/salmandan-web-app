@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
-import { ApiError, apiFetch } from "@/shared/lib/api-server";
+import { ApiError, apiFetch } from "@/server/http/api-server";
 import { getReminderDay } from "@/features/reminders/lib/api";
 import type { Reminder } from "@/features/reminders/data/reminders";
 

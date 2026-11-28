@@ -5,11 +5,11 @@ import {
   loginSchema,
   type LoginValues,
 } from "@/features/auth/schemas/login.schema";
-import { setTokenCookie } from "@/shared/lib/api-server";
+import { signSessionToken, tokenLifetimeSeconds } from "@/server/auth/jwt";
+import { verifyPassword } from "@/server/auth/password";
+import { setTokenCookie } from "@/server/http/api-server";
+import { findUserByNationalCode } from "@/server/repositories/user.repository";
 import { toZodFieldErrors } from "@/shared/lib/form-errors";
-import { signSessionToken, tokenLifetimeSeconds } from "@/shared/lib/jwt";
-import { verifyPassword } from "@/shared/lib/password";
-import { findUserByNationalCode } from "@/shared/lib/users";
 
 export type { LoginValues };
 export type LoginResult = AuthResult;
@@ -36,7 +36,7 @@ export async function loginAction(values: LoginValues): Promise<LoginResult> {
   }
 
   const token = await signSessionToken(user.id);
-  await setTokenCookie(token, tokenLifetimeSeconds());
+  await setTokenCookie(token);
 
   return { ok: true, message: "ورود با موفقیت انجام شد." };
 }

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { apiOrigin } from "@/shared/lib/api-server";
+import { apiOrigin } from "@/server/http/api-server";
 
 export async function GET(
   _request: Request,

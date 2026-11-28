@@ -1,3 +1,4 @@
+import "server-only";
 
 export const TOKEN_COOKIE = "salmandan_token";
 

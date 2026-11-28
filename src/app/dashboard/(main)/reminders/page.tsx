@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 
 import { RemindersPlanner } from "@/features/reminders/components/reminders-planner";
 import { dayKeyInTehran } from "@/shared/lib/date";
-import { ApiError, getToken } from "@/shared/lib/api-server";
+import { ApiError, getToken } from "@/server/http/api-server";
 import {
   getReminderCategories,
   getReminderDay,

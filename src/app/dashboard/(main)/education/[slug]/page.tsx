@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 
 import { ArticleDetail } from "@/features/education/components/article-detail";
 import { toEducationArticle, type ApiArticle } from "@/features/education/lib/api";
-import { ApiError, apiFetch, getToken } from "@/shared/lib/api-server";
+import { ApiError, apiFetch, getToken } from "@/server/http/api-server";
 
 type ArticlePageProps = {
   params: Promise<{ slug: string }>;
