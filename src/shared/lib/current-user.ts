@@ -1,19 +1,24 @@
+import "server-only";
+
 import { cache } from "react";
 
-import { apiFetch, getToken } from "@/shared/lib/api-server";
+import { getToken } from "@/shared/lib/api-server";
+import { verifySessionToken } from "@/shared/lib/jwt";
+import { findUserById, toApiUser } from "@/shared/lib/users";
+import type { ApiUser } from "@/shared/types/api-user";
 
+export const getCurrentUser = cache(async (): Promise<ApiUser | null> => {
+  const token = await getToken();
+  if (!token) return null;
+
+  const session = await verifySessionToken(token);
+  if (!session) return null;
+
+  const user = await findUserById(session.userId);
+  return user ? toApiUser(user) : null;
+});
 
 export const getCurrentUserName = cache(async (): Promise<string | null> => {
-  if (!(await getToken())) return null;
-
-  try {
-    const { data } = await apiFetch<{
-      name?: string | null;
-      fullName?: string | null;
-    }>("/me");
-    const name = (data.name ?? data.fullName ?? "").trim();
-    return name ? name : null;
-  } catch {
-    return null;
-  }
+  const user = await getCurrentUser();
+  return user?.name ?? null;
 });
