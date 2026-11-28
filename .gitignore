@@ -43,3 +43,8 @@ next-env.d.ts
 
 /.workbuddy-ai
 /.zcode
+/src/generated/prisma
+/.windsurf
+/.claude
+/.agents
+/skills-lock.json
