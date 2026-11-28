@@ -21,26 +21,40 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/shared/ui/select";
-import { useWatch, type UseFormReturn } from "react-hook-form";
+import { useCallback } from "react";
+import {
+  Control,
+  UseFormClearErrors,
+  UseFormSetValue,
+  useWatch,
+} from "react-hook-form";
 
 type Props = {
-  form: UseFormReturn<SignupValues>;
+  control: Control<SignupValues>;
+  setValue: UseFormSetValue<SignupValues>;
+  clearErrors: UseFormClearErrors<SignupValues>;
 };
 
-function SignupDetailsStep({ form }: Props) {
-  const gender = useWatch({ control: form.control, name: "gender" });
-  const cancerOptions =
-    gender === "female"
-      ? cancerTypeOptionsByGender.female
-      : gender === "male"
-        ? cancerTypeOptionsByGender.male
-        : [];
+function SignupDetailsStep({ control, setValue, clearErrors }: Props) {
+  const gender = useWatch({ control: control, name: "gender" });
+  const cancerOptions = gender
+    ? (cancerTypeOptionsByGender[gender as "male" | "female"] ?? [])
+    : [];
+
+  const handleGenderChange = useCallback(
+    (value: string, onChange: (value: string) => void) => {
+      onChange(value);
+      setValue("cancerType", "");
+      clearErrors("cancerType");
+    },
+    [setValue, clearErrors],
+  );
 
   return (
     <div className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField
-          control={form.control}
+          control={control}
           name="age"
           render={({ field }) => (
             <FormItem>
@@ -64,18 +78,16 @@ function SignupDetailsStep({ form }: Props) {
         />
 
         <FormField
-          control={form.control}
+          control={control}
           name="gender"
           render={({ field }) => (
             <FormItem>
               <FormLabel>جنسیت</FormLabel>
               <Select
                 value={field.value}
-                onValueChange={(value) => {
-                  field.onChange(value);
-                  form.setValue("cancerType", "");
-                  form.clearErrors("cancerType");
-                }}
+                onValueChange={(value) =>
+                  handleGenderChange(value, field.onChange)
+                }
               >
                 <FormControl>
                   <SelectTrigger variant="primary">
@@ -97,7 +109,7 @@ function SignupDetailsStep({ form }: Props) {
       </div>
 
       <FormField
-        control={form.control}
+        control={control}
         name="cancerType"
         render={({ field }) => (
           <FormItem>
@@ -130,7 +142,7 @@ function SignupDetailsStep({ form }: Props) {
       />
 
       <FormField
-        control={form.control}
+        control={control}
         name="treatmentStage"
         render={({ field }) => (
           <FormItem>
