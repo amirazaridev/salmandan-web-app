@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
+import { toast } from "sonner";
 import { LogInIcon, UserPlusIcon } from "@hugeicons/core-free-icons";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -26,7 +26,6 @@ import NationalCodeInput from "../shared/national-code-input";
 
 function LoginForm() {
   const router = useRouter();
-  const [serverError, setServerError] = useState<string | null>(null);
   const form = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
@@ -36,8 +35,6 @@ function LoginForm() {
   });
 
   async function onSubmit(values: LoginValues) {
-    setServerError(null);
-
     const result = await loginAction(values);
 
     if (!result.ok) {
@@ -48,7 +45,7 @@ function LoginForm() {
           }
         }
       }
-      setServerError(result.message ?? "ورود انجام نشد.");
+      toast.error(result.message ?? "ورود انجام نشد.");
       return;
     }
 
@@ -97,15 +94,6 @@ function LoginForm() {
                 </FormItem>
               )}
             />
-
-            {serverError && (
-              <p
-                role="alert"
-                className="bg-danger/10 text-danger rounded-2xl px-3 py-2 text-center text-xs font-bold"
-              >
-                {serverError}
-              </p>
-            )}
 
             {process.env.NODE_ENV !== "production" && (
               <p className="text-subtle-foreground text-center text-[11px]">

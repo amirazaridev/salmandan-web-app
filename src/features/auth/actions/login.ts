@@ -5,7 +5,7 @@ import {
   loginSchema,
   type LoginValues,
 } from "@/features/auth/schemas/login.schema";
-import { signSessionToken, tokenLifetimeSeconds } from "@/server/auth/jwt";
+import { signSessionToken } from "@/server/auth/jwt";
 import { verifyPassword } from "@/server/auth/password";
 import { setTokenCookie } from "@/server/http/api-server";
 import { findUserByNationalCode } from "@/server/repositories/user.repository";

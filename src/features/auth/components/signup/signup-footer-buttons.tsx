@@ -7,13 +7,11 @@ import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
 type Props = {
   activeStep: SignupStep;
   handleBack: () => void;
-  error: string | null;
   isSubmitting: boolean;
 };
 
 export default function SignupFooterButtons({
   activeStep,
-  error,
   handleBack,
   isSubmitting
 }: Props): ReactNode {
@@ -28,15 +26,6 @@ export default function SignupFooterButtons({
         >
           <span className="w-full text-center">مرحله قبل</span>
         </Button>
-      )}
-
-      {error && (
-        <p
-          role="alert"
-          className="bg-danger/10 text-danger rounded-2xl px-3 py-2 text-center text-xs font-bold"
-        >
-          {error}
-        </p>
       )}
 
       <Button

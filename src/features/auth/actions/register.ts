@@ -71,7 +71,6 @@ export async function registerAction(
       address: null,
     });
   } catch (error) {
-    // The pre-check can still race with a concurrent registration.
     if (isUniqueConstraintError(error)) {
       return {
         ok: false,

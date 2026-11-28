@@ -4,6 +4,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { LogInIcon, UserGroupIcon } from "@hugeicons/core-free-icons";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 
 import { registerAction } from "@/features/auth/actions/register";
 import SignupDetailsStep from "@/features/auth/components/signup/signup-details-step";
@@ -30,7 +31,6 @@ import AuthHeader from "../shared/auth-header";
 
 function SignupForm() {
   const [activeStep, setActiveStep] = useState<SignupStep>(1);
-  const [serverError, setServerError] = useState<string | null>(null);
   const router = useRouter();
 
   const form = useForm<SignupValues>({
@@ -48,8 +48,6 @@ function SignupForm() {
   });
 
   async function handleNext() {
-    setServerError(null);
-
     if (activeStep === 1) {
       setActiveStep(2);
       return;
@@ -93,7 +91,7 @@ function SignupForm() {
           }
         }
       }
-      setServerError(result.message ?? "ثبتنام با موفقیت انجام نشد.");
+      toast.error(result.message ?? "ثبتنام با موفقیت انجام نشد.");
       return;
     }
 
@@ -150,7 +148,6 @@ function SignupForm() {
             <SignupFooterButtons
               activeStep={activeStep}
               handleBack={handleBack}
-              error={serverError}
               isSubmitting={form.formState.isSubmitting}
             />
           </form>
