@@ -21,6 +21,9 @@ COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN sed -i 's/\r$//' /usr/local/bin/docker-entrypoint.sh \
     && chmod +x /usr/local/bin/docker-entrypoint.sh
 COPY . .
+# Bake a fresh Prisma client for runs without a bind-mounted source; the
+# entrypoint regenerates it on start so schema changes are picked up too.
+RUN npx prisma generate
 # Seed the lockfile hash so a fresh node_modules volume copied from this image
 # is considered up to date and the entrypoint skips an unnecessary npm ci.
 RUN sha256sum package-lock.json | cut -d ' ' -f 1 > node_modules/.package-lock-hash
@@ -33,6 +36,11 @@ CMD ["npm", "run", "dev", "--", "--hostname", "0.0.0.0", "--port", "3000"]
 FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+# src/generated/prisma is gitignored and .env is not part of the build context,
+# so the Prisma client has to be generated here. DATABASE_URL only satisfies
+# build-time imports; runtime queries use the value provided by the platform.
+ENV DATABASE_URL=postgresql://build@localhost:5432/build
+RUN npx prisma generate
 ENV NEXT_OUTPUT=standalone
 RUN npm run build
 

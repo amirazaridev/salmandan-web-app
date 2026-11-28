@@ -25,4 +25,11 @@ if [ ! -d node_modules/next ] || [ "$current_hash" != "$stored_hash" ]; then
     printf '%s\n' "$current_hash" > "$HASH_FILE"
 fi
 
+# The Prisma client lives in src/generated/prisma, which is not committed and
+# may be missing or stale in the bind-mounted source; regenerate it on start.
+if [ -f prisma7.config.ts ]; then
+    echo "[entrypoint] ensuring Prisma client is generated..."
+    npx prisma generate
+fi
+
 exec "$@"
