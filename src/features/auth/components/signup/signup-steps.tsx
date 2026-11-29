@@ -1,9 +1,7 @@
-import {
-  SIGNUP_STEPS,
-  type SignupStep,
-} from "@/features/auth/lib/signup-steps";
+
 import { cn } from "@/shared/lib/utils";
 import type { ReactNode } from "react";
+import { SIGNUP_STEPS, SignupStep } from "../../constants";
 
 type Props = {
   activeStep?: number;

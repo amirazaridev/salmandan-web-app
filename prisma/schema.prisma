@@ -11,3 +11,21 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model User {
+  id             Int      @id @default(autoincrement())
+  fullName       String   @map("full_name")
+  nationalCode   String   @unique @db.VarChar(10) @map("national_code")
+  email          String?  @unique
+  password       String
+  age            Int?
+  gender         String?  @db.VarChar(10)
+  cancerType     String?  @db.VarChar(20) @map("cancer_type")
+  treatmentStage String?  @db.VarChar(20) @map("treatment_stage")
+  phone          String?  @db.VarChar(20)
+  address        String?  @db.VarChar(500)
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  @@map("users")
+}

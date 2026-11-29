@@ -4,7 +4,7 @@ import {
   type Answers,
 } from "@/features/symptoms/data/questions";
 import type { SymptomRecordDTO } from "@/features/symptoms/actions/save-symptoms";
-import { apiFetch } from "@/shared/lib/api-server";
+import { apiFetch } from "@/server/http/api-server";
 import { dayKeyInTehran } from "@/shared/lib/date";
 
 

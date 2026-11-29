@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 import Logo from "@/shared/ui/logo";
-import { redirectIfAuthenticated } from "@/shared/lib/api-server";
+import { redirectIfAuthenticated } from "@/server/http/api-server";
 
 export default async function AuthLayout({ children }: LayoutProps<"/">) {
   await redirectIfAuthenticated();

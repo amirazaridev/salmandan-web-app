@@ -7,7 +7,7 @@ import {
   ApiError,
   apiFetch,
   clearTokenCookie,
-} from "@/shared/lib/api-server";
+} from "@/server/http/api-server";
 
 export type SymptomRecordDTO = {
   id: number;

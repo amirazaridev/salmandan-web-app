@@ -16,7 +16,7 @@ import {
   dashboardHomeColumnClass,
   DASHBOARD_HOME_GRID_CLASS,
 } from "@/shared/constants/dashboard-home";
-import { ApiError, apiFetch, getToken } from "@/shared/lib/api-server";
+import { ApiError, apiFetch, getToken } from "@/server/http/api-server";
 import { cn } from "@/shared/lib/utils";
 
 export const metadata: Metadata = {

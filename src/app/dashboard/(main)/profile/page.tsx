@@ -2,26 +2,16 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import { ProfileView } from "@/features/profile/components/profile-view";
-import type { ApiUser } from "@/features/profile/lib/api";
-import { ApiError, apiFetch, getToken } from "@/shared/lib/api-server";
+import { getCurrentUser } from "@/server/auth/session";
 
 export const metadata: Metadata = {
   title: "پروفایل",
 };
 
 export default async function ProfilePage() {
-  if (!(await getToken())) {
+  const user = await getCurrentUser();
+  if (!user) {
     redirect("/login");
-  }
-
-  let user: ApiUser;
-  try {
-    user = (await apiFetch<ApiUser>("/me")).data;
-  } catch (error) {
-    if (error instanceof ApiError && error.status === 401) {
-      redirect("/login");
-    }
-    throw error;
   }
 
   return <ProfileView user={user} />;

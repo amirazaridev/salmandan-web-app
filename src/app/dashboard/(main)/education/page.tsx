@@ -7,7 +7,7 @@ import {
   toEducationArticle,
   type EducationPayload,
 } from "@/features/education/lib/api";
-import { ApiError, apiFetch, getToken } from "@/shared/lib/api-server";
+import { ApiError, apiFetch, getToken } from "@/server/http/api-server";
 
 export const metadata: Metadata = {
   title: "آموزش‌ها",

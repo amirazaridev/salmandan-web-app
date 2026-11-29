@@ -1,13 +1,30 @@
 "use server";
 
+import type { AuthResult } from "@/features/auth/lib/auth-result";
 import {
   signupSchema,
   type SignupValues,
 } from "@/features/auth/schemas/signup.schema";
-import { authenticate, type AuthResult } from "@/features/auth/lib/auth-api";
+import { signSessionToken } from "@/server/auth/jwt";
+import { hashPassword } from "@/server/auth/password";
+import { setTokenCookie } from "@/server/http/api-server";
+import {
+  createUser,
+  isNationalCodeTaken,
+} from "@/server/repositories/user.repository";
 import { toZodFieldErrors } from "@/shared/lib/form-errors";
 
 export type RegisterResult = AuthResult;
+
+const DUPLICATE_NATIONAL_CODE = "این کد ملی قبلاً ثبت شده است.";
+
+function isUniqueConstraintError(error: unknown): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    (error as { code?: unknown }).code === "P2002"
+  );
+}
 
 export async function registerAction(
   values: SignupValues,
@@ -21,28 +38,51 @@ export async function registerAction(
     };
   }
 
-  if (parsed.data.password !== parsed.data.passwordConfirmation) {
+  const data = parsed.data;
+
+  if (data.password !== data.passwordConfirmation) {
     return {
       ok: false,
       errors: { passwordConfirmation: "تأیید رمز عبور مطابقت ندارد." },
     };
   }
 
-  return authenticate({
-    path: "/register",
-    body: {
-      fullName: parsed.data.fullName,
-      nationalCode: parsed.data.nationalCode,
-      password: parsed.data.password,
-      password_confirmation: parsed.data.passwordConfirmation,
-      age: Number(parsed.data.age),
-      gender: parsed.data.gender,
-      cancerType: parsed.data.cancerType,
-      treatmentStage: parsed.data.treatmentStage,
-      remember: true,
-    },
-    fieldMap: { password_confirmation: "passwordConfirmation" },
-    successMessage: "ثبتنام با موفقیت انجام شد.",
-    failureMessage: "ثبتنام انجام نشد.",
-  });
+  
+
+  if (await isNationalCodeTaken(data.nationalCode)) {
+    return {
+      ok: false,
+      message: DUPLICATE_NATIONAL_CODE,
+      errors: { nationalCode: DUPLICATE_NATIONAL_CODE },
+    };
+  }
+
+  let user;
+  try {
+    user = await createUser({
+      fullName: data.fullName,
+      nationalCode: data.nationalCode,
+      password: await hashPassword(data.password),
+      age: Number(data.age),
+      gender: data.gender,
+      cancerType: data.cancerType,
+      treatmentStage: data.treatmentStage,
+      phone: null,
+      address: null,
+    });
+  } catch (error) {
+    if (isUniqueConstraintError(error)) {
+      return {
+        ok: false,
+        message: DUPLICATE_NATIONAL_CODE,
+        errors: { nationalCode: DUPLICATE_NATIONAL_CODE },
+      };
+    }
+    throw error;
+  }
+
+  const token = await signSessionToken(user.id);
+  await setTokenCookie(token);
+
+  return { ok: true, message: "ثبت‌نام با موفقیت انجام شد." };
 }

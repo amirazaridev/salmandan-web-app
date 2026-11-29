@@ -1,16 +1,23 @@
+import "server-only";
+
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
-import { TOKEN_COOKIE, tokenCookieOptions } from "@/shared/lib/auth-cookie";
+import { TOKEN_COOKIE, tokenCookieOptions } from "@/server/auth/auth-cookie";
+import { tokenLifetimeSeconds, verifySessionToken } from "@/server/auth/jwt";
 
-export { TOKEN_COOKIE } from "@/shared/lib/auth-cookie";
+export { TOKEN_COOKIE } from "@/server/auth/auth-cookie";
 
 export async function setTokenCookie(
   token: string,
-  options: { maxAge?: number } = {},
+  maxAge?: number,
 ): Promise<void> {
   const store = await cookies();
-  store.set(TOKEN_COOKIE, token, tokenCookieOptions(options.maxAge));
+  store.set(
+    TOKEN_COOKIE,
+    token,
+    tokenCookieOptions(maxAge ?? tokenLifetimeSeconds()),
+  );
 }
 
 export function apiBaseUrl(): string {
@@ -28,7 +35,7 @@ export async function getToken(): Promise<string | null> {
 }
 
 export async function clearTokenCookie(): Promise<void> {
-  await setTokenCookie("", { maxAge: 0 });
+  await setTokenCookie("", 0);
 }
 
 export type ApiEnvelope<T> = {
@@ -95,15 +102,11 @@ export async function apiFetch<T>(
 }
 
 export async function redirectIfAuthenticated(): Promise<void> {
-  if (!(await getToken())) return;
+  const token = await getToken();
+  if (!token) return;
 
-  try {
-    await apiFetch("/me");
-  } catch (error) {
-    if (error instanceof ApiError && error.status === 401) {
-      redirect("/api/auth/clear-session");
-    }
-    return;
+  if (!(await verifySessionToken(token))) {
+    redirect("/api/auth/clear-session");
   }
 
   redirect("/dashboard");
