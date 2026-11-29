@@ -3,13 +3,11 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
-import type { ApiUser } from "@/features/profile/lib/api";
-import {
-  ApiError,
-  apiFetch,
-  clearTokenCookie,
-} from "@/server/http/api-server";
-import { toFieldErrors } from "@/shared/lib/form-errors";
+import { profileSchema } from "@/features/profile/schemas/profile.schema";
+import { getCurrentUser } from "@/server/auth/session";
+import { clearTokenCookie } from "@/server/http/api-server";
+import { updateUserProfile } from "@/server/repositories/user.repository";
+import { toZodFieldErrors } from "@/shared/lib/form-errors";
 
 export type UpdateProfileResult = {
   ok: boolean;
@@ -20,36 +18,37 @@ export type UpdateProfileResult = {
 export async function updateProfileAction(
   values: Record<string, string>,
 ): Promise<UpdateProfileResult> {
-  const payload = {
-    fullName: values.fullName,
-    age: values.age === "" ? null : Number(values.age),
-    gender: values.gender || null,
-    cancerType: values.cancerType || null,
-    treatmentStage: values.treatmentStage || null,
-    phone: values.phone?.trim() || null,
-    address: values.address?.trim() || null,
-  };
+  const parsed = profileSchema.safeParse(values);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      message: "اطلاعات وارد شده معتبر نیستند.",
+      errors: toZodFieldErrors(parsed.error),
+    };
+  }
+
+  const currentUser = await getCurrentUser();
+  if (!currentUser) {
+    await clearTokenCookie();
+    redirect("/login");
+  }
+
+  const data = parsed.data;
 
   try {
-    const result = await apiFetch<ApiUser>("/profile", {
-      method: "PATCH",
-      body: JSON.stringify(payload),
+    await updateUserProfile(currentUser.id, {
+      fullName: data.fullName,
+      age: data.age === "" ? null : Number(data.age),
+      gender: data.gender || null,
+      cancerType: data.cancerType || null,
+      treatmentStage: data.treatmentStage || null,
+      phone: data.phone || null,
+      address: data.address || null,
     });
-    revalidatePath("/dashboard/profile");
-    return { ok: true, message: result.message };
-  } catch (error) {
-    if (error instanceof ApiError) {
-      if (error.status === 401) {
-        await clearTokenCookie();
-        redirect("/login");
-      }
-      return {
-        ok: false,
-        message: error.message,
-        errors: toFieldErrors(error.errors),
-      };
-    }
-
+  } catch {
     return { ok: false, message: "ذخیره پروفایل با خطا مواجه شد." };
   }
+
+  revalidatePath("/dashboard/profile");
+  return { ok: true, message: "پروفایل با موفقیت بهروز شد." };
 }

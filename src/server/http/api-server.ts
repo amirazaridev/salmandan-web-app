@@ -16,7 +16,7 @@ export async function setTokenCookie(
   store.set(
     TOKEN_COOKIE,
     token,
-    tokenCookieOptions(maxAge || tokenLifetimeSeconds()),
+    tokenCookieOptions(maxAge ?? tokenLifetimeSeconds()),
   );
 }
 

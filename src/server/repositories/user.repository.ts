@@ -35,3 +35,17 @@ export type CreateUserInput = {
 export function createUser(input: CreateUserInput) {
   return prisma.user.create({ data: input });
 }
+
+export type UpdateUserProfileInput = {
+  fullName: string;
+  age: number | null;
+  gender: string | null;
+  cancerType: string | null;
+  treatmentStage: string | null;
+  phone: string | null;
+  address: string | null;
+};
+
+export function updateUserProfile(id: number, data: UpdateUserProfileInput) {
+  return prisma.user.update({ where: { id }, data });
+}
