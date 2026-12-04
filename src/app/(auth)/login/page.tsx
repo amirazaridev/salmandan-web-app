@@ -9,7 +9,7 @@ export default function LoginPage() {
         height={100}
         className="z-10 -mb-15 w-40 h-auto md:w-50"
         alt="shield elderly"
-        src="/images/shield-elderly.png"
+        src="/images/login-illustration.png"
       />
       <LoginForm />
     </>

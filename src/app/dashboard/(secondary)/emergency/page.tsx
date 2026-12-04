@@ -24,7 +24,7 @@ export default function EmergencyPage() {
           className="object-cover"
           fill
           alt="emergency"
-          src="/images/emergency.png"
+          src="/images/emergency-illustration.png"
         />
       </AspectRatio>
 

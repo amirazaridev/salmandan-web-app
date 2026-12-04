@@ -9,7 +9,7 @@ import { GlassCard } from "@/shared/ui/glass-card";
 import { imageProxyUrl } from "@/features/education/lib/api";
 import type { SuggestedArticle } from "@/features/overview/lib/api";
 
-const fallbackImage = "/images/hero2.png";
+const fallbackImage = "/images/article-fallback-cover.png";
 
 export function ArticleCard({ article }: { article: SuggestedArticle }) {
   const imageUrl = imageProxyUrl(article.coverImage) ?? fallbackImage;

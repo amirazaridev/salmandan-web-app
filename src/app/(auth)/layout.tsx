@@ -11,7 +11,7 @@ export default async function AuthLayout({ children }: LayoutProps<"/">) {
 
       {/* Background */}
       <Image
-        src="/images/footer-back.png"
+        src="/images/auth-background.png"
         alt=""
         fill
         priority

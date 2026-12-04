@@ -3,7 +3,7 @@ import Link from "next/link";
 
 type Props = { variants?: "default" | "landing" | "sidebar" };
 
-const URL_LOGO = "/images/logo.png";
+const URL_LOGO = "/images/brand-logo.png";
 
 export default function Logo({ variants = "default" }: Props) {
   if (variants === "landing")

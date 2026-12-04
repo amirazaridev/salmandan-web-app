@@ -85,7 +85,7 @@ export function MedicationReminderCard({ today }: MedicationReminderCardProps) {
               className="from-primary-50/20 to-primary-100/30 relative w-full overflow-hidden rounded-2xl bg-linear-to-b"
             >
               <Image
-                src="/images/Pill.png"
+                src="/images/medication-pill.png"
                 alt="یادآوری مصرف دارو"
                 fill
                 loading="eager"
