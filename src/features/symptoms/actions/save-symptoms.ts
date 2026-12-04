@@ -1,57 +1,68 @@
 "use server";
 
-import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 
-import type { Answers } from "@/features/symptoms/data/questions";
 import {
-  ApiError,
-  apiFetch,
-  clearTokenCookie,
-} from "@/server/http/api-server";
+  isAllowedAnswer,
+  isKnownQuestionId,
+  type Answers,
+} from "@/features/symptoms/data/catalog";
+import { hasSafetyFlag, symptomScores } from "@/features/symptoms/lib/scoring";
+import type { SymptomRecordDTO } from "@/features/symptoms/lib/types";
+import { requireUser } from "@/server/auth/session";
+import { logError } from "@/server/lib/logger";
+import { upsertSymptom } from "@/server/repositories/symptom.repository";
+import type { ActionResult } from "@/shared/types/action-result";
+import { dayKeyInTehran } from "@/shared/lib/date";
 
-export type SymptomRecordDTO = {
-  id: number;
-  date: string;
-  answers: Record<string, string>;
-  pain: number | null;
-  fatigue: number | null;
-  nausea: number | null;
-  safetyFlag: boolean;
-};
-
-export type SaveSymptomsResult = {
-  ok: boolean;
-  message?: string;
-  record?: SymptomRecordDTO;
-};
+export type SaveSymptomsResult = ActionResult<SymptomRecordDTO>;
 
 export async function saveSymptomsAction(
   answers: Answers,
 ): Promise<SaveSymptomsResult> {
+  const user = await requireUser();
   const clean: Record<string, string> = {};
+  const errors: Record<string, string> = {};
 
-  for (const [key, value] of Object.entries(answers)) {
-    if (typeof value === "string" && value.trim() !== "") {
-      clean[key] = value;
+  for (const [id, value] of Object.entries(answers)) {
+    if (value == null || value.trim() === "") continue;
+    if (!isKnownQuestionId(id)) continue;
+
+    if (!isAllowedAnswer(id, value)) {
+      errors[id] = "پاسخ انتخاب‌شده معتبر نیست.";
+      continue;
     }
+
+    clean[id] = value;
+  }
+
+  if (Object.keys(errors).length > 0) {
+    return {
+      ok: false,
+      message: "برخی پاسخ‌ها معتبر نیستند.",
+      errors,
+    };
   }
 
   try {
-    const result = await apiFetch<SymptomRecordDTO>("/symptoms", {
-      method: "POST",
-      body: JSON.stringify({ answers: clean }),
-    });
+    const record = await upsertSymptom(
+      user.id,
+      dayKeyInTehran(),
+      clean,
+      symptomScores(clean),
+      hasSafetyFlag(clean),
+    );
 
-    return { ok: true, message: result.message, record: result.data };
+    revalidatePath("/dashboard");
+    revalidatePath("/dashboard/symptoms");
+
+    return {
+      ok: true,
+      data: record,
+      message: "علائم امروز ثبت شد.",
+    };
   } catch (error) {
-    if (error instanceof ApiError) {
-      if (error.status === 401) {
-        await clearTokenCookie();
-        redirect("/login");
-      }
-      return { ok: false, message: error.message };
-    }
-
+    logError("symptoms.save", error, { userId: user.id });
     return { ok: false, message: "ثبت علائم با خطا مواجه شد." };
   }
 }

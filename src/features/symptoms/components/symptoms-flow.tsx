@@ -17,14 +17,12 @@ import {
   baseQuestions,
   buildSteps,
   followUpIdsByBase,
-  isSafetyAnswer,
   type AnswerValue,
   type Answers,
 } from "@/features/symptoms/data/questions";
-import {
-  saveSymptomsAction,
-  type SymptomRecordDTO,
-} from "@/features/symptoms/actions/save-symptoms";
+import { isSafetyAnswer } from "@/features/symptoms/lib/scoring";
+import { saveSymptomsAction } from "@/features/symptoms/actions/save-symptoms";
+import type { SymptomRecordDTO } from "@/features/symptoms/lib/types";
 import {
   clearDraft,
   loadDraft,
@@ -193,7 +191,7 @@ export function SymptomsFlow({
     }
 
     clearDraft();
-    setRecord(result.record ?? null);
+    setRecord(result.data);
     setPhase("done");
     setSaving(false);
     router.refresh();
