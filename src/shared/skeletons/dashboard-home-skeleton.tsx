@@ -20,9 +20,7 @@ export function DashboardHomeSkeleton() {
       label="در حال بارگذاری خانه…"
       className={DASHBOARD_HOME_GRID_CLASS}
     >
-      <div
-        className={cn("min-w-0", dashboardHomeColumnClass.todaySymptoms)}
-      >
+      <div className={cn("min-w-0", dashboardHomeColumnClass.todaySymptoms)}>
         <SkeletonCard>
           <div className="xs:gap-3 flex items-center gap-2">
             <SkeletonPill className="xs:w-20 h-9 w-9 shrink-0" />

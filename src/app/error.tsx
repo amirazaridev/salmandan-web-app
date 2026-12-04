@@ -33,7 +33,7 @@ export default function Error({
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-44 -right-40 size-96 rounded-full bg-[radial-gradient(circle,rgba(147,197,253,0.7)_0%,rgba(147,197,253,0)_70%)] blur-2xl md:size-128"
+        className="pointer-events-none absolute -right-40 -bottom-44 size-96 rounded-full bg-[radial-gradient(circle,rgba(147,197,253,0.7)_0%,rgba(147,197,253,0)_70%)] blur-2xl md:size-128"
       />
       <div
         aria-hidden="true"
@@ -41,9 +41,9 @@ export default function Error({
       />
 
       <main className="relative z-10 w-full max-w-xl">
-        <div className="relative rounded-4xl border border-white/70 bg-linear-to-b from-white/90 via-white/70 to-primary-50/60 px-5 py-10 text-center shadow-lg backdrop-blur-2xl backdrop-saturate-150 sm:px-10 md:py-14">
+        <div className="to-primary-50/60 relative rounded-4xl border border-white/70 bg-linear-to-b from-white/90 via-white/70 px-5 py-10 text-center shadow-lg backdrop-blur-2xl backdrop-saturate-150 sm:px-10 md:py-14">
           {/* Badge */}
-          <div className="border-danger-soft bg-danger-soft/70 text-danger mb-7 inline-flex items-center gap-2 rounded-pill border px-4 py-1.5 text-xs font-bold shadow-xs">
+          <div className="border-danger-soft bg-danger-soft/70 text-danger rounded-pill mb-7 inline-flex items-center gap-2 border px-4 py-1.5 text-xs font-bold shadow-xs">
             <HugeiconsIcon icon={Alert02Icon} className="size-4" />
             خطای غیرمنتظره
           </div>
@@ -62,7 +62,7 @@ export default function Error({
               aria-hidden="true"
               className="bg-danger-soft/80 absolute size-20 animate-ping rounded-full opacity-40"
             />
-            <div className="relative flex size-20 items-center justify-center rounded-full border border-white/80 bg-linear-to-b from-white to-danger-soft text-danger shadow-md ring-1 ring-white/80">
+            <div className="to-danger-soft text-danger relative flex size-20 items-center justify-center rounded-full border border-white/80 bg-linear-to-b from-white shadow-md ring-1 ring-white/80">
               <HugeiconsIcon
                 icon={Alert02Icon}
                 className="size-10"
@@ -75,8 +75,8 @@ export default function Error({
             مشکلی در بارگذاری صفحه پیش آمد
           </h1>
           <p className="text-subtle-foreground mx-auto mt-4 max-w-sm text-sm leading-relaxed md:text-base">
-            گاهی یک خطای موقت باعث این مشکل میشود. لطفاً دوباره تلاش کنید؛
-            اگر مشکل ادامه داشت، کمی بعد مجدداً امتحان فرمایید.
+            گاهی یک خطای موقت باعث این مشکل میشود. لطفاً دوباره تلاش کنید؛ اگر
+            مشکل ادامه داشت، کمی بعد مجدداً امتحان فرمایید.
           </p>
 
           {/* Actions */}
@@ -111,7 +111,7 @@ export default function Error({
             </Button>
           </div>
 
-          <div className="border-divider mt-9 flex items-center justify-center gap-2 border-t pt-6 text-xs text-subtle-foreground">
+          <div className="border-divider text-subtle-foreground mt-9 flex items-center justify-center gap-2 border-t pt-6 text-xs">
             <HugeiconsIcon
               icon={Shield01Icon}
               className="text-primary-500 size-4"

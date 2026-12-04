@@ -6,7 +6,7 @@ import { Button } from "@/shared/ui/button";
 
 export function SafetyNotice() {
   return (
-    <div className="rounded-card border border-danger/30 bg-danger-soft/85 p-4">
+    <div className="rounded-card border-danger/30 bg-danger-soft/85 border p-4">
       <div className="flex items-start gap-3">
         <span className="bg-danger/10 text-danger flex size-9 shrink-0 items-center justify-center rounded-full">
           <HugeiconsIcon

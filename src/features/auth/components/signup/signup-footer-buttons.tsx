@@ -13,7 +13,7 @@ type Props = {
 export default function SignupFooterButtons({
   activeStep,
   handleBack,
-  isSubmitting
+  isSubmitting,
 }: Props): ReactNode {
   return (
     <>

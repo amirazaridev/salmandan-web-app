@@ -28,7 +28,7 @@ export function RemindersSkeleton() {
           {stripPlaceholders.map((index) => (
             <SkeletonBlock
               key={index}
-              className={`h-24 w-14 shrink-0 rounded-card ${
+              className={`rounded-card h-24 w-14 shrink-0 ${
                 index === 2 ? "bg-primary-200/60" : ""
               }`}
             />

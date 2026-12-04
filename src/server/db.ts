@@ -8,7 +8,9 @@ const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 function createPrismaClient(): PrismaClient {
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) {
-    throw new Error("DATABASE_URL is not set. Add it to .env (see docker-compose.yml).");
+    throw new Error(
+      "DATABASE_URL is not set. Add it to .env (see docker-compose.yml).",
+    );
   }
   return new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
 }

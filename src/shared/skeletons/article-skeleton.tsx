@@ -54,7 +54,11 @@ export function ArticleSkeleton() {
           ))}
         </div>
 
-        <SkeletonCard glass="soft" padded={false} className="mt-6 rounded-2xl p-4">
+        <SkeletonCard
+          glass="soft"
+          padded={false}
+          className="mt-6 rounded-2xl p-4"
+        >
           <div className="flex items-center gap-2">
             <SkeletonCircle className="size-6 shrink-0" />
             <SkeletonBlock className="h-4 w-24 rounded-lg" />

@@ -54,8 +54,7 @@ function FaceOptions({
               className={cn(
                 "flex size-12 items-center justify-center rounded-full border border-white/70 text-2xl shadow-sm backdrop-blur-sm transition-all duration-300 sm:size-14 sm:text-3xl",
                 option.tone ? toneClasses[option.tone] : "bg-white/70",
-                selected &&
-                  "scale-110 ring-primary-300 ring-4 shadow-md",
+                selected && "ring-primary-300 scale-110 shadow-md ring-4",
               )}
             >
               {option.emoji}
@@ -104,7 +103,7 @@ function ChoiceOptions({
               "flex min-h-18 flex-col items-center justify-center gap-1.5 rounded-2xl border px-2 py-3 text-center transition-all duration-300 active:scale-95",
               selected
                 ? "border-primary-400 bg-primary-50 text-primary-800 ring-primary-200 shadow-sm ring-2"
-                : "border-white/70 bg-white/60 text-foreground-strong hover:bg-white/85",
+                : "text-foreground-strong border-white/70 bg-white/60 hover:bg-white/85",
             )}
           >
             {option.icon ? (
@@ -137,8 +136,12 @@ function CountOptions({
 }) {
   return (
     <div className="rounded-2xl border border-white/70 bg-white/55 p-3 sm:p-4">
-      <div className="mb-3 flex items-center justify-center gap-2 text-primary-700">
-        <HugeiconsIcon icon={GlassWaterIcon} className="size-6" strokeWidth={1.7} />
+      <div className="text-primary-700 mb-3 flex items-center justify-center gap-2">
+        <HugeiconsIcon
+          icon={GlassWaterIcon}
+          className="size-6"
+          strokeWidth={1.7}
+        />
         <span className="text-xs font-semibold">تعداد لیوانها</span>
       </div>
       <div className="grid grid-cols-5 gap-2">
@@ -154,8 +157,8 @@ function CountOptions({
               className={cn(
                 "flex size-12 items-center justify-center rounded-xl border text-base font-bold transition-all duration-200 active:scale-95 sm:size-13",
                 selected
-                  ? "border-primary-600 bg-primary-600 text-white shadow-primary"
-                  : "border-white/70 bg-white/75 text-primary-800 hover:bg-white",
+                  ? "border-primary-600 bg-primary-600 shadow-primary text-white"
+                  : "text-primary-800 border-white/70 bg-white/75 hover:bg-white",
               )}
             >
               {option.label}
@@ -173,10 +176,7 @@ export function QuestionStep({ question, value, onChange }: QuestionStepProps) {
   return (
     <GlassCard glass="card" className="px-4 py-6 sm:px-5">
       {question.section ? (
-        <Badge
-          variant="secondary"
-          className="mx-auto mb-4 h-8 px-3 text-xs"
-        >
+        <Badge variant="secondary" className="mx-auto mb-4 h-8 px-3 text-xs">
           {question.section}
         </Badge>
       ) : null}

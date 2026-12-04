@@ -7,7 +7,9 @@ const encoder = new TextEncoder();
 function getSecret(): Uint8Array {
   const secret = process.env.JWT_SECRET;
   if (!secret) {
-    throw new Error("JWT_SECRET is not set. Add it to .env (see .env.example).");
+    throw new Error(
+      "JWT_SECRET is not set. Add it to .env (see .env.example).",
+    );
   }
   return encoder.encode(secret);
 }
