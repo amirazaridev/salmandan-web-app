@@ -12,20 +12,135 @@ datasource db {
   provider = "postgresql"
 }
 
+enum Gender {
+  female
+  male
+}
+
 model User {
   id             Int      @id @default(autoincrement())
   fullName       String   @map("full_name")
-  nationalCode   String   @unique @db.VarChar(10) @map("national_code")
+  nationalCode   String   @unique @map("national_code") @db.VarChar(10)
   email          String?  @unique
   password       String
   age            Int?
-  gender         String?  @db.VarChar(10)
-  cancerType     String?  @db.VarChar(20) @map("cancer_type")
-  treatmentStage String?  @db.VarChar(20) @map("treatment_stage")
+  gender         Gender?
+  cancerType     String?  @map("cancer_type") @db.VarChar(20)
+  treatmentStage String?  @map("treatment_stage") @db.VarChar(20)
   phone          String?  @db.VarChar(20)
   address        String?  @db.VarChar(500)
   createdAt      DateTime @default(now()) @map("created_at")
   updatedAt      DateTime @updatedAt @map("updated_at")
 
+  symptomRecords  SymptomRecord[]
+  reminders       Reminder[]
+  articleProgress ArticleProgress[]
+
   @@map("users")
+}
+
+model SymptomRecord {
+  id         Int      @id @default(autoincrement())
+  userId     Int      @map("user_id")
+  date       DateTime @map("record_date") @db.Date
+  answers    Json
+  pain       Decimal? @db.Decimal(4, 1)
+  fatigue    Decimal? @db.Decimal(4, 1)
+  nausea     Decimal? @db.Decimal(4, 1)
+  safetyFlag Boolean  @default(false) @map("safety_flag")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+  @@map("symptom_records")
+}
+
+model ReminderCategory {
+  id        Int      @id @default(autoincrement())
+  slug      String   @unique @db.VarChar(20)
+  label     String   @db.VarChar(30)
+  icon      String   @default("default") @db.VarChar(30)
+  tone      String   @default("blue") @db.VarChar(10)
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  reminders Reminder[]
+
+  @@map("reminder_categories")
+}
+
+model ArticleCategory {
+  id        Int      @id @default(autoincrement())
+  slug      String   @unique @db.VarChar(20)
+  label     String   @db.VarChar(30)
+  icon      String   @db.VarChar(30)
+  tone      String   @default("blue") @db.VarChar(10)
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  articles Article[]
+
+  @@map("article_categories")
+}
+
+model Reminder {
+  id          Int      @id @default(autoincrement())
+  userId      Int      @map("user_id")
+  categoryId  Int      @map("reminder_category_id")
+  title       String   @db.VarChar(60)
+  description String?  @db.VarChar(200)
+  date        DateTime @map("remind_date") @db.Date
+  time        String   @db.VarChar(5)
+  period      String   @db.VarChar(10)
+  isDone      Boolean  @default(false) @map("is_done")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user     User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category ReminderCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@index([userId, date])
+  @@map("reminders")
+}
+
+model Article {
+  id          Int      @id @default(autoincrement())
+  slug        String   @unique
+  title       String
+  excerpt     String
+  categoryId  Int      @map("article_category_id")
+  readMinutes Int      @map("read_minutes") @db.SmallInt
+  content     Json
+  keyPoints   Json     @map("key_points")
+  coverImage  String?  @map("cover_image")
+  isPublished Boolean  @default(true) @map("is_published")
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  category ArticleCategory   @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  progress ArticleProgress[]
+
+  @@index([categoryId])
+  @@map("articles")
+}
+
+model ArticleProgress {
+  id          Int       @id @default(autoincrement())
+  userId      Int       @map("user_id")
+  articleId   Int       @map("article_id")
+  progress    Int       @default(0) @db.SmallInt
+  completedAt DateTime? @map("completed_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, articleId])
+  @@map("article_progress")
 }

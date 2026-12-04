@@ -10,7 +10,8 @@ ENV NEXT_TELEMETRY_DISABLED=1
 # lockfile changes and can be reused by the dev and production stages.
 FROM base AS deps
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN --mount=type=cache,target=/root/.npm \
+    npm ci --no-audit --no-fund
 
 # Development stage used by docker-compose. The source is bind-mounted over
 # /app, but node_modules lives in a named volume seeded from this image.
@@ -31,8 +32,8 @@ EXPOSE 3000
 ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
 CMD ["npm", "run", "dev", "--", "--hostname", "0.0.0.0", "--port", "3000"]
 
-# Production build. The Laravel API is reached only from the Next.js server
-# (BFF) via INTERNAL_API_URL; no API URL is exposed to the client bundle.
+# Production build. All data access happens inside the Next.js server; no
+# external API URL is exposed to the client bundle.
 FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
