@@ -34,10 +34,10 @@ import { Label } from "@/shared/ui/label";
 import { Textarea } from "@/shared/ui/textarea";
 import { cn } from "@/shared/lib/utils";
 import { formatJalaliLong } from "@/shared/lib/date";
+import { CATEGORY_TONE_STYLES } from "@/shared/constants/category-tones";
 import type {
   Category,
   CategoryId,
-  CategoryTone,
   Reminder,
 } from "@/features/reminders/data/reminders";
 import {
@@ -45,19 +45,12 @@ import {
   type ReminderFormValues,
 } from "@/features/reminders/schemas/reminder.schema";
 import {
-  formatTimeFa,
   formatTimeValue,
   parseTimeValue,
   periodFromHour,
-} from "@/features/reminders/lib/time";
+} from "@/shared/lib/time";
 
 const DESKTOP_MEDIA_QUERY = "(min-width: 40rem)";
-
-const categoryToneClasses: Record<CategoryTone, string> = {
-  blue: "bg-primary-100 text-primary-600",
-  green: "bg-success-soft text-success",
-  orange: "bg-warning-soft text-warning",
-};
 
 export type ReminderFormPayload = {
   title: string;
@@ -95,7 +88,10 @@ function useIsDesktop() {
   );
 }
 
-function getDefaultValues(reminder?: Reminder | null): ReminderFormValues {
+function getDefaultValues(
+  reminder: Reminder | null | undefined,
+  defaultCategory: string,
+): ReminderFormValues {
   if (reminder) {
     const { hour, minute } = parseTimeValue(reminder.time);
 
@@ -111,7 +107,7 @@ function getDefaultValues(reminder?: Reminder | null): ReminderFormValues {
   return {
     title: "",
     description: "",
-    category: "pill",
+    category: defaultCategory,
     hour: "8",
     minute: "0",
   };
@@ -128,12 +124,14 @@ function clampTimeInput(value: string, max: number) {
 
 function ReminderFormBody({
   categories,
+  defaultCategory,
   reminder,
   isEditing,
   onSubmit,
   onCancel,
 }: {
   categories: Category[];
+  defaultCategory: string;
   reminder?: Reminder | null;
   isEditing: boolean;
   onSubmit: (payload: ReminderFormPayload) => void;
@@ -141,7 +139,7 @@ function ReminderFormBody({
 }) {
   const form = useForm<ReminderFormValues>({
     resolver: zodResolver(reminderFormSchema),
-    defaultValues: getDefaultValues(reminder),
+    defaultValues: getDefaultValues(reminder, defaultCategory),
   });
 
   const hourValue = useWatch({ control: form.control, name: "hour" });
@@ -241,7 +239,7 @@ function ReminderFormBody({
                           "flex size-9 items-center justify-center rounded-full",
                           selected
                             ? "bg-white/20"
-                            : categoryToneClasses[category.tone],
+                            : CATEGORY_TONE_STYLES[category.tone].formIcon,
                         )}
                       >
                         <HugeiconsIcon
@@ -367,7 +365,7 @@ function ReminderFormBody({
                   className="size-3.5"
                   strokeWidth={1.9}
                 />
-                {formatTimeFa(previewTime)} {period}
+                {previewTime} {period}
               </span>
             ) : null}
           </div>
@@ -411,7 +409,7 @@ function ReminderFormBody({
             type="button"
             variant="secondary"
             size="full"
-            className="h-20 flex-1 text-sm py-2"
+            className="h-20 flex-1 py-2 text-sm"
             onClick={onCancel}
           >
             انصراف
@@ -420,7 +418,7 @@ function ReminderFormBody({
             type="submit"
             variant="primary"
             size="full"
-            className="h-15 flex-1 text-sm py-2"
+            className="h-15 flex-1 py-2 text-sm"
             disabled={form.formState.isSubmitting}
           >
             <HugeiconsIcon
@@ -458,6 +456,7 @@ export function ReminderForm({
   const body = (
     <ReminderFormBody
       categories={categories}
+      defaultCategory={categories[0]?.id ?? ""}
       reminder={reminder}
       isEditing={isEditing}
       onSubmit={onSubmit}

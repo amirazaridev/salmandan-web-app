@@ -1,15 +1,5 @@
 import { z } from "zod";
 
-import {
-  CATEGORY_IDS,
-  type CategoryId,
-} from "@/features/reminders/data/reminders";
-
-const categoryIds = CATEGORY_IDS as unknown as [
-  CategoryId,
-  ...CategoryId[],
-];
-
 export const reminderFormSchema = z.object({
   title: z
     .string()
@@ -21,9 +11,11 @@ export const reminderFormSchema = z.object({
     .trim()
     .max(200, "توضیحات حداکثر ۲۰۰ نویسه باشد.")
     .optional(),
-  category: z.enum(categoryIds, {
-    message: "دسته‌بندی برنامه را انتخاب کنید.",
-  }),
+  category: z
+    .string()
+    .trim()
+    .min(1, "دسته‌بندی برنامه را انتخاب کنید.")
+    .max(20, "دسته‌بندی برنامه معتبر نیست."),
   hour: z
     .string()
     .trim()

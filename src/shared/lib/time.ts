@@ -1,6 +1,5 @@
 import type { Period } from "@/features/reminders/data/reminders";
-
-const PERSIAN_DIGITS = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
+import { toAsciiDigits } from "@/shared/lib/utils";
 
 /** Formats hour/minute as a `HH:MM` string used by the reminders data model. */
 export function formatTimeValue(hour: number, minute: number): string {
@@ -19,14 +18,25 @@ export function parseTimeValue(time: string): { hour: number; minute: number } {
   };
 }
 
-/** Whether an `HH:MM` clock value is strictly earlier than another one. */
+/** Normalizes user input (Persian digits, single-digit hour) to `HH:MM`. */
+export function normalizeTime(raw: string): string | null {
+  const match = /^(\d{1,2}):(\d{2})$/.exec(toAsciiDigits(raw.trim()));
+  if (!match) return null;
+
+  const hour = Number(match[1]);
+  const minute = Number(match[2]);
+
+  if (hour > 23 || minute > 59) return null;
+
+  return formatTimeValue(hour, minute);
+}
+
 export function hasTimePassed(time: string, now: string): boolean {
   const { hour, minute } = parseTimeValue(time);
   const { hour: nowHour, minute: nowMinute } = parseTimeValue(now);
   return hour * 60 + minute < nowHour * 60 + nowMinute;
 }
 
-/** Derives the Persian day period from a 24-hour clock value. */
 export function periodFromHour(hour: number): Period {
   if (hour >= 5 && hour < 12) return "صبح";
   if (hour >= 12 && hour < 17) return "ظهر";
@@ -34,12 +44,6 @@ export function periodFromHour(hour: number): Period {
   return "شب";
 }
 
-/** Converts Latin digits to Persian digits for display. */
-export function toPersianDigits(value: string | number): string {
-  return String(value).replace(/\d/g, (digit) => PERSIAN_DIGITS[Number(digit)] ?? digit);
-}
-
-/** Formats a `HH:MM` time for display, e.g. «۰۸:۳۰». */
-export function formatTimeFa(time: string): string {
-  return toPersianDigits(time);
+export function periodFromTime(time: string): Period {
+  return periodFromHour(parseTimeValue(time).hour);
 }

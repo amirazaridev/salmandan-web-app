@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  useTransition,
+} from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Add01Icon, CalendarCheckIcon } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
@@ -14,11 +20,10 @@ import {
 } from "@/shared/lib/date";
 import {
   buildCategories,
-  type ApiCategory,
-  type CategoryId,
   type Reminder,
 } from "@/features/reminders/data/reminders";
-import { formatTimeValue } from "@/features/reminders/lib/time";
+import type { CategorySummary } from "@/shared/types/category";
+import { formatTimeValue } from "@/shared/lib/time";
 import {
   CategoryFilters,
   type FilterValue,
@@ -37,13 +42,12 @@ import {
   updateReminderAction,
 } from "@/features/reminders/actions/reminders";
 
-// Selectable window of the date carousel: 30 days back, 60 days ahead.
 const PAST_DAYS = 30;
 const FUTURE_DAYS = 60;
 
 type RemindersPlannerProps = {
   todayKey: string;
-  apiCategories: ApiCategory[];
+  apiCategories: CategorySummary[];
   initialItems: Reminder[];
 };
 
@@ -72,13 +76,11 @@ export function RemindersPlanner({
   const [drawer, setDrawer] = useState<DrawerState | null>(null);
   const [isPending, startTransition] = useTransition();
 
-  // Labels/tones come from the API; icons are a client-only concern.
   const categories = useMemo(
     () => buildCategories(apiCategories),
     [apiCategories],
   );
 
-  // Roll the carousel over to the new day when midnight passes in Tehran.
   useEffect(() => {
     const timer = window.setInterval(() => {
       const key = dayKeyInTehran();
@@ -123,11 +125,12 @@ export function RemindersPlanner({
 
   const counts: Record<FilterValue, number> = {
     all: dayReminders.length,
-    pill: dayReminders.filter((item) => item.category === "pill").length,
-    activity: dayReminders.filter((item) => item.category === "activity")
-      .length,
-    nutrition: dayReminders.filter((item) => item.category === "nutrition")
-      .length,
+    ...Object.fromEntries(
+      categories.map((category) => [
+        category.id,
+        dayReminders.filter((item) => item.category === category.id).length,
+      ]),
+    ),
   };
 
   const visibleReminders =
@@ -144,7 +147,6 @@ export function RemindersPlanner({
     const dayKey = selectedDayKey;
     const nextDone = !reminder.done;
 
-    // Optimistic update; rolled back if the API rejects the change.
     setItemsByDay((previous) => ({
       ...previous,
       [dayKey]: (previous[dayKey] ?? []).map((entry) =>
@@ -281,7 +283,10 @@ export function RemindersPlanner({
     activeCategory === "all"
       ? "با دکمه افزودن برنامه، اولین برنامه این روز را ثبت کنید."
       : "دسته دیگری را انتخاب کنید یا یک برنامه جدید اضافه کنید.";
-  const emptyAction = activeCategory === "all" ? openCreateDrawer : () => setActiveCategory("all");
+  const emptyAction =
+    activeCategory === "all"
+      ? openCreateDrawer
+      : () => setActiveCategory("all");
   const emptyActionLabel =
     activeCategory === "all" ? "افزودن برنامه" : "نمایش همه برنامه‌ها";
 
@@ -294,7 +299,7 @@ export function RemindersPlanner({
               type="button"
               variant="primary"
               size="lg"
-              className=" p-3"
+              className="p-3"
               onClick={openCreateDrawer}
             >
               <HugeiconsIcon
@@ -367,7 +372,7 @@ export function RemindersPlanner({
           <div className="flex flex-col gap-3 lg:col-span-12">
             {visibleReminders.map((reminder) => {
               const category = categories.find(
-                (item) => item.id === (reminder.category as CategoryId),
+                (item) => item.id === reminder.category,
               );
 
               if (!category) return null;

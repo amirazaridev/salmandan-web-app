@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 
 import { RemindersPlanner } from "@/features/reminders/components/reminders-planner";
-import { dayKeyInTehran } from "@/shared/lib/date";
-import { ApiError, getToken } from "@/server/http/api-server";
 import {
-  getReminderCategories,
-  getReminderDay,
-} from "@/features/reminders/lib/api";
+  loadReminderCategories,
+  loadReminderDay,
+} from "@/features/reminders/lib/load-reminders";
+import { dayKeyInTehran } from "@/shared/lib/date";
 
 export const metadata: Metadata = {
   title: "برنامه من",
@@ -15,25 +13,12 @@ export const metadata: Metadata = {
 };
 
 export default async function RemindersPage() {
-  if (!(await getToken())) {
-    redirect("/login");
-  }
-
   const todayKey = dayKeyInTehran();
 
-  let categories;
-  let day;
-  try {
-    [categories, day] = await Promise.all([
-      getReminderCategories(),
-      getReminderDay(todayKey),
-    ]);
-  } catch (error) {
-    if (error instanceof ApiError && error.status === 401) {
-      redirect("/api/auth/clear-session");
-    }
-    throw error;
-  }
+  const [categories, day] = await Promise.all([
+    loadReminderCategories(),
+    loadReminderDay(todayKey),
+  ]);
 
   return (
     <RemindersPlanner
