@@ -2,7 +2,7 @@
 
 import type { SignupValues } from "@/features/auth/schemas/signup.schema";
 import {
-  cancerTypeOptionsByGender,
+  cancerOptionsForGender,
   genderOptions,
   treatmentStageOptions,
 } from "@/shared/constants/profile-options";
@@ -37,9 +37,7 @@ type Props = {
 
 function SignupDetailsStep({ control, setValue, clearErrors }: Props) {
   const gender = useWatch({ control: control, name: "gender" });
-  const cancerOptions = gender
-    ? (cancerTypeOptionsByGender[gender as "male" | "female"] ?? [])
-    : [];
+  const cancerOptions = gender ? cancerOptionsForGender(gender) : [];
 
   const handleGenderChange = useCallback(
     (value: string, onChange: (value: string) => void) => {

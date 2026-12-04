@@ -1,23 +1,42 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { UserEditIcon } from "@hugeicons/core-free-icons";
+import type { Control } from "react-hook-form";
 
-import { personalInfoFields } from "@/features/profile/constants";
+import { PersonalInfoFields } from "@/features/profile/components/personal-info-fields";
 import { ProfileInfoRow } from "@/features/profile/components/profile-info-row";
+import { displayAge, labelFor } from "@/features/profile/lib/profile-values";
+import type { ProfileValues } from "@/features/profile/schemas/profile.schema";
+import { genderOptions } from "@/shared/constants/profile-options";
 import { GlassCard } from "@/shared/ui/glass-card";
 
 type PersonalInfoCardProps = {
-  values: Record<string, string>;
+  control: Control<ProfileValues>;
+  values: ProfileValues;
+  nationalCode: string;
   editing: boolean;
-  onChange: (key: string, value: string) => void;
   onRequestEdit: () => void;
+  onGenderChange?: (value: string) => void;
 };
 
 export function PersonalInfoCard({
+  control,
   values,
+  nationalCode,
   editing,
-  onChange,
   onRequestEdit,
+  onGenderChange,
 }: PersonalInfoCardProps) {
+  const rows = [
+    { label: "نام و نام خانوادگی", value: values.fullName },
+    {
+      label: "سن",
+      value: values.age === "" ? "سن ثبت نشده" : displayAge(Number(values.age)),
+    },
+    { label: "جنسیت", value: labelFor(genderOptions, values.gender || null) },
+    { label: "شماره تماس", value: values.phone },
+    { label: "نشانی", value: values.address },
+  ];
+
   return (
     <section aria-labelledby="personal-info-title" className="space-y-3">
       <div className="from-primary-100/90 to-primary-100/40 rounded-pill flex items-center justify-between gap-3 border border-white/70 bg-linear-to-l px-5 py-3 shadow-xs">
@@ -37,16 +56,23 @@ export function PersonalInfoCard({
       </div>
 
       <GlassCard glass="soft" className="divide-primary-100/80 divide-y">
-        {personalInfoFields.map((field) => (
-          <ProfileInfoRow
-            key={field.key}
-            field={field}
-            value={values[field.key]}
-            editing={editing}
-            onChange={(value) => onChange(field.key, value)}
-            onRequestEdit={onRequestEdit}
+        {editing ? (
+          <PersonalInfoFields
+            control={control}
+            onGenderChange={onGenderChange}
           />
-        ))}
+        ) : (
+          rows.map((row) => (
+            <ProfileInfoRow
+              key={row.label}
+              label={row.label}
+              value={row.value}
+              onEdit={onRequestEdit}
+            />
+          ))
+        )}
+
+        <ProfileInfoRow label="کد ملی" value={nationalCode} />
       </GlassCard>
     </section>
   );

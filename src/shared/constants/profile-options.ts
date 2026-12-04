@@ -1,60 +1,36 @@
-/** Demographic and treatment options shared by the signup flow and the profile page. */
-export type SelectOption = {
-  value: string;
-  label: string;
-};
+import type { SelectOption } from "@/shared/lib/select-options";
 
-export const genderOptions: SelectOption[] = [
+export type { SelectOption };
+
+export type Gender = "female" | "male";
+
+export const genderOptions: readonly SelectOption[] = [
   { value: "female", label: "زن" },
   { value: "male", label: "مرد" },
 ];
 
-const breastCancerOption: SelectOption = {
-  value: "breast",
-  label: "سرطان پستان",
-};
+type CancerTypeOption = SelectOption & { genders: readonly Gender[] };
 
-const prostateCancerOption: SelectOption = {
-  value: "prostate",
-  label: "سرطان پروستات",
-};
-
-export const urinaryCancerOption: SelectOption = {
-  value: "urinary",
-  label: "سرطان مثانه / دستگاه ادراری-تناسلی",
-};
-
-export const cancerTypeOptions: SelectOption[] = [
-  breastCancerOption,
-  prostateCancerOption,
-  urinaryCancerOption,
+const cancerTypes: readonly CancerTypeOption[] = [
+  { value: "breast", label: "سرطان پستان", genders: ["female"] },
+  { value: "prostate", label: "سرطان پروستات", genders: ["male"] },
+  {
+    value: "urinary",
+    label: "سرطان مثانه / دستگاه ادراری-تناسلی",
+    genders: ["female", "male"],
+  },
 ];
 
-export const cancerTypeOptionsByGender: Record<
-  "female" | "male",
-  SelectOption[]
-> = {
-  female: [breastCancerOption, urinaryCancerOption],
-  male: [prostateCancerOption, urinaryCancerOption],
-};
+export const cancerTypeOptions: readonly SelectOption[] = cancerTypes;
 
-export const treatmentStageOptions: SelectOption[] = [
+export function cancerOptionsForGender(
+  gender?: string | null,
+): readonly SelectOption[] {
+  if (gender !== "female" && gender !== "male") return cancerTypes;
+  return cancerTypes.filter((option) => option.genders.includes(gender));
+}
+
+export const treatmentStageOptions: readonly SelectOption[] = [
   { value: "active", label: "در حال دریافت درمان فعال" },
   { value: "post", label: "دوره مراقبت‌های پس از درمان" },
 ];
-
-export const GENDER_LABELS: Record<string, string> = {
-  female: "زن",
-  male: "مرد",
-};
-
-export const CANCER_TYPE_LABELS: Record<string, string> = {
-  breast: "سرطان پستان (ویژه زنان)",
-  prostate: "سرطان پروستات (ویژه مردان)",
-  urinary: "سرطان مثانه / دستگاه ادراری-تناسلی (مشترک)",
-};
-
-export const TREATMENT_STAGE_LABELS: Record<string, string> = {
-  active: "در حال دریافت درمان فعال",
-  post: "دوره مراقبت‌های پس از درمان",
-};
