@@ -1,14 +1,13 @@
 import Image from "next/image";
 
 import Logo from "@/shared/ui/logo";
-import { redirectIfAuthenticated } from "@/server/http/api-server";
+import { redirectIfAuthenticated } from "@/server/auth/session-cookie";
 
 export default async function AuthLayout({ children }: LayoutProps<"/">) {
   await redirectIfAuthenticated();
 
   return (
     <div className="relative flex min-h-dvh flex-col items-center justify-center px-4 pt-5 pb-20 md:py-4">
-
       {/* Background */}
       <Image
         src="/images/auth-background.png"

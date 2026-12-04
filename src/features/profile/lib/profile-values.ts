@@ -6,15 +6,18 @@ import {
 } from "@/shared/constants/profile-options";
 import type { SelectOption } from "@/shared/lib/select-options";
 import { labelForValue, resolveOptionValue } from "@/shared/lib/select-options";
-import type { ApiUser } from "@/shared/types/api-user";
+import type { SessionUser } from "@/shared/types/session-user";
 
-export type { ApiUser };
+export type { SessionUser };
 
-export function toProfileValues(user: ApiUser): ProfileValues {
+export function toProfileValues(user: SessionUser): ProfileValues {
   return {
     fullName: user.name,
     age: user.age === null ? "" : String(user.age),
-    gender: resolveOptionValue(genderOptions, user.gender),
+    gender: resolveOptionValue(
+      genderOptions,
+      user.gender,
+    ) as ProfileValues["gender"],
     cancerType: resolveOptionValue(cancerTypeOptions, user.cancerType),
     treatmentStage: resolveOptionValue(treatmentStageOptions, user.stage),
     phone: user.phone ?? "",

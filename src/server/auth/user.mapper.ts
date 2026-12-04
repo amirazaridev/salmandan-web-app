@@ -7,9 +7,9 @@ import {
   treatmentStageOptions,
 } from "@/shared/constants/profile-options";
 import { labelForValue } from "@/shared/lib/select-options";
-import type { ApiUser } from "@/shared/types/api-user";
+import type { SessionUser } from "@/shared/types/session-user";
 
-export function toApiUser(user: User): ApiUser {
+export function toSessionUser(user: User): SessionUser {
   return {
     id: user.id,
     nationalCode: user.nationalCode,

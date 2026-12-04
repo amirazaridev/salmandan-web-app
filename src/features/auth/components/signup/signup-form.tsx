@@ -41,7 +41,7 @@ function SignupForm() {
       password: "",
       passwordConfirmation: "",
       age: "",
-      gender: "",
+      gender: "" as SignupValues["gender"],
       cancerType: "",
       treatmentStage: "",
     },

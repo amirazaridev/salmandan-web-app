@@ -1,5 +1,4 @@
-
-export type ApiUser = {
+export type SessionUser = {
   id: number;
   nationalCode: string;
   name: string;

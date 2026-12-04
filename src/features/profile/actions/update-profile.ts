@@ -8,15 +8,13 @@ import {
   type ProfileValues,
 } from "@/features/profile/schemas/profile.schema";
 import { getCurrentUser } from "@/server/auth/session";
-import { clearTokenCookie } from "@/server/http/api-server";
+import { clearTokenCookie } from "@/server/auth/session-cookie";
+import { logError } from "@/server/lib/logger";
 import { updateUserProfile } from "@/server/repositories/user.repository";
+import type { ActionResult } from "@/shared/types/action-result";
 import { toZodFieldErrors } from "@/shared/lib/form-errors";
 
-export type UpdateProfileResult = {
-  ok: boolean;
-  message?: string;
-  errors?: Partial<Record<keyof ProfileValues, string>>;
-};
+export type UpdateProfileResult = ActionResult<null>;
 
 export async function updateProfileAction(
   values: ProfileValues,
@@ -48,10 +46,11 @@ export async function updateProfileAction(
       phone: data.phone || null,
       address: data.address || null,
     });
-  } catch {
+  } catch (error) {
+    logError("profile.update", error, { userId: currentUser.id });
     return { ok: false, message: "ذخیره پروفایل با خطا مواجه شد." };
   }
 
   revalidatePath("/dashboard/profile");
-  return { ok: true, message: "پروفایل با موفقیت بهروز شد." };
+  return { ok: true, data: null, message: "پروفایل با موفقیت به‌روز شد." };
 }
