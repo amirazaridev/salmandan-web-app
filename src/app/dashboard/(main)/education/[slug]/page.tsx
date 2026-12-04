@@ -1,54 +1,62 @@
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 
 import { ArticleDetail } from "@/features/education/components/article-detail";
-import { toEducationArticle, type ApiArticle } from "@/features/education/lib/api";
-import { ApiError, apiFetch, getToken } from "@/server/http/api-server";
+import {
+  articleCategoryPresentation,
+  fallbackArticleCategory,
+} from "@/features/education/constants";
+import {
+  loadArticle,
+  loadArticleCategories,
+  loadArticleForMetadata,
+  loadArticleSlugs,
+} from "@/features/education/lib/load-education";
 
 type ArticlePageProps = {
   params: Promise<{ slug: string }>;
 };
 
+export async function generateStaticParams(): Promise<{ slug: string }[]> {
+  const slugs = await loadArticleSlugs();
+
+  return slugs.map((slug) => ({ slug }));
+}
+
 export async function generateMetadata({
   params,
 }: ArticlePageProps): Promise<Metadata> {
   const { slug } = await params;
+  const article = await loadArticleForMetadata(slug);
 
-  try {
-    const article = (await apiFetch<ApiArticle>(`/articles/${encodeURIComponent(slug)}`)).data;
-    return {
-      title: article.title,
-      description: article.excerpt,
-    };
-  } catch {
-    return { title: "مقاله یافت نشد" };
-  }
+  if (!article) return { title: "مقاله یافت نشد" };
+
+  return {
+    title: article.title,
+    description: article.excerpt,
+  };
 }
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params;
+  const [article, categories] = await Promise.all([
+    loadArticle(slug),
+    loadArticleCategories(),
+  ]);
 
-  if (!(await getToken())) {
-    redirect("/login");
-  }
+  if (!article) notFound();
 
-  let article: ApiArticle;
-  try {
-    article = (await apiFetch<ApiArticle>(`/articles/${encodeURIComponent(slug)}`)).data;
-  } catch (error) {
-    if (error instanceof ApiError && error.status === 401) {
-      redirect("/login");
-    }
-    if (error instanceof ApiError && error.status === 404) {
-      notFound();
-    }
-    throw error;
-  }
+  const category = categories.find((item) => item.id === article.category);
 
   return (
     <ArticleDetail
       key={article.progress}
-      article={toEducationArticle(article)}
+      article={article}
+      category={
+        category
+          ? articleCategoryPresentation(category)
+          : fallbackArticleCategory
+      }
     />
   );
 }

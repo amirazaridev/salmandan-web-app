@@ -5,15 +5,14 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "@/shared/lib/utils";
 import {
   allCategoryPresentation,
-  categoryPresentation,
-  type EducationCategoryId,
-} from "@/features/education/data/education-data";
-import type { ApiCategory } from "@/features/education/lib/api";
+  articleCategoryPresentation,
+} from "@/features/education/constants";
+import type { CategorySummary } from "@/shared/types/category";
 
 type CategoryFilterProps = {
-  categories: ApiCategory[];
-  value: EducationCategoryId;
-  onChange: (value: EducationCategoryId) => void;
+  categories: CategorySummary[];
+  value: string;
+  onChange: (value: string) => void;
 };
 
 export function CategoryFilter({
@@ -23,11 +22,7 @@ export function CategoryFilter({
 }: CategoryFilterProps) {
   const items = [
     allCategoryPresentation,
-    ...categories.map((category) => ({
-      id: category.id as EducationCategoryId,
-      label: category.label,
-      icon: categoryPresentation(category.id)?.icon ?? allCategoryPresentation.icon,
-    })),
+    ...categories.map(articleCategoryPresentation),
   ];
 
   return (

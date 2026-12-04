@@ -1,7 +1,7 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { LightbulbIcon } from "@hugeicons/core-free-icons";
 
-import { studyTip } from "@/features/education/data/education-data";
+import { studyTip } from "@/features/education/constants";
 
 export function StudyTip() {
   return (
