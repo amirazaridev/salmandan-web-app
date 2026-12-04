@@ -1,0 +1,34 @@
+import type { ProfileValues } from "@/features/profile/schemas/profile.schema";
+import {
+  cancerTypeOptions,
+  genderOptions,
+  treatmentStageOptions,
+} from "@/shared/constants/profile-options";
+import type { SelectOption } from "@/shared/lib/select-options";
+import { labelForValue, resolveOptionValue } from "@/shared/lib/select-options";
+import type { ApiUser } from "@/shared/types/api-user";
+
+export type { ApiUser };
+
+export function toProfileValues(user: ApiUser): ProfileValues {
+  return {
+    fullName: user.name,
+    age: user.age === null ? "" : String(user.age),
+    gender: resolveOptionValue(genderOptions, user.gender),
+    cancerType: resolveOptionValue(cancerTypeOptions, user.cancerType),
+    treatmentStage: resolveOptionValue(treatmentStageOptions, user.stage),
+    phone: user.phone ?? "",
+    address: user.address ?? "",
+  };
+}
+
+export function displayAge(age: number | null): string {
+  return age === null ? "سن ثبت نشده" : `${age} سال`;
+}
+
+export function labelFor(
+  options: readonly SelectOption[],
+  value: string | null,
+): string {
+  return labelForValue(options, value) ?? "ثبت نشده";
+}

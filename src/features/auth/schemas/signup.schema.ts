@@ -1,6 +1,19 @@
 import { z } from "zod";
 
 import { nationalCodeSchema } from "@/features/auth/schemas/national-code";
+import {
+  cancerTypeOptions,
+  genderOptions,
+  treatmentStageOptions,
+} from "@/shared/constants/profile-options";
+import { isOptionValue } from "@/shared/lib/select-options";
+
+function requiredOption(
+  options: readonly { value: string }[],
+  message: string,
+) {
+  return z.string().refine((value) => isOptionValue(options, value), message);
+}
 
 export const stepOneSchema = z.object({
   nationalCode: nationalCodeSchema,
@@ -26,9 +39,12 @@ export const stepThreeSchema = z.object({
       (value) => Number(value) >= 1 && Number(value) <= 120,
       "سن باید بین ۱ تا ۱۲۰ باشد.",
     ),
-  gender: z.string().min(1, "جنسیت را انتخاب کنید."),
-  cancerType: z.string().min(1, "نوع سرطان را انتخاب کنید."),
-  treatmentStage: z.string().min(1, "مرحله درمان را انتخاب کنید."),
+  gender: requiredOption(genderOptions, "جنسیت را انتخاب کنید."),
+  cancerType: requiredOption(cancerTypeOptions, "نوع سرطان را انتخاب کنید."),
+  treatmentStage: requiredOption(
+    treatmentStageOptions,
+    "مرحله درمان را انتخاب کنید.",
+  ),
 });
 
 export const signupSchema = stepOneSchema

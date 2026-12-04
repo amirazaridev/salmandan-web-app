@@ -1,23 +1,41 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { StethoscopeIcon } from "@hugeicons/core-free-icons";
+import type { Control } from "react-hook-form";
 
-import { medicalInfoFields } from "@/features/profile/constants";
+import { MedicalInfoFields } from "@/features/profile/components/medical-info-fields";
 import { ProfileInfoRow } from "@/features/profile/components/profile-info-row";
+import { labelFor } from "@/features/profile/lib/profile-values";
+import type { ProfileValues } from "@/features/profile/schemas/profile.schema";
+import {
+  cancerTypeOptions,
+  treatmentStageOptions,
+} from "@/shared/constants/profile-options";
 import { GlassCard } from "@/shared/ui/glass-card";
 
 type MedicalInfoCardProps = {
-  values: Record<string, string>;
+  control: Control<ProfileValues>;
+  values: ProfileValues;
   editing: boolean;
-  onChange: (key: string, value: string) => void;
   onRequestEdit: () => void;
 };
 
 export function MedicalInfoCard({
+  control,
   values,
   editing,
-  onChange,
   onRequestEdit,
 }: MedicalInfoCardProps) {
+  const rows = [
+    {
+      label: "نوع سرطان",
+      value: labelFor(cancerTypeOptions, values.cancerType || null),
+    },
+    {
+      label: "مرحله درمان",
+      value: labelFor(treatmentStageOptions, values.treatmentStage || null),
+    },
+  ];
+
   return (
     <section aria-labelledby="medical-info-title" className="space-y-3">
       <div className="from-primary-100/90 to-primary-100/40 rounded-pill flex items-center justify-between gap-3 border border-white/70 bg-linear-to-l px-5 py-3 shadow-xs">
@@ -37,16 +55,18 @@ export function MedicalInfoCard({
       </div>
 
       <GlassCard glass="soft" className="divide-primary-100/80 divide-y">
-        {medicalInfoFields.map((field) => (
-          <ProfileInfoRow
-            key={field.key}
-            field={field}
-            value={values[field.key]}
-            editing={editing}
-            onChange={(value) => onChange(field.key, value)}
-            onRequestEdit={onRequestEdit}
-          />
-        ))}
+        {editing ? (
+          <MedicalInfoFields control={control} />
+        ) : (
+          rows.map((row) => (
+            <ProfileInfoRow
+              key={row.label}
+              label={row.label}
+              value={row.value}
+              onEdit={onRequestEdit}
+            />
+          ))
+        )}
       </GlassCard>
     </section>
   );

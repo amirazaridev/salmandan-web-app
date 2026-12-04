@@ -3,7 +3,10 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
-import { profileSchema } from "@/features/profile/schemas/profile.schema";
+import {
+  profileSchema,
+  type ProfileValues,
+} from "@/features/profile/schemas/profile.schema";
 import { getCurrentUser } from "@/server/auth/session";
 import { clearTokenCookie } from "@/server/http/api-server";
 import { updateUserProfile } from "@/server/repositories/user.repository";
@@ -12,11 +15,11 @@ import { toZodFieldErrors } from "@/shared/lib/form-errors";
 export type UpdateProfileResult = {
   ok: boolean;
   message?: string;
-  errors?: Record<string, string>;
+  errors?: Partial<Record<keyof ProfileValues, string>>;
 };
 
 export async function updateProfileAction(
-  values: Record<string, string>,
+  values: ProfileValues,
 ): Promise<UpdateProfileResult> {
   const parsed = profileSchema.safeParse(values);
   if (!parsed.success) {
