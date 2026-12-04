@@ -1,15 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Logout01Icon, PhoneCallIcon } from "@hugeicons/core-free-icons";
+import { PhoneCallIcon } from "@hugeicons/core-free-icons";
 
 import { cn, isNavItemActive } from "@/shared/lib/utils";
 import { HOME_HREF, navItems } from "@/shared/constants/nav-items";
+import { LogoutButton } from "@/features/auth/components/logout-button";
 import Logo from "../ui/logo";
-import { Button } from "../ui/button";
-import { logoutAction } from "@/features/auth/actions/logout";
 
 const sidebarNavItems = [
   ...navItems.filter((item) => item.href === HOME_HREF),
@@ -18,13 +17,6 @@ const sidebarNavItems = [
 
 export function DashboardSidebar() {
   const pathname = usePathname();
-  const router = useRouter();
-
-  const handleLogout = async () => {
-    await logoutAction();
-    router.replace("/login");
-    router.refresh();
-  };
 
   return (
     <aside className="border-primary-100/70 sticky top-0 hidden h-dvh w-(--sidebar-width) shrink-0 flex-col border-l bg-white/65 px-3 py-5 backdrop-blur-xl md:flex">
@@ -84,19 +76,7 @@ export function DashboardSidebar() {
           </Link>
         </div>
 
-        <Button
-          variant="secondary"
-          size="md"
-          onClick={handleLogout}
-          className="border-primary-100/80 from-primary-50/60 text-primary-800 hover:from-primary-100/70 h-11 w-full gap-2 bg-linear-to-b to-white/50 hover:to-white/70"
-        >
-          <HugeiconsIcon
-            icon={Logout01Icon}
-            className="size-4.5"
-            strokeWidth={1.9}
-          />
-          <span>خروج از حساب</span>
-        </Button>
+        <LogoutButton variant="sidebar" />
       </div>
     </aside>
   );
