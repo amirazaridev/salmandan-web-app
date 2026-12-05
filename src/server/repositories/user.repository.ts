@@ -1,7 +1,7 @@
 import "server-only";
 
 import type { Prisma } from "@/generated/prisma/client";
-import { prisma } from "@/server/db";
+import { prisma } from "@/server/db/prisma";
 
 export function findUserByNationalCode(nationalCode: string) {
   return prisma.user.findUnique({ where: { nationalCode } });

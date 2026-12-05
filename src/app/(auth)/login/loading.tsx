@@ -1,4 +1,4 @@
-import { LoginSkeleton } from "@/shared/skeletons/auth-skeletons";
+import { LoginSkeleton } from "@/shared/components/skeletons/auth-skeletons";
 
 export default function Loading() {
   return <LoginSkeleton />;

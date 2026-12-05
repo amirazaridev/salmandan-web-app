@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 
 import { getRequiredUser } from "@/server/auth/session";
-import { updateArticleProgress } from "@/server/repositories/article.repository";
+import { updateArticleProgress } from "@/features/education/server/article.repository";
 import { EDUCATION_MESSAGES } from "@/shared/constants/messages";
 import type { ActionResult } from "@/shared/types/action-result";
 

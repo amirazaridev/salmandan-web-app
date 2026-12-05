@@ -1,13 +1,13 @@
 "use server";
 
-import type { AuthResult } from "@/features/auth/lib/auth-result";
+import type { AuthResult } from "@/features/auth/domain/auth-result";
 import {
   loginSchema,
   type LoginValues,
 } from "@/features/auth/schemas/login.schema";
 import { verifyPassword } from "@/server/auth/password";
 import { startSession } from "@/server/auth/session";
-import { logError, maskNationalCode } from "@/server/lib/logger";
+import { logError, maskNationalCode } from "@/server/logger";
 import { findUserByNationalCode } from "@/server/repositories/user.repository";
 import { AUTH_MESSAGES, COMMON_MESSAGES } from "@/shared/constants/messages";
 import { toZodFieldErrors } from "@/shared/lib/form-errors";

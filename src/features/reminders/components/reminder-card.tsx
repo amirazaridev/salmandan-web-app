@@ -8,16 +8,16 @@ import {
   Tick02Icon,
 } from "@hugeicons/core-free-icons";
 
-import { GlassCard } from "@/shared/ui/glass-card";
+import { GlassCard } from "@/shared/components/ui/glass-card";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/shared/ui/dropdown-menu";
+} from "@/shared/components/ui/dropdown-menu";
 import { cn } from "@/shared/lib/utils";
 import { CATEGORY_TONE_STYLES } from "@/shared/constants/category-tones";
-import type { Category, Reminder } from "@/features/reminders/data/reminders";
+import type { Category, Reminder } from "@/features/reminders/domain/reminders";
 
 type ReminderCardProps = {
   reminder: Reminder;

@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { AmbulanceIcon, PhoneCallIcon } from "@hugeicons/core-free-icons";
 
-import { Badge } from "@/shared/ui/badge";
-import { Button } from "@/shared/ui/button";
-import { GlassCard } from "@/shared/ui/glass-card";
+import { Badge } from "@/shared/components/ui/badge";
+import { Button } from "@/shared/components/ui/button";
+import { GlassCard } from "@/shared/components/ui/glass-card";
 import Image from "next/image";
-import { AspectRatio } from "@/shared/ui/aspect-ratio";
+import { AspectRatio } from "@/shared/components/ui/aspect-ratio";
 
 export const metadata: Metadata = {
   title: "تماس اضطراری",

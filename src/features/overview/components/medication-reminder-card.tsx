@@ -8,10 +8,10 @@ import {
   Tick02Icon,
 } from "@hugeicons/core-free-icons";
 
-import { AspectRatio } from "@/shared/ui/aspect-ratio";
-import { Button } from "@/shared/ui/button";
-import { GlassCard } from "@/shared/ui/glass-card";
-import type { TodayMedications } from "@/features/reminders/lib/types";
+import { AspectRatio } from "@/shared/components/ui/aspect-ratio";
+import { Button } from "@/shared/components/ui/button";
+import { GlassCard } from "@/shared/components/ui/glass-card";
+import type { TodayMedications } from "@/features/reminders/domain/types";
 
 type MedicationReminderCardProps = {
   today: TodayMedications | null;

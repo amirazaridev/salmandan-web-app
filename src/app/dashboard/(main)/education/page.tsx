@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { EducationBrowser } from "@/features/education/components/education-browser";
 import { StudyTip } from "@/features/education/components/study-tip";
-import { loadEducation } from "@/features/education/lib/load-education";
+import { loadEducation } from "@/features/education/domain/load-education";
 
 export const metadata: Metadata = {
   title: "آموزش‌ها",

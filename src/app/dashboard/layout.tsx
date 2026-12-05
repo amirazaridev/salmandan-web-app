@@ -1,10 +1,15 @@
-import { DashboardSidebar } from "@/shared/layout/dashboard-sidebar";
+import { getCurrentUser } from "@/server/auth/session";
+import { DashboardSidebar } from "@/shared/components/layout/dashboard-sidebar";
+import { redirect } from "next/navigation";
 
-export default function DashboardLayout({
+export default async function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const user = await getCurrentUser();
+  if (!user) return redirect("/login");
+
   return (
     <div className="relative flex min-h-dvh w-full overflow-x-clip">
       <DashboardSidebar />

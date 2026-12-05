@@ -11,13 +11,13 @@ import {
   Tick02Icon,
 } from "@hugeicons/core-free-icons";
 
-import { Badge } from "@/shared/ui/badge";
-import { Button } from "@/shared/ui/button";
-import { GlassCard } from "@/shared/ui/glass-card";
+import { Badge } from "@/shared/components/ui/badge";
+import { Button } from "@/shared/components/ui/button";
+import { GlassCard } from "@/shared/components/ui/glass-card";
 import { cn } from "@/shared/lib/utils";
 import { type ArticleCategoryPresentation } from "@/features/education/constants";
-import type { Article } from "@/features/education/lib/types";
-import { coverImageUrl } from "@/features/education/lib/cover-image";
+import type { Article } from "@/features/education/domain/types";
+import { coverImageUrl } from "@/features/education/domain/cover-image";
 import { updateProgressAction } from "@/features/education/actions/update-progress";
 import { toast } from "sonner";
 

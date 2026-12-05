@@ -2,7 +2,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { InformationCircleIcon, ShieldIcon } from "@hugeicons/core-free-icons";
 
 import { profileNotice } from "@/features/profile/constants";
-import { GlassCard } from "@/shared/ui/glass-card";
+import { GlassCard } from "@/shared/components/ui/glass-card";
 
 export function PrivacyNotice() {
   return (

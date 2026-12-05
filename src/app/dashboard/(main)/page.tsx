@@ -4,10 +4,10 @@ import { ArticleCard } from "@/features/overview/components/article-card";
 import { MedicationReminderCard } from "@/features/overview/components/medication-reminder-card";
 import { SymptomsTrendCard } from "@/features/overview/components/symptoms-trend-card";
 import { TodaySymptomsCard } from "@/features/overview/components/today-symptoms-card";
-import { loadEducation } from "@/features/education/lib/load-education";
-import { pickSuggestedArticle } from "@/features/overview/lib/suggested-article";
-import { loadTodayMedications } from "@/features/reminders/lib/load-reminders";
-import { loadSymptomsSummary } from "@/features/symptoms/lib/load-symptoms";
+import { loadEducation } from "@/features/education/domain/load-education";
+import { pickSuggestedArticle } from "@/features/overview/domain/suggested-article";
+import { loadTodayMedications } from "@/features/reminders/domain/load-reminders";
+import { loadSymptomsSummary } from "@/features/symptoms/domain/load-symptoms";
 import {
   dashboardHomeColumnClass,
   DASHBOARD_HOME_GRID_CLASS,

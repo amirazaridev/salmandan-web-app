@@ -2,11 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { FeatureCarousel } from "@/features/landing/components/feature-carousel";
-import { Button } from "@/shared/ui/button";
+import { Button } from "@/shared/components/ui/button";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
-import Logo from "@/shared/ui/logo";
-import Container from "@/shared/ui/container";
+import Logo from "@/shared/components/ui/logo";
+import Container from "@/shared/components/ui/container";
 import { redirectIfAuthenticated } from "@/server/auth/session";
 
 export default async function LandingPage() {

@@ -6,12 +6,15 @@ import {
   isAllowedAnswer,
   isKnownQuestionId,
   type Answers,
-} from "@/features/symptoms/data/catalog";
-import { hasSafetyFlag, symptomScores } from "@/features/symptoms/lib/scoring";
-import type { SymptomRecordDTO } from "@/features/symptoms/lib/types";
+} from "@/features/symptoms/domain/catalog";
+import {
+  hasSafetyFlag,
+  symptomScores,
+} from "@/features/symptoms/domain/scoring";
+import type { SymptomRecordDTO } from "@/features/symptoms/domain/types";
 import { getRequiredUser } from "@/server/auth/session";
-import { logError } from "@/server/lib/logger";
-import { upsertSymptom } from "@/server/repositories/symptom.repository";
+import { logError } from "@/server/logger";
+import { upsertSymptom } from "@/features/symptoms/server/symptom.repository";
 import { SYMPTOM_MESSAGES } from "@/shared/constants/messages";
 import { dayKeyInTehran } from "@/shared/lib/date";
 import type { ActionResult } from "@/shared/types/action-result";

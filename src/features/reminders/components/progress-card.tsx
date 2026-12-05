@@ -1,8 +1,8 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { CalendarCheckIcon } from "@hugeicons/core-free-icons";
 
-import { CircleProgress } from "@/shared/ui/circle-progress";
-import { GlassCard } from "@/shared/ui/glass-card";
+import { CircleProgress } from "@/shared/components/ui/circle-progress";
+import { GlassCard } from "@/shared/components/ui/glass-card";
 
 type ProgressCardProps = {
   done: number;

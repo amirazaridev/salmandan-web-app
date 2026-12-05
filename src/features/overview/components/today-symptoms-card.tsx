@@ -2,9 +2,9 @@ import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Edit02Icon } from "@hugeicons/core-free-icons";
 
-import { Button } from "@/shared/ui/button";
-import { CircleProgress } from "@/shared/ui/circle-progress";
-import { GlassCard } from "@/shared/ui/glass-card";
+import { Button } from "@/shared/components/ui/button";
+import { CircleProgress } from "@/shared/components/ui/circle-progress";
+import { GlassCard } from "@/shared/components/ui/glass-card";
 
 type TodaySymptomsCardProps = {
   recorded: boolean;

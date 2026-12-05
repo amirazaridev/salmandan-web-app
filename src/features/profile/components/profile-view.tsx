@@ -19,14 +19,14 @@ import {
   labelFor,
   toProfileValues,
   type SessionUser,
-} from "@/features/profile/lib/profile-values";
+} from "@/features/profile/domain/profile-values";
 import {
   profileSchema,
   type ProfileValues,
 } from "@/features/profile/schemas/profile.schema";
 import { genderOptions } from "@/shared/constants/profile-options";
-import { Button } from "@/shared/ui/button";
-import { Form } from "@/shared/ui/form";
+import { Button } from "@/shared/components/ui/button";
+import { Form } from "@/shared/components/ui/form";
 
 export function ProfileView({ user }: { user: SessionUser }) {
   const router = useRouter();

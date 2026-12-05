@@ -5,14 +5,14 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { cn } from "@/shared/lib/utils";
 
-import { Button } from "@/shared/ui/button";
+import { Button } from "@/shared/components/ui/button";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   useCarousel,
   type CarouselApi,
-} from "@/shared/ui/carousel";
+} from "@/shared/components/ui/carousel";
 import { formatJalaliLong, getJalaliDateParts } from "@/shared/lib/date";
 
 type ReminderDatePickerProps = {

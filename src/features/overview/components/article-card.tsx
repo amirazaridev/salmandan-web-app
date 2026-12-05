@@ -3,11 +3,11 @@ import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon, BookOpen01Icon } from "@hugeicons/core-free-icons";
 
-import { AspectRatio } from "@/shared/ui/aspect-ratio";
-import { Button } from "@/shared/ui/button";
-import { GlassCard } from "@/shared/ui/glass-card";
-import { coverImageUrl } from "@/features/education/lib/cover-image";
-import type { SuggestedArticle } from "@/features/overview/lib/suggested-article";
+import { AspectRatio } from "@/shared/components/ui/aspect-ratio";
+import { Button } from "@/shared/components/ui/button";
+import { GlassCard } from "@/shared/components/ui/glass-card";
+import { coverImageUrl } from "@/features/education/domain/cover-image";
+import type { SuggestedArticle } from "@/features/overview/domain/suggested-article";
 
 const fallbackImage = "/images/article-fallback-cover.png";
 

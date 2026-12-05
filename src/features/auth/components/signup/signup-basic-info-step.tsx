@@ -10,12 +10,12 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/shared/ui/form";
+} from "@/shared/components/ui/form";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "@/shared/ui/input-group";
+} from "@/shared/components/ui/input-group";
 import type { SignupValues } from "@/features/auth/schemas/signup.schema";
 import NationalCodeInput from "../shared/national-code-input";
 

@@ -4,10 +4,10 @@ import type { Control } from "react-hook-form";
 
 import { PersonalInfoFields } from "@/features/profile/components/personal-info-fields";
 import { ProfileInfoRow } from "@/features/profile/components/profile-info-row";
-import { displayAge, labelFor } from "@/features/profile/lib/profile-values";
+import { displayAge, labelFor } from "@/features/profile/domain/profile-values";
 import type { ProfileValues } from "@/features/profile/schemas/profile.schema";
 import { genderOptions } from "@/shared/constants/profile-options";
-import { GlassCard } from "@/shared/ui/glass-card";
+import { GlassCard } from "@/shared/components/ui/glass-card";
 
 type PersonalInfoCardProps = {
   control: Control<ProfileValues>;

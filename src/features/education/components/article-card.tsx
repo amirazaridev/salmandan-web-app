@@ -3,13 +3,13 @@ import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Clock01Icon, PlayIcon, Tick02Icon } from "@hugeicons/core-free-icons";
 
-import { Badge } from "@/shared/ui/badge";
-import { buttonVariants } from "@/shared/ui/button";
-import { GlassCard } from "@/shared/ui/glass-card";
+import { Badge } from "@/shared/components/ui/badge";
+import { buttonVariants } from "@/shared/components/ui/button";
+import { GlassCard } from "@/shared/components/ui/glass-card";
 import { cn } from "@/shared/lib/utils";
 import { type ArticleCategoryPresentation } from "@/features/education/constants";
-import type { ArticleSummary } from "@/features/education/lib/types";
-import { coverImageUrl } from "@/features/education/lib/cover-image";
+import type { ArticleSummary } from "@/features/education/domain/types";
+import { coverImageUrl } from "@/features/education/domain/cover-image";
 
 export function ArticleCard({
   article,

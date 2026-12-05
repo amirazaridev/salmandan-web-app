@@ -2,7 +2,7 @@ import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Alert01Icon } from "@hugeicons/core-free-icons";
 
-import { Button } from "@/shared/ui/button";
+import { Button } from "@/shared/components/ui/button";
 
 export function SafetyNotice() {
   return (

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { fonts } from "@/shared/constants/fonts";
 import "./globals.css";
 import { cn } from "@/shared/lib/utils";
-import { Toaster } from "@/shared/ui/sonner";
+import { Toaster } from "@/shared/components/ui/sonner";
 
 export const metadata: Metadata = {
   title: {

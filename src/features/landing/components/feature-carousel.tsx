@@ -9,7 +9,7 @@ import {
   CarouselContent,
   CarouselItem,
   type CarouselApi,
-} from "@/shared/ui/carousel";
+} from "@/shared/components/ui/carousel";
 import { Feature, FEATURES } from "../constants";
 
 function FeatureCard({

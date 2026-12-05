@@ -11,7 +11,7 @@ import {
   loadArticleCategories,
   loadArticleForMetadata,
   loadArticleSlugs,
-} from "@/features/education/lib/load-education";
+} from "@/features/education/domain/load-education";
 
 type ArticlePageProps = {
   params: Promise<{ slug: string }>;

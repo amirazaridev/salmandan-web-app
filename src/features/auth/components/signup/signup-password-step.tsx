@@ -5,8 +5,8 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/shared/ui/form";
-import { PasswordInput } from "@/shared/ui/password-input";
+} from "@/shared/components/ui/form";
+import { PasswordInput } from "@/shared/components/ui/password-input";
 import type { SignupValues } from "@/features/auth/schemas/signup.schema";
 import type { Control } from "react-hook-form";
 

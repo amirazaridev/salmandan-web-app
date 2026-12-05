@@ -1,17 +1,17 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { GlassWaterIcon } from "@hugeicons/core-free-icons";
 
-import { Badge } from "@/shared/ui/badge";
-import { Button } from "@/shared/ui/button";
-import { GlassCard } from "@/shared/ui/glass-card";
-import { Textarea } from "@/shared/ui/textarea";
+import { Badge } from "@/shared/components/ui/badge";
+import { Button } from "@/shared/components/ui/button";
+import { GlassCard } from "@/shared/components/ui/glass-card";
+import { Textarea } from "@/shared/components/ui/textarea";
 import { cn } from "@/shared/lib/utils";
 import type {
   AnswerValue,
   OptionTone,
   Question,
   QuestionOption,
-} from "@/features/symptoms/data/questions";
+} from "@/features/symptoms/domain/questions";
 
 const toneClasses: Record<OptionTone, string> = {
   green: "bg-green-100/85",

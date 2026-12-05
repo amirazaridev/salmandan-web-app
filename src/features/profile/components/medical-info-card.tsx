@@ -4,13 +4,13 @@ import type { Control } from "react-hook-form";
 
 import { MedicalInfoFields } from "@/features/profile/components/medical-info-fields";
 import { ProfileInfoRow } from "@/features/profile/components/profile-info-row";
-import { labelFor } from "@/features/profile/lib/profile-values";
+import { labelFor } from "@/features/profile/domain/profile-values";
 import type { ProfileValues } from "@/features/profile/schemas/profile.schema";
 import {
   cancerTypeOptions,
   treatmentStageOptions,
 } from "@/shared/constants/profile-options";
-import { GlassCard } from "@/shared/ui/glass-card";
+import { GlassCard } from "@/shared/components/ui/glass-card";
 
 type MedicalInfoCardProps = {
   control: Control<ProfileValues>;

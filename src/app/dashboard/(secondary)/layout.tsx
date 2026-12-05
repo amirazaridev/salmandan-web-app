@@ -1,4 +1,4 @@
-import { DashboardHeader } from "@/shared/layout/dashboard-header";
+import { DashboardHeader } from "@/shared/components/layout/dashboard-header";
 
 export default function DashboardLayout({
   children,

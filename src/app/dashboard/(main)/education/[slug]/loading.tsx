@@ -1,4 +1,4 @@
-import { ArticleSkeleton } from "@/shared/skeletons/article-skeleton";
+import { ArticleSkeleton } from "@/shared/components/skeletons/article-skeleton";
 
 export default function Loading() {
   return <ArticleSkeleton />;

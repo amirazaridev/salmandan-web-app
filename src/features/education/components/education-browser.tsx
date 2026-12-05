@@ -4,7 +4,7 @@ import * as React from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { BookOpen02Icon } from "@hugeicons/core-free-icons";
 
-import { GlassCard } from "@/shared/ui/glass-card";
+import { GlassCard } from "@/shared/components/ui/glass-card";
 import { ArticleCard } from "@/features/education/components/article-card";
 import { CategoryFilter } from "@/features/education/components/category-filter";
 import {
@@ -15,7 +15,7 @@ import {
 import type {
   ArticleSummary,
   ReadingSummary,
-} from "@/features/education/lib/types";
+} from "@/features/education/domain/types";
 import type { CategorySummary } from "@/shared/types/category";
 import { ReadingProgressCard } from "./reading-progress-card";
 

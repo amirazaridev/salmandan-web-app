@@ -1,7 +1,7 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Edit02Icon } from "@hugeicons/core-free-icons";
 
-import { Button } from "@/shared/ui/button";
+import { Button } from "@/shared/components/ui/button";
 
 type ProfileInfoRowProps = {
   label: string;

@@ -10,8 +10,8 @@ import {
   Shield01Icon,
 } from "@hugeicons/core-free-icons";
 
-import { Button } from "@/shared/ui/button";
-import Container from "@/shared/ui/container";
+import { Button } from "@/shared/components/ui/button";
+import Container from "@/shared/components/ui/container";
 
 export default function Error({
   error,

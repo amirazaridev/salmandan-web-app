@@ -1,4 +1,4 @@
-import { EducationSkeleton } from "@/shared/skeletons/education-skeleton";
+import { EducationSkeleton } from "@/shared/components/skeletons/education-skeleton";
 
 export default function Loading() {
   return <EducationSkeleton />;

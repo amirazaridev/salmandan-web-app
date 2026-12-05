@@ -1,13 +1,13 @@
 "use server";
 
-import type { AuthResult } from "@/features/auth/lib/auth-result";
+import type { AuthResult } from "@/features/auth/domain/auth-result";
 import {
   signupSchema,
   type SignupValues,
 } from "@/features/auth/schemas/signup.schema";
 import { hashPassword } from "@/server/auth/password";
 import { startSession } from "@/server/auth/session";
-import { logError } from "@/server/lib/logger";
+import { logError } from "@/server/logger";
 import {
   createUser,
   isNationalCodeTaken,

@@ -13,17 +13,20 @@ import {
   YAxis,
 } from "recharts";
 
-import { Button } from "@/shared/ui/button";
-import { GlassCard } from "@/shared/ui/glass-card";
+import { Button } from "@/shared/components/ui/button";
+import { GlassCard } from "@/shared/components/ui/glass-card";
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
-} from "@/shared/ui/chart";
-import { ToggleGroup, ToggleGroupItem } from "@/shared/ui/toggle-group";
+} from "@/shared/components/ui/chart";
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/shared/components/ui/toggle-group";
 import { symptomChartConfig } from "@/features/overview/constants";
-import type { SymptomPoint } from "@/features/symptoms/lib/summary";
+import type { SymptomPoint } from "@/features/symptoms/domain/summary";
 
 const metrics = [
   { value: "pain", label: "درد" },

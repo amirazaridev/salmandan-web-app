@@ -9,7 +9,7 @@ import { useForm } from "react-hook-form";
 
 import { loginAction, type LoginValues } from "@/features/auth/actions/login";
 import { loginSchema } from "@/features/auth/schemas/login.schema";
-import { Button } from "@/shared/ui/button";
+import { Button } from "@/shared/components/ui/button";
 import {
   Form,
   FormControl,
@@ -17,9 +17,9 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/shared/ui/form";
-import { GlassCard } from "@/shared/ui/glass-card";
-import { PasswordInput } from "@/shared/ui/password-input";
+} from "@/shared/components/ui/form";
+import { GlassCard } from "@/shared/components/ui/glass-card";
+import { PasswordInput } from "@/shared/components/ui/password-input";
 import AuthSwitch from "../shared/auth-switch";
 import AuthHeader from "../shared/auth-header";
 import NationalCodeInput from "../shared/national-code-input";

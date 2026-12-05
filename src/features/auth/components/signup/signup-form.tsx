@@ -15,8 +15,8 @@ import {
   signupSchema,
   type SignupValues,
 } from "@/features/auth/schemas/signup.schema";
-import { Form } from "@/shared/ui/form";
-import { GlassCard } from "@/shared/ui/glass-card";
+import { Form } from "@/shared/components/ui/form";
+import { GlassCard } from "@/shared/components/ui/glass-card";
 import { useRouter } from "next/navigation";
 import SignupBasicInfoStep from "./signup-basic-info-step";
 import {

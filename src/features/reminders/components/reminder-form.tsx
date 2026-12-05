@@ -6,21 +6,21 @@ import { Controller, useForm, useWatch } from "react-hook-form";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Add01Icon, Clock01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 
-import { Button } from "@/shared/ui/button";
+import { Button } from "@/shared/components/ui/button";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@/shared/ui/dialog";
+} from "@/shared/components/ui/dialog";
 import {
   Drawer,
   DrawerContent,
   DrawerDescription,
   DrawerHeader,
   DrawerTitle,
-} from "@/shared/ui/drawer";
+} from "@/shared/components/ui/drawer";
 import {
   Form,
   FormControl,
@@ -28,10 +28,10 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/shared/ui/form";
-import { Input } from "@/shared/ui/input";
-import { Label } from "@/shared/ui/label";
-import { Textarea } from "@/shared/ui/textarea";
+} from "@/shared/components/ui/form";
+import { Input } from "@/shared/components/ui/input";
+import { Label } from "@/shared/components/ui/label";
+import { Textarea } from "@/shared/components/ui/textarea";
 import { cn } from "@/shared/lib/utils";
 import { formatJalaliLong } from "@/shared/lib/date";
 import { CATEGORY_TONE_STYLES } from "@/shared/constants/category-tones";
@@ -39,7 +39,7 @@ import type {
   Category,
   CategoryId,
   Reminder,
-} from "@/features/reminders/data/reminders";
+} from "@/features/reminders/domain/reminders";
 import {
   reminderFormSchema,
   type ReminderFormValues,

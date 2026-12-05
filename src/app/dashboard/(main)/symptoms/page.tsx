@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { SymptomsFlow } from "@/features/symptoms/components/symptoms-flow";
-import { loadTodaySymptoms } from "@/features/symptoms/lib/load-symptoms";
+import { loadTodaySymptoms } from "@/features/symptoms/domain/load-symptoms";
 
 export const metadata: Metadata = {
   title: "حال امروز",

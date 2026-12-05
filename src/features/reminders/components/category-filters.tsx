@@ -3,7 +3,10 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 
 import { cn } from "@/shared/lib/utils";
-import type { Category, CategoryId } from "@/features/reminders/data/reminders";
+import type {
+  Category,
+  CategoryId,
+} from "@/features/reminders/domain/reminders";
 
 export type FilterValue = CategoryId | "all";
 

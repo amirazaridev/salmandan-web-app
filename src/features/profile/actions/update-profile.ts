@@ -7,7 +7,7 @@ import {
   type ProfileValues,
 } from "@/features/profile/schemas/profile.schema";
 import { getRequiredUser } from "@/server/auth/session";
-import { logError } from "@/server/lib/logger";
+import { logError } from "@/server/logger";
 import { updateUserProfile } from "@/server/repositories/user.repository";
 import { COMMON_MESSAGES, PROFILE_MESSAGES } from "@/shared/constants/messages";
 import { toZodFieldErrors } from "@/shared/lib/form-errors";

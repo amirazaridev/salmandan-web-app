@@ -4,7 +4,7 @@ import { RemindersPlanner } from "@/features/reminders/components/reminders-plan
 import {
   loadReminderCategories,
   loadReminderDay,
-} from "@/features/reminders/lib/load-reminders";
+} from "@/features/reminders/domain/load-reminders";
 import { requireUser } from "@/server/auth/session";
 import { dayKeyInTehran } from "@/shared/lib/date";
 

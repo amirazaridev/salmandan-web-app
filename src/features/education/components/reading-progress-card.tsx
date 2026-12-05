@@ -1,9 +1,9 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Clock01Icon, TrophyIcon } from "@hugeicons/core-free-icons";
 
-import { CircleProgress } from "@/shared/ui/circle-progress";
-import { GlassCard } from "@/shared/ui/glass-card";
-import type { ReadingSummary } from "@/features/education/lib/types";
+import { CircleProgress } from "@/shared/components/ui/circle-progress";
+import { GlassCard } from "@/shared/components/ui/glass-card";
+import type { ReadingSummary } from "@/features/education/domain/types";
 
 const READING_TITLE = "پیشرفت مطالعه شما";
 

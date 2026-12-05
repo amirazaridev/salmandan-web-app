@@ -3,13 +3,13 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
-import { loadReminderDay } from "@/features/reminders/lib/load-reminders";
+import { loadReminderDay } from "@/features/reminders/domain/load-reminders";
 import { getRequiredUser } from "@/server/auth/session";
 import {
   createReminder,
   deleteReminder,
   updateReminder,
-} from "@/server/repositories/reminder.repository";
+} from "@/features/reminders/server/reminder.repository";
 import { REMINDER_MESSAGES } from "@/shared/constants/messages";
 import { normalizeTime, periodFromTime } from "@/shared/lib/time";
 import type { ActionResult } from "@/shared/types/action-result";

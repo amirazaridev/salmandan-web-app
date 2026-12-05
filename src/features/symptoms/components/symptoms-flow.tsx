@@ -12,22 +12,22 @@ import { toast } from "sonner";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 
-import { Button } from "@/shared/ui/button";
+import { Button } from "@/shared/components/ui/button";
 import {
   baseQuestions,
   buildSteps,
   followUpIdsByBase,
   type AnswerValue,
   type Answers,
-} from "@/features/symptoms/data/questions";
-import { isSafetyAnswer } from "@/features/symptoms/lib/scoring";
+} from "@/features/symptoms/domain/questions";
+import { isSafetyAnswer } from "@/features/symptoms/domain/scoring";
 import { saveSymptomsAction } from "@/features/symptoms/actions/save-symptoms";
-import type { SymptomRecordDTO } from "@/features/symptoms/lib/types";
+import type { SymptomRecordDTO } from "@/features/symptoms/domain/types";
 import {
   clearDraft,
   loadDraft,
   saveDraft,
-} from "@/features/symptoms/lib/draft";
+} from "@/features/symptoms/domain/draft";
 import { dayKeyInTehran } from "@/shared/lib/date";
 import { SYMPTOM_MESSAGES } from "@/shared/constants/messages";
 import { QuestionStep } from "@/features/symptoms/components/question-step";

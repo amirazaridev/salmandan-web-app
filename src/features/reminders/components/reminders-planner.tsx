@@ -12,8 +12,8 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Add01Icon, CalendarCheckIcon } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
 
-import { Button } from "@/shared/ui/button";
-import { GlassCard } from "@/shared/ui/glass-card";
+import { Button } from "@/shared/components/ui/button";
+import { GlassCard } from "@/shared/components/ui/glass-card";
 import {
   buildDayRange,
   dayKeyInTehran,
@@ -22,7 +22,7 @@ import {
 import {
   buildCategories,
   type Reminder,
-} from "@/features/reminders/data/reminders";
+} from "@/features/reminders/domain/reminders";
 import type { CategorySummary } from "@/shared/types/category";
 import { REMINDER_MESSAGES } from "@/shared/constants/messages";
 import { formatTimeValue } from "@/shared/lib/time";

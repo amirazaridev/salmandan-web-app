@@ -6,16 +6,16 @@ import {
   Tick01Icon,
 } from "@hugeicons/core-free-icons";
 
-import { Button } from "@/shared/ui/button";
-import { GlassCard } from "@/shared/ui/glass-card";
+import { Button } from "@/shared/components/ui/button";
+import { GlassCard } from "@/shared/components/ui/glass-card";
 import { cn } from "@/shared/lib/utils";
 import {
   getOptionLabel,
   type Answers,
   type Question,
-} from "@/features/symptoms/data/questions";
-import { hasSafetyFlag } from "@/features/symptoms/lib/scoring";
-import type { SymptomRecordDTO } from "@/features/symptoms/lib/types";
+} from "@/features/symptoms/domain/questions";
+import { hasSafetyFlag } from "@/features/symptoms/domain/scoring";
+import type { SymptomRecordDTO } from "@/features/symptoms/domain/types";
 import { SafetyNotice } from "@/features/symptoms/components/safety-notice";
 
 type SummaryScreenProps = {

@@ -12,15 +12,18 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/shared/ui/form";
-import { InputGroup, InputGroupInput } from "@/shared/ui/input-group";
+} from "@/shared/components/ui/form";
+import {
+  InputGroup,
+  InputGroupInput,
+} from "@/shared/components/ui/input-group";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/shared/ui/select";
+} from "@/shared/components/ui/select";
 import { useCallback } from "react";
 import {
   Control,

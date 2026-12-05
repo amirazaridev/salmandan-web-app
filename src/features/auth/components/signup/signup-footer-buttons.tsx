@@ -1,4 +1,4 @@
-import { Button } from "@/shared/ui/button";
+import { Button } from "@/shared/components/ui/button";
 import { ReactNode } from "react";
 import { SignupStep } from "../../constants";
 import { HugeiconsIcon } from "@hugeicons/react";

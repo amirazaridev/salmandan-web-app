@@ -1,4 +1,4 @@
-import { SymptomsSkeleton } from "@/shared/skeletons/symptoms-skeleton";
+import { SymptomsSkeleton } from "@/shared/components/skeletons/symptoms-skeleton";
 
 export default function Loading() {
   return <SymptomsSkeleton />;

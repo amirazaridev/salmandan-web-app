@@ -1,6 +1,7 @@
-import { BottomNav } from "@/shared/layout/bottom-nav";
-import { DashboardHeader } from "@/shared/layout/dashboard-header";
+
 import { getCurrentUserName } from "@/server/auth/session";
+import { BottomNav } from "@/shared/components/layout/bottom-nav";
+import { DashboardHeader } from "@/shared/components/layout/dashboard-header";
 import { redirect } from "next/navigation";
 
 export default async function DashboardLayout({
