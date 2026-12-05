@@ -8,7 +8,7 @@ const URL_LOGO = "/images/brand-logo.png";
 export default function Logo({ variants = "default" }: Props) {
   if (variants === "landing")
     return (
-      <div className="flex flex-col items-start mb-20 xs:mb-0">
+      <div className="xs:mb-0 mb-20 flex flex-col items-start">
         <Image
           src={URL_LOGO}
           alt="لوگوی سامانه خودمراقبتی"
@@ -45,7 +45,9 @@ export default function Logo({ variants = "default" }: Props) {
         <h1 className="text-foreground-strong text-md leading-relaxed font-bold">
           سامانه خودمراقبتی
           <br />
-          <span className="text-primary-600 text-xs">بیمار سالمند مبتلا به سرطان</span>
+          <span className="text-primary-600 text-xs">
+            بیمار سالمند مبتلا به سرطان
+          </span>
         </h1>
       </Link>
     );

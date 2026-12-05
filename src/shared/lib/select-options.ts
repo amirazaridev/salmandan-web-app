@@ -26,7 +26,6 @@ function normalizeLabel(label: string): string {
     .trim();
 }
 
-
 export function resolveOptionValue(
   options: readonly SelectOption[],
   raw?: string | null,

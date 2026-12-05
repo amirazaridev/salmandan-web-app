@@ -11,7 +11,7 @@ import {
 import { AspectRatio } from "@/shared/ui/aspect-ratio";
 import { Button } from "@/shared/ui/button";
 import { GlassCard } from "@/shared/ui/glass-card";
-import type { TodayMedications } from "@/features/reminders/lib/api";
+import type { TodayMedications } from "@/features/reminders/lib/types";
 
 type MedicationReminderCardProps = {
   today: TodayMedications | null;

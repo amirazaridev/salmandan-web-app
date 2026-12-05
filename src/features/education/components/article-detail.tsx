@@ -15,18 +15,21 @@ import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
 import { GlassCard } from "@/shared/ui/glass-card";
 import { cn } from "@/shared/lib/utils";
-import {
-  articleCategories,
-  type EducationArticle,
-} from "@/features/education/data/education-data";
-import { imageProxyUrl } from "@/features/education/lib/api";
+import { type ArticleCategoryPresentation } from "@/features/education/constants";
+import type { Article } from "@/features/education/lib/types";
+import { coverImageUrl } from "@/features/education/lib/cover-image";
 import { updateProgressAction } from "@/features/education/actions/update-progress";
 import { toast } from "sonner";
 
-export function ArticleDetail({ article }: { article: EducationArticle }) {
+export function ArticleDetail({
+  article,
+  category,
+}: {
+  article: Article;
+  category: ArticleCategoryPresentation;
+}) {
   const router = useRouter();
-  const category = articleCategories[article.category];
-  const imageUrl = imageProxyUrl(article.coverImage);
+  const imageUrl = coverImageUrl(article.coverImage);
 
   const [progress, setProgress] = useState(article.progress);
   const progressRef = useRef(article.progress);
@@ -41,11 +44,13 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
       setSaving(true);
       try {
         const result = await updateProgressAction(article.slug, value);
-        if (result.unauthorized) {
-          router.replace("/login");
-          return;
+        if (!result.ok) {
+          if (result.unauthorized) {
+            router.replace("/login");
+            return;
+          }
+          throw new Error("save failed");
         }
-        if (!result.ok) throw new Error("save failed");
         router.refresh();
       } catch {
         toast.error("ذخیره پیشرفت با خطا مواجه شد. لطفاً دوباره تلاش کنید.");
@@ -97,11 +102,13 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
 
     try {
       const result = await updateProgressAction(article.slug, 100);
-      if (result.unauthorized) {
-        router.replace("/login");
-        return;
+      if (!result.ok) {
+        if (result.unauthorized) {
+          router.replace("/login");
+          return;
+        }
+        throw new Error("save failed");
       }
-      if (!result.ok) throw new Error("save failed");
 
       progressRef.current = 100;
       setProgress(100);
@@ -150,7 +157,11 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
         href="/dashboard/education"
         className="text-primary-700 focus-visible:ring-primary-400/70 hover:text-primary-900 mt-3 inline-flex w-fit items-center gap-1.5 rounded-full py-1 text-xs font-bold transition-colors outline-none focus-visible:ring-2"
       >
-        <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" strokeWidth={2.2} />
+        <HugeiconsIcon
+          icon={ArrowRight01Icon}
+          className="size-4"
+          strokeWidth={2.2}
+        />
         بازگشت به آموزش‌ها
       </Link>
 
@@ -191,18 +202,30 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
               category.badgeClassName,
             )}
           >
-            <HugeiconsIcon icon={category.icon} className="size-3" strokeWidth={2.2} />
+            <HugeiconsIcon
+              icon={category.icon}
+              className="size-3"
+              strokeWidth={2.2}
+            />
             {category.label}
           </Badge>
 
           <span className="text-subtle-foreground flex items-center gap-1 text-xs">
-            <HugeiconsIcon icon={Clock01Icon} className="size-3.5" strokeWidth={1.8} />
+            <HugeiconsIcon
+              icon={Clock01Icon}
+              className="size-3.5"
+              strokeWidth={1.8}
+            />
             {article.readMinutes} دقیقه مطالعه
           </span>
 
           {completed && (
             <span className="bg-success flex items-center gap-1 rounded-full px-2 py-1 text-xs font-bold text-white">
-              <HugeiconsIcon icon={Tick02Icon} className="size-3" strokeWidth={3} />
+              <HugeiconsIcon
+                icon={Tick02Icon}
+                className="size-3"
+                strokeWidth={3}
+              />
               خوانده شد
             </span>
           )}
@@ -233,7 +256,11 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
         <section className="border-success/15 bg-success-soft/45 mt-6 rounded-2xl border p-4">
           <h2 className="text-foreground-strong flex items-center gap-2 text-sm font-bold">
             <span className="bg-success flex size-6 items-center justify-center rounded-full text-white">
-              <HugeiconsIcon icon={Tick02Icon} className="size-3.5" strokeWidth={2.8} />
+              <HugeiconsIcon
+                icon={Tick02Icon}
+                className="size-3.5"
+                strokeWidth={2.8}
+              />
             </span>
             نکات کلیدی
           </h2>
@@ -245,7 +272,11 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
                 className="text-primary-900/85 flex items-start gap-2 text-sm leading-7"
               >
                 <span className="bg-success/15 text-success mt-1.5 flex size-4 shrink-0 items-center justify-center rounded-full">
-                  <HugeiconsIcon icon={Tick02Icon} className="size-2.5" strokeWidth={3} />
+                  <HugeiconsIcon
+                    icon={Tick02Icon}
+                    className="size-2.5"
+                    strokeWidth={3}
+                  />
                 </span>
                 <span>{point}</span>
               </li>
@@ -268,12 +299,18 @@ export function ArticleDetail({ article }: { article: EducationArticle }) {
             disabled={completed || saving}
             className="h-10 gap-1.5 px-4"
           >
-            <HugeiconsIcon icon={Tick02Icon} className="size-4" strokeWidth={2.6} />
+            <HugeiconsIcon
+              icon={Tick02Icon}
+              className="size-4"
+              strokeWidth={2.6}
+            />
             {completed ? "مقاله خوانده شد" : "مقاله را خوانده‌ام"}
           </Button>
 
           {saving && (
-            <span className="text-subtle-foreground text-xs">در حال ذخیره...</span>
+            <span className="text-subtle-foreground text-xs">
+              در حال ذخیره...
+            </span>
           )}
         </div>
       </GlassCard>

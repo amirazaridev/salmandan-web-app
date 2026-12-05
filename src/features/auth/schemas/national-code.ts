@@ -1,14 +1,8 @@
 import { z } from "zod";
 
-const persianDigits = "۰۱۲۳۴۵۶۷۸۹";
-const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
+import { toAsciiDigits } from "@/shared/lib/utils";
 
-export function toAsciiDigits(value: string): string {
-  return value.replace(/[۰-۹٠-٩]/g, (digit) => {
-    const index = persianDigits.indexOf(digit);
-    return String(index === -1 ? arabicDigits.indexOf(digit) : index);
-  });
-}
+export { toAsciiDigits };
 
 export function isValidIranianNationalCode(value: string): boolean {
   const code = toAsciiDigits(value);

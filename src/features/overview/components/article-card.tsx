@@ -6,13 +6,13 @@ import { ArrowLeft01Icon, BookOpen01Icon } from "@hugeicons/core-free-icons";
 import { AspectRatio } from "@/shared/ui/aspect-ratio";
 import { Button } from "@/shared/ui/button";
 import { GlassCard } from "@/shared/ui/glass-card";
-import { imageProxyUrl } from "@/features/education/lib/api";
-import type { SuggestedArticle } from "@/features/overview/lib/api";
+import { coverImageUrl } from "@/features/education/lib/cover-image";
+import type { SuggestedArticle } from "@/features/overview/lib/suggested-article";
 
 const fallbackImage = "/images/article-fallback-cover.png";
 
 export function ArticleCard({ article }: { article: SuggestedArticle }) {
-  const imageUrl = imageProxyUrl(article.coverImage) ?? fallbackImage;
+  const imageUrl = coverImageUrl(article.coverImage) ?? fallbackImage;
 
   return (
     <GlassCard

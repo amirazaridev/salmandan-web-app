@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 
 import { SymptomsFlow } from "@/features/symptoms/components/symptoms-flow";
-import { getTodaySymptoms } from "@/features/symptoms/lib/api";
-import { ApiError, getToken } from "@/server/http/api-server";
+import { loadTodaySymptoms } from "@/features/symptoms/lib/load-symptoms";
 
 export const metadata: Metadata = {
   title: "حال امروز",
@@ -11,23 +9,12 @@ export const metadata: Metadata = {
 };
 
 export default async function SymptomsPage() {
-  if (!(await getToken())) {
-    redirect("/login");
-  }
-
-  // Prefilling is a convenience: if the API is unavailable the user must still
-  // be able to record today's symptoms from a blank form.
-  const today = await getTodaySymptoms().catch((error: unknown) => {
-    if (error instanceof ApiError && error.status === 401) {
-      redirect("/login");
-    }
-    return null;
-  });
+  const today = await loadTodaySymptoms();
 
   return (
     <SymptomsFlow
-      initialAnswers={today?.answers ?? {}}
-      alreadyRecorded={Boolean(today?.record)}
+      initialAnswers={today.answers}
+      alreadyRecorded={Boolean(today.record)}
     />
   );
 }

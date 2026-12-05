@@ -2,18 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 
-import {
-  ApiError,
-  apiFetch,
-  clearTokenCookie,
-} from "@/server/http/api-server";
-import type { ApiArticle } from "@/features/education/lib/api";
+import { getCurrentUser } from "@/server/auth/session";
+import { updateArticleProgress } from "@/server/repositories/article.repository";
+import type { ActionResult } from "@/shared/types/action-result";
 
-export type UpdateProgressResult = {
-  ok: boolean;
-  message?: string;
-  unauthorized?: boolean;
-};
+export type UpdateProgressResult = ActionResult<null>;
 
 export async function updateProgressAction(
   slug: string,
@@ -23,44 +16,30 @@ export async function updateProgressAction(
     return { ok: false, message: "مقاله معتبر نیست." };
   }
 
-  if (
-    !Number.isInteger(progress) ||
-    progress < 0 ||
-    progress > 100
-  ) {
+  if (!Number.isInteger(progress) || progress < 0 || progress > 100) {
     return {
       ok: false,
       message: "پیشرفت باید عدد صحیحی بین ۰ تا ۱۰۰ باشد.",
     };
   }
 
-  try {
-    const result = await apiFetch<ApiArticle>(
-      `/articles/${encodeURIComponent(slug)}/progress`,
-      {
-        method: "PATCH",
-        body: JSON.stringify({ progress }),
-      },
-    );
-
-    revalidatePath("/dashboard");
-    revalidatePath("/dashboard/education");
-    revalidatePath(`/dashboard/education/${slug}`);
-
-    return { ok: true, message: result.message };
-  } catch (error) {
-    if (error instanceof ApiError) {
-      if (error.status === 401) {
-        await clearTokenCookie();
-        return {
-          ok: false,
-          message: "نشست شما منقضی شد. لطفاً دوباره وارد شوید.",
-          unauthorized: true,
-        };
-      }
-      return { ok: false, message: error.message };
-    }
-
-    return { ok: false, message: "ذخیره پیشرفت با خطا مواجه شد." };
+  const user = await getCurrentUser();
+  if (!user) {
+    return {
+      ok: false,
+      message: "نشست شما منقضی شد. لطفاً دوباره وارد شوید.",
+      unauthorized: true,
+    };
   }
+
+  const article = await updateArticleProgress(user.id, slug, progress);
+  if (!article) {
+    return { ok: false, message: "مقاله موردنظر پیدا نشد." };
+  }
+
+  revalidatePath("/dashboard");
+  revalidatePath("/dashboard/education");
+  revalidatePath(`/dashboard/education/${slug}`);
+
+  return { ok: true, data: null, message: "پیشرفت مطالعه به‌روز شد." };
 }

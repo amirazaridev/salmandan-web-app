@@ -2,9 +2,11 @@ import type { SelectOption } from "@/shared/lib/select-options";
 
 export type { SelectOption };
 
-export type Gender = "female" | "male";
+export const genderValues = ["female", "male"] as const;
 
-export const genderOptions: readonly SelectOption[] = [
+export type Gender = (typeof genderValues)[number];
+
+export const genderOptions: readonly (SelectOption & { value: Gender })[] = [
   { value: "female", label: "زن" },
   { value: "male", label: "مرد" },
 ];

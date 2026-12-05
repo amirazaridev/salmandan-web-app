@@ -18,7 +18,7 @@ import {
   displayAge,
   labelFor,
   toProfileValues,
-  type ApiUser,
+  type SessionUser,
 } from "@/features/profile/lib/profile-values";
 import {
   profileSchema,
@@ -28,7 +28,7 @@ import { genderOptions } from "@/shared/constants/profile-options";
 import { Button } from "@/shared/ui/button";
 import { Form } from "@/shared/ui/form";
 
-export function ProfileView({ user }: { user: ApiUser }) {
+export function ProfileView({ user }: { user: SessionUser }) {
   const router = useRouter();
   const [editing, setEditing] = useState(false);
 

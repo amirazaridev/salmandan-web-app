@@ -1,5 +1,3 @@
-export type AuthResult = {
-  ok: boolean;
-  message?: string;
-  errors?: Record<string, string>;
-};
+import type { ActionResult } from "@/shared/types/action-result";
+
+export type AuthResult = ActionResult<null>;

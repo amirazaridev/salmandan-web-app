@@ -1,4 +1,4 @@
-import { TOKEN_COOKIE } from "@/server/http/api-server";
+import { TOKEN_COOKIE } from "@/server/auth/session-cookie";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 

@@ -10,10 +10,24 @@ import {
   Restaurant01Icon,
 } from "@hugeicons/core-free-icons";
 
-type Icon = ComponentProps<typeof HugeiconsIcon>["icon"];
+import {
+  APPETITE_VALUES,
+  BOWEL_VALUES,
+  EMOTIONAL_VALUES,
+  FLUID_VALUES,
+  FOLLOW_UP_BY_BASE,
+  MOOD_VALUES,
+  SEVERITY_VALUES,
+  SLEEP_VALUES,
+  VOMITING_COUNT_VALUES,
+  YES_NO_VALUES,
+  type AnswerValue,
+  type Answers,
+} from "@/features/symptoms/data/catalog";
 
-export type AnswerValue = string | null;
-export type Answers = Record<string, AnswerValue>;
+export type { AnswerValue, Answers };
+
+type Icon = ComponentProps<typeof HugeiconsIcon>["icon"];
 
 export type OptionTone =
   "green" | "blue" | "yellow" | "orange" | "red" | "purple";
@@ -45,68 +59,135 @@ const face = (
   tone: OptionTone,
 ): QuestionOption => ({ value, label, emoji, tone });
 
-const moodOptions: QuestionOption[] = [
-  face("veryBad", "خیلی بد", "😞", "red"),
-  face("bad", "بد", "🙁", "orange"),
-  face("okay", "متوسط", "😐", "yellow"),
-  face("good", "خوب", "🙂", "blue"),
-  face("veryGood", "خیلی خوب", "😄", "green"),
-];
+type FaceMeta = { label: string; emoji: string; tone: OptionTone };
 
-const severityOptions = (noneLabel: string): QuestionOption[] => [
-  face("veryHigh", "خیلی زیاد", "😞", "red"),
-  face("high", "زیاد", "🙁", "orange"),
-  face("medium", "متوسط", "😐", "yellow"),
-  face("low", "کم", "🙂", "blue"),
-  face("none", noneLabel, "😄", "green"),
-];
+const moodMeta: Record<(typeof MOOD_VALUES)[number], FaceMeta> = {
+  veryBad: { label: "خیلی بد", emoji: "😞", tone: "red" },
+  bad: { label: "بد", emoji: "🙁", tone: "orange" },
+  okay: { label: "متوسط", emoji: "😐", tone: "yellow" },
+  good: { label: "خوب", emoji: "🙂", tone: "blue" },
+  veryGood: { label: "خیلی خوب", emoji: "😄", tone: "green" },
+};
 
-const yesNoOptions: QuestionOption[] = [
-  { value: "yes", label: "بله" },
-  { value: "no", label: "خیر" },
-];
-
-const sleepOptions: QuestionOption[] = [
-  { value: "under4", label: "کمتر از ۴ ساعت", icon: BedIcon },
-  { value: "4to6", label: "۴ تا ۶ ساعت", icon: BedIcon },
-  { value: "6to8", label: "۶ تا ۸ ساعت", icon: BedIcon },
-  { value: "over8", label: "بیشتر از ۸ ساعت", icon: BedIcon },
-];
-
-const emotionalOptions: QuestionOption[] = [
-  face("calm", "آرام", "😌", "blue"),
-  face("worried", "نگران", "😟", "orange"),
-  face("sad", "غمگین", "😔", "purple"),
-  face("lonely", "تنها", "🥺", "yellow"),
-  face("good", "خوب", "😊", "green"),
-];
-
-const appetiteOptions: QuestionOption[] = [
-  { value: "low", label: "کم", icon: PlateIcon },
-  { value: "medium", label: "متوسط", icon: Dish01Icon },
-  { value: "good", label: "خوب", icon: Restaurant01Icon },
-];
-
-const fluidOptions: QuestionOption[] = Array.from(
-  { length: 9 },
-  (_, index) => ({
-    value: String(index),
-    label: index === 8 ? "۸+" : String(index),
-  }),
+const moodOptions: QuestionOption[] = MOOD_VALUES.map((value) =>
+  face(
+    value,
+    moodMeta[value].label,
+    moodMeta[value].emoji,
+    moodMeta[value].tone,
+  ),
 );
 
-const bowelOptions: QuestionOption[] = [
-  { value: "normal", label: "طبیعی", icon: CheckmarkCircle01Icon },
-  { value: "constipation", label: "یبوست", icon: InformationCircleIcon },
-  { value: "diarrhea", label: "اسهال", icon: DropletIcon },
-  { value: "urinary", label: "مشکل ادراری", icon: InformationCircleIcon },
-];
+const severityMeta: Record<(typeof SEVERITY_VALUES)[number], FaceMeta> = {
+  veryHigh: { label: "خیلی زیاد", emoji: "😞", tone: "red" },
+  high: { label: "زیاد", emoji: "🙁", tone: "orange" },
+  medium: { label: "متوسط", emoji: "😐", tone: "yellow" },
+  low: { label: "کم", emoji: "🙂", tone: "blue" },
+  none: { label: "اصلاً", emoji: "😄", tone: "green" },
+};
 
-const vomitingCountOptions: QuestionOption[] = [
-  { value: "1", label: "۱ بار" },
-  { value: "2", label: "۲ بار" },
-  { value: "3+", label: "۳ بار یا بیشتر" },
-];
+const severityOptions = (noneLabel: string): QuestionOption[] =>
+  SEVERITY_VALUES.map((value) => {
+    const meta = severityMeta[value];
+    return face(
+      value,
+      value === "none" ? noneLabel : meta.label,
+      meta.emoji,
+      meta.tone,
+    );
+  });
+
+const yesNoLabels: Record<(typeof YES_NO_VALUES)[number], string> = {
+  yes: "بله",
+  no: "خیر",
+};
+
+const yesNoOptions: QuestionOption[] = YES_NO_VALUES.map((value) => ({
+  value,
+  label: yesNoLabels[value],
+}));
+
+const sleepLabels: Record<(typeof SLEEP_VALUES)[number], string> = {
+  under4: "کمتر از ۴ ساعت",
+  "4to6": "۴ تا ۶ ساعت",
+  "6to8": "۶ تا ۸ ساعت",
+  over8: "بیشتر از ۸ ساعت",
+};
+
+const sleepOptions: QuestionOption[] = SLEEP_VALUES.map((value) => ({
+  value,
+  label: sleepLabels[value],
+  icon: BedIcon,
+}));
+
+const emotionalMeta: Record<(typeof EMOTIONAL_VALUES)[number], FaceMeta> = {
+  calm: { label: "آرام", emoji: "😌", tone: "blue" },
+  worried: { label: "نگران", emoji: "😟", tone: "orange" },
+  sad: { label: "غمگین", emoji: "😔", tone: "purple" },
+  lonely: { label: "تنها", emoji: "🥺", tone: "yellow" },
+  good: { label: "خوب", emoji: "😊", tone: "green" },
+};
+
+const emotionalOptions: QuestionOption[] = EMOTIONAL_VALUES.map((value) => {
+  const meta = emotionalMeta[value];
+  return face(value, meta.label, meta.emoji, meta.tone);
+});
+
+const appetiteLabels: Record<(typeof APPETITE_VALUES)[number], string> = {
+  low: "کم",
+  medium: "متوسط",
+  good: "خوب",
+};
+
+const appetiteIcons: Record<(typeof APPETITE_VALUES)[number], Icon> = {
+  low: PlateIcon,
+  medium: Dish01Icon,
+  good: Restaurant01Icon,
+};
+
+const appetiteOptions: QuestionOption[] = APPETITE_VALUES.map((value) => ({
+  value,
+  label: appetiteLabels[value],
+  icon: appetiteIcons[value],
+}));
+
+const fluidOptions: QuestionOption[] = FLUID_VALUES.map((value) => ({
+  value,
+  label: value === "8" ? "۸+" : value,
+}));
+
+const bowelLabels: Record<(typeof BOWEL_VALUES)[number], string> = {
+  normal: "طبیعی",
+  constipation: "یبوست",
+  diarrhea: "اسهال",
+  urinary: "مشکل ادراری",
+};
+
+const bowelIcons: Record<(typeof BOWEL_VALUES)[number], Icon> = {
+  normal: CheckmarkCircle01Icon,
+  constipation: InformationCircleIcon,
+  diarrhea: DropletIcon,
+  urinary: InformationCircleIcon,
+};
+
+const bowelOptions: QuestionOption[] = BOWEL_VALUES.map((value) => ({
+  value,
+  label: bowelLabels[value],
+  icon: bowelIcons[value],
+}));
+
+const vomitingCountLabels: Record<
+  (typeof VOMITING_COUNT_VALUES)[number],
+  string
+> = {
+  "1": "۱ بار",
+  "2": "۲ بار",
+  "3+": "۳ بار یا بیشتر",
+};
+
+const vomitingCountOptions: QuestionOption[] = VOMITING_COUNT_VALUES.map(
+  (value) => ({ value, label: vomitingCountLabels[value] }),
+);
 
 export const baseQuestions: Question[] = [
   {
@@ -170,7 +251,7 @@ export const baseQuestions: Question[] = [
     section: "علائم جسمی",
     title: "امروز چقدر مایعات خوردی؟",
     kind: "count",
-    hint: "تعداد لیوانها را تقریبی مشخص کنید",
+    hint: "تعداد لیوان‌ها را تقریبی مشخص کنید",
     options: fluidOptions,
   },
   {
@@ -224,12 +305,7 @@ export const baseQuestions: Question[] = [
   },
 ];
 
-export const followUpIdsByBase: Record<string, string> = {
-  nausea: "nauseaSeverity",
-  vomiting: "vomitingCount",
-  breathlessness: "breathlessnessSeverity",
-  newSymptom: "newSymptomDetail",
-};
+export const followUpIdsByBase: Record<string, string> = FOLLOW_UP_BY_BASE;
 
 const followUps: Record<string, (answer: AnswerValue) => Question | null> = {
   nausea: (answer) =>
@@ -296,20 +372,5 @@ export function getOptionLabel(question: Question, value: AnswerValue): string {
 
   return (
     question.options?.find((option) => option.value === value)?.label ?? value
-  );
-}
-
-export function isSafetyAnswer(id: string, value: AnswerValue): boolean {
-  if (["bleeding", "fall", "selfHarm"].includes(id)) return value === "yes";
-  if (id === "vomitingCount") return value === "2" || value === "3+";
-  if (id === "breathlessnessSeverity") {
-    return value === "high" || value === "veryHigh";
-  }
-  return false;
-}
-
-export function hasSafetyFlag(answers: Answers): boolean {
-  return Object.entries(answers).some(([id, value]) =>
-    isSafetyAnswer(id, value),
   );
 }

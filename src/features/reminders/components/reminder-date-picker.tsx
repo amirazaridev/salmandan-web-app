@@ -13,10 +13,7 @@ import {
   useCarousel,
   type CarouselApi,
 } from "@/shared/ui/carousel";
-import {
-  formatJalaliLong,
-  getJalaliDateParts,
-} from "@/shared/lib/date";
+import { formatJalaliLong, getJalaliDateParts } from "@/shared/lib/date";
 
 type ReminderDatePickerProps = {
   days: string[];
@@ -46,7 +43,6 @@ export function ReminderDatePicker({
       api.off("reInit", handleSelect);
     };
   }, [api, days, onSelect]);
-
 
   React.useEffect(() => {
     if (!api) return;
@@ -88,7 +84,7 @@ export function ReminderDatePicker({
               return (
                 <CarouselItem
                   key={dayKey}
-                  className="p-0! basis-[33.333%] sm:basis-[14.2857%]"
+                  className="basis-[33.333%] p-0! sm:basis-[14.2857%]"
                 >
                   <div className="flex h-24 items-center justify-center px-1.5 sm:px-1">
                     <DayCard
@@ -116,7 +112,8 @@ export function ReminderDatePicker({
 }
 
 function NavArrow({ direction }: { direction: "prev" | "next" }) {
-  const { scrollPrev, scrollNext, canScrollPrev, canScrollNext } = useCarousel();
+  const { scrollPrev, scrollNext, canScrollPrev, canScrollNext } =
+    useCarousel();
 
   const isPrev = direction === "prev";
 
@@ -125,7 +122,7 @@ function NavArrow({ direction }: { direction: "prev" | "next" }) {
       type="button"
       variant="ghost"
       size="icon-sm"
-      className="text-primary-600 shrink-0 hover:text-primary-700"
+      className="text-primary-600 hover:text-primary-700 shrink-0"
       aria-label={isPrev ? "روز قبل" : "روز بعد"}
       disabled={isPrev ? !canScrollPrev : !canScrollNext}
       onClick={isPrev ? scrollPrev : scrollNext}
@@ -169,13 +166,13 @@ function DayCard({
       aria-label={`${formatJalaliLong(dayKey)}${isToday ? " (امروز)" : ""}`}
       aria-current={selected ? "date" : undefined}
       className={cn(
-        "flex w-full flex-col items-center justify-center gap-1.5 rounded-lg border select-none sm:gap-1 sm:rounded-card",
-        "transition-all duration-300 ease-standard transform-gpu",
-        "focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:outline-none",
+        "sm:rounded-card flex w-full flex-col items-center justify-center gap-1.5 rounded-lg border select-none sm:gap-1",
+        "ease-standard transform-gpu transition-all duration-300",
+        "focus-visible:ring-primary-500 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
         selected
-          ? "h-full border-primary-600/50 bg-linear-to-b from-primary-500 via-primary-600 to-primary-700 shadow-primary scale-100 opacity-100"
+          ? "border-primary-600/50 from-primary-500 via-primary-600 to-primary-700 shadow-primary h-full scale-100 bg-linear-to-b opacity-100"
           : cn(
-              "h-21 border-white/60 bg-linear-to-b from-white/80 via-white/55 to-primary-100/45 shadow-xs hover:border-primary-200/80 hover:from-white/95",
+              "to-primary-100/45 hover:border-primary-200/80 h-21 border-white/60 bg-linear-to-b from-white/80 via-white/55 shadow-xs hover:from-white/95",
               getDepthClasses(distance),
             ),
         isToday && !selected && "border-primary-300 ring-primary-300/60 ring-1",

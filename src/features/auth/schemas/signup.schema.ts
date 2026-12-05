@@ -3,7 +3,7 @@ import { z } from "zod";
 import { nationalCodeSchema } from "@/features/auth/schemas/national-code";
 import {
   cancerTypeOptions,
-  genderOptions,
+  genderValues,
   treatmentStageOptions,
 } from "@/shared/constants/profile-options";
 import { isOptionValue } from "@/shared/lib/select-options";
@@ -39,7 +39,7 @@ export const stepThreeSchema = z.object({
       (value) => Number(value) >= 1 && Number(value) <= 120,
       "سن باید بین ۱ تا ۱۲۰ باشد.",
     ),
-  gender: requiredOption(genderOptions, "جنسیت را انتخاب کنید."),
+  gender: z.enum(genderValues, { message: "جنسیت را انتخاب کنید." }),
   cancerType: requiredOption(cancerTypeOptions, "نوع سرطان را انتخاب کنید."),
   treatmentStage: requiredOption(
     treatmentStageOptions,

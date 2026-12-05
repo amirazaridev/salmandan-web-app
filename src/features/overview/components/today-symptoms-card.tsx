@@ -36,7 +36,11 @@ export function TodaySymptomsCard({
             href="/dashboard/symptoms"
             aria-label={recorded ? "ویرایش علائم امروز" : "ثبت علائم امروز"}
           >
-            <HugeiconsIcon icon={Edit02Icon} className="size-4" strokeWidth={2} />
+            <HugeiconsIcon
+              icon={Edit02Icon}
+              className="size-4"
+              strokeWidth={2}
+            />
             <span className="xs:inline hidden">
               {recorded ? "ویرایش" : "ثبت"}
             </span>
@@ -49,7 +53,9 @@ export function TodaySymptomsCard({
           </h2>
           <p
             className={`mt-1 text-xs leading-relaxed sm:text-xs lg:text-sm ${
-              safetyFlag ? "text-danger font-semibold" : "text-subtle-foreground"
+              safetyFlag
+                ? "text-danger font-semibold"
+                : "text-subtle-foreground"
             }`}
           >
             {subtitle}

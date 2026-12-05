@@ -7,13 +7,21 @@ import { BookOpen02Icon } from "@hugeicons/core-free-icons";
 import { GlassCard } from "@/shared/ui/glass-card";
 import { ArticleCard } from "@/features/education/components/article-card";
 import { CategoryFilter } from "@/features/education/components/category-filter";
-import type { EducationArticle } from "@/features/education/data/education-data";
-import type { ApiCategory, ReadingSummary } from "@/features/education/lib/api";
+import {
+  articleCategoryPresentation,
+  fallbackArticleCategory,
+  type ArticleCategoryPresentation,
+} from "@/features/education/constants";
+import type {
+  ArticleSummary,
+  ReadingSummary,
+} from "@/features/education/lib/types";
+import type { CategorySummary } from "@/shared/types/category";
 import { ReadingProgressCard } from "./reading-progress-card";
 
 type EducationBrowserProps = {
-  articles: EducationArticle[];
-  categories: ApiCategory[];
+  articles: ArticleSummary[];
+  categories: CategorySummary[];
   summary: ReadingSummary;
 };
 
@@ -22,7 +30,16 @@ export function EducationBrowser({
   categories,
   summary,
 }: EducationBrowserProps) {
-  const [category, setCategory] = React.useState<"all" | EducationArticle["category"]>("all");
+  const [category, setCategory] = React.useState<string>("all");
+
+  const categoryById = React.useMemo(() => {
+    const map = new Map<string, ArticleCategoryPresentation>();
+    for (const item of categories) {
+      const presentation = articleCategoryPresentation(item);
+      map.set(presentation.id, presentation);
+    }
+    return map;
+  }, [categories]);
 
   const visibleArticles = React.useMemo(
     () =>
@@ -52,7 +69,13 @@ export function EducationBrowser({
       {visibleArticles.length > 0 ? (
         <div className="flex flex-col gap-3 sm:grid sm:grid-cols-2 xl:grid-cols-3">
           {visibleArticles.map((article) => (
-            <ArticleCard key={article.slug} article={article} />
+            <ArticleCard
+              key={article.slug}
+              article={article}
+              category={
+                categoryById.get(article.category) ?? fallbackArticleCategory
+              }
+            />
           ))}
         </div>
       ) : (
@@ -61,12 +84,18 @@ export function EducationBrowser({
           className="flex flex-col items-center gap-2 px-5 py-8 text-center"
         >
           <span className="bg-primary-100/70 text-primary-600 flex size-12 items-center justify-center rounded-full">
-            <HugeiconsIcon icon={BookOpen02Icon} className="size-6" strokeWidth={1.6} />
+            <HugeiconsIcon
+              icon={BookOpen02Icon}
+              className="size-6"
+              strokeWidth={1.6}
+            />
           </span>
           <p className="text-foreground-strong text-sm font-bold">
             مقاله‌ای در این دسته پیدا نشد
           </p>
-          <p className="text-subtle-foreground text-xs">دسته دیگری را انتخاب کنید.</p>
+          <p className="text-subtle-foreground text-xs">
+            دسته دیگری را انتخاب کنید.
+          </p>
         </GlassCard>
       )}
     </section>

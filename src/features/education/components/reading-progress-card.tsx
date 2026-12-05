@@ -3,15 +3,11 @@ import { Clock01Icon, TrophyIcon } from "@hugeicons/core-free-icons";
 
 import { CircleProgress } from "@/shared/ui/circle-progress";
 import { GlassCard } from "@/shared/ui/glass-card";
-import type { ReadingSummary } from "@/features/education/lib/api";
+import type { ReadingSummary } from "@/features/education/lib/types";
 
 const READING_TITLE = "پیشرفت مطالعه شما";
 
-export function ReadingProgressCard({
-  summary,
-}: {
-  summary: ReadingSummary;
-}) {
+export function ReadingProgressCard({ summary }: { summary: ReadingSummary }) {
   return (
     <GlassCard glass="card" className="xs:p-4 p-3 lg:p-5">
       <div className="xs:flex-row xs:items-center xs:gap-2 flex flex-col-reverse gap-3">

@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 
-import { clearTokenCookie } from "@/server/http/api-server";
+import { clearTokenCookie } from "@/server/auth/session-cookie";
 
 export async function logoutAction() {
   await clearTokenCookie();

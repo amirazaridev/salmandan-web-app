@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import {
   cancerTypeOptions,
-  genderOptions,
+  genderValues,
   treatmentStageOptions,
 } from "@/shared/constants/profile-options";
 import { isOptionValue } from "@/shared/lib/select-options";
@@ -24,15 +24,17 @@ export const profileSchema = z.object({
         (/^\d{1,3}$/.test(value) && Number(value) >= 1 && Number(value) <= 120),
       "سن معتبری وارد کنید.",
     ),
-  gender: optionalCode(genderOptions, "جنسیت معتبر نیست."),
+  gender: z.union([z.enum(genderValues), z.literal("")]).optional(),
   cancerType: optionalCode(cancerTypeOptions, "نوع سرطان معتبر نیست."),
   treatmentStage: optionalCode(
     treatmentStageOptions,
     "مرحله درمان معتبر نیست.",
   ),
-  phone: z.string().trim()
-  .refine((v) => v === "" || /^09\d{9}$/.test(v), "شماره تماس معتبر نیست.")
-  .max(20, "شماره تماس خیلی طولانی است."),
+  phone: z
+    .string()
+    .trim()
+    .refine((v) => v === "" || /^09\d{9}$/.test(v), "شماره تماس معتبر نیست.")
+    .max(20, "شماره تماس خیلی طولانی است."),
   address: z.string().trim().max(500, "نشانی خیلی طولانی است."),
 });
 

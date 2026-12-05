@@ -1,64 +1,32 @@
-import type { ComponentProps } from "react";
-import type { HugeiconsIcon } from "@hugeicons/react";
+import { getCategoryIcon, type IconComponent } from "@/shared/constants/icons";
 import {
-  GlassWaterIcon,
-  PillIcon,
-  WalkingIcon,
-} from "@hugeicons/core-free-icons";
+  normalizeCategoryTone,
+  type CategoryTone,
+} from "@/shared/constants/category-tones";
+import type { CategorySummary } from "@/shared/types/category";
 
-type Icon = ComponentProps<typeof HugeiconsIcon>["icon"];
-
-export type CategoryId = "pill" | "activity" | "nutrition";
-export type CategoryTone = "blue" | "green" | "orange";
+export type CategoryId = string;
 export type Period = "صبح" | "ظهر" | "عصر" | "شب";
 
 export type Category = {
   id: CategoryId;
   label: string;
-  icon: Icon;
+  icon: IconComponent;
   tone: CategoryTone;
 };
 
-/** Plain, serializable payload returned by GET /reminder-categories. */
-export type ApiCategory = { id: string; label: string; tone: string };
-
-export const CATEGORY_IDS: readonly CategoryId[] = [
-  "pill",
-  "activity",
-  "nutrition",
-];
-
-const categoryIcons: Record<CategoryId, Icon> = {
-  pill: PillIcon,
-  activity: WalkingIcon,
-  nutrition: GlassWaterIcon,
-};
-
-const categoryTones: Record<CategoryId, CategoryTone> = {
-  pill: "blue",
-  activity: "green",
-  nutrition: "orange",
-};
-
-export function buildCategories(apiCategories: ApiCategory[]): Category[] {
-  return CATEGORY_IDS.flatMap((id) => {
-    const category = apiCategories.find((item) => item.id === id);
-    if (!category) return [];
-
-    const tone: CategoryTone =
-      category.tone === "green" || category.tone === "orange"
-        ? category.tone
-        : categoryTones[id];
-
-    return [
-      { id, label: category.label, icon: categoryIcons[id], tone },
-    ];
-  });
+/** Builds the client category list from the database-backed categories. */
+export function buildCategories(apiCategories: CategorySummary[]): Category[] {
+  return apiCategories.map((category) => ({
+    id: category.id,
+    label: category.label,
+    icon: getCategoryIcon(category.icon),
+    tone: normalizeCategoryTone(category.tone),
+  }));
 }
 
 export type Reminder = {
   id: string;
-  takeId: string;
   category: CategoryId;
   title: string;
   description: string;

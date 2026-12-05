@@ -23,7 +23,7 @@ import {
 } from "@/shared/ui/chart";
 import { ToggleGroup, ToggleGroupItem } from "@/shared/ui/toggle-group";
 import { symptomChartConfig } from "@/features/overview/constants";
-import type { SymptomPoint } from "@/features/overview/lib/api";
+import type { SymptomPoint } from "@/features/symptoms/lib/summary";
 
 const metrics = [
   { value: "pain", label: "درد" },
@@ -45,12 +45,7 @@ type SymptomsTrendCardProps = {
   monthly: SymptomPoint[];
 };
 
-const toPersianNumber = (value: number) => value.toLocaleString("fa-IR");
-
-export function SymptomsTrendCard({
-  weekly,
-  monthly,
-}: SymptomsTrendCardProps) {
+export function SymptomsTrendCard({ weekly, monthly }: SymptomsTrendCardProps) {
   const [range, setRange] = React.useState<Range>("7d");
   const [metric, setMetric] = React.useState<Metric>("pain");
 
@@ -86,14 +81,15 @@ export function SymptomsTrendCard({
               ? `${point.label} (امروز)`
               : point.label,
           value,
-          display: recorded ? toPersianNumber(point[metric]) : "",
+          display: recorded ? point[metric] : "",
         };
       }),
     [source, metric, range],
   );
 
   const hasAnyRecord = data.some((item) => item.value !== null);
-  const missingCount = data.length - data.filter((item) => item.value !== null).length;
+  const missingCount =
+    data.length - data.filter((item) => item.value !== null).length;
 
   return (
     <GlassCard glass="card" className="xs:p-4 p-3 sm:p-5 lg:p-6">
@@ -153,12 +149,14 @@ export function SymptomsTrendCard({
             <ToggleGroupItem
               key={item.value}
               value={item.value}
-              className="text-primary-800/80 hover:bg-primary-50/70 data-[state=on]:from-primary-100 data-[state=on]:to-primary-50 data-[state=on]:border-primary-300 h-9 gap-1.5 rounded-full px-3 text-xs font-bold data-[state=on]:bg-linear-to-b data-[state=on]:text-primary-900 sm:px-4 sm:text-sm"
+              className="text-primary-800/80 hover:bg-primary-50/70 data-[state=on]:from-primary-100 data-[state=on]:to-primary-50 data-[state=on]:border-primary-300 data-[state=on]:text-primary-900 h-9 gap-1.5 rounded-full px-3 text-xs font-bold data-[state=on]:bg-linear-to-b sm:px-4 sm:text-sm"
             >
               <span
                 aria-hidden="true"
                 className="size-2.5 rounded-full"
-                style={{ backgroundColor: symptomChartConfig[item.value].color }}
+                style={{
+                  backgroundColor: symptomChartConfig[item.value].color,
+                }}
               />
               {item.label}
             </ToggleGroupItem>
@@ -171,13 +169,12 @@ export function SymptomsTrendCard({
           نمودار {metricLabel} را در {rangeLabel} نشان میدهد.
         </p>
         <p>
-          عدد کمتر یعنی علائم خفیفتر؛ ۰ یعنی بدون علائم و ۱۰ یعنی شدیدترین
-          حالت.
+          عدد کمتر یعنی علائم خفیفتر؛ ۰ یعنی بدون علائم و ۱۰ یعنی شدیدترین حالت.
         </p>
         {missingCount > 0 ? (
           <p className="text-subtle-foreground mt-1">
-            در {toPersianNumber(missingCount)} مورد از این بازه علائمی ثبت نشده،
-            بنابراین عددی برای آنها نشان داده نمیشود.
+            در {missingCount} مورد از این بازه علائمی ثبت نشده، بنابراین عددی
+            برای آنها نشان داده نمیشود.
           </p>
         ) : null}
       </div>
@@ -248,7 +245,12 @@ export function SymptomsTrendCard({
             با ثبت علائم امروز، نمودار برای شما نمایش داده میشود و میتوانید
             تغییرات حال خود را در روزهای آینده ببینید.
           </p>
-          <Button asChild variant="secondary" size="sm" className="mt-1 h-9 text-xs">
+          <Button
+            asChild
+            variant="secondary"
+            size="sm"
+            className="mt-1 h-9 text-xs"
+          >
             <Link href="/dashboard/symptoms">ثبت علائم امروز</Link>
           </Button>
         </div>

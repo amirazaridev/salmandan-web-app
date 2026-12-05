@@ -7,15 +7,18 @@ import { Badge } from "@/shared/ui/badge";
 import { buttonVariants } from "@/shared/ui/button";
 import { GlassCard } from "@/shared/ui/glass-card";
 import { cn } from "@/shared/lib/utils";
-import {
-  articleCategories,
-  type EducationArticle,
-} from "@/features/education/data/education-data";
-import { imageProxyUrl } from "@/features/education/lib/api";
+import { type ArticleCategoryPresentation } from "@/features/education/constants";
+import type { ArticleSummary } from "@/features/education/lib/types";
+import { coverImageUrl } from "@/features/education/lib/cover-image";
 
-export function ArticleCard({ article }: { article: EducationArticle }) {
-  const category = articleCategories[article.category];
-  const imageUrl = imageProxyUrl(article.coverImage);
+export function ArticleCard({
+  article,
+  category,
+}: {
+  article: ArticleSummary;
+  category: ArticleCategoryPresentation;
+}) {
+  const imageUrl = coverImageUrl(article.coverImage);
   const completed = article.progress === 100;
 
   return (
@@ -60,7 +63,11 @@ export function ArticleCard({ article }: { article: EducationArticle }) {
             <span className="absolute inset-0 bg-linear-to-t from-white/20 to-transparent" />
             {completed && (
               <span className="bg-success absolute top-1 right-1 z-10 flex size-6 items-center justify-center rounded-full text-white shadow-md">
-                <HugeiconsIcon icon={Tick02Icon} className="size-3.5" strokeWidth={3} />
+                <HugeiconsIcon
+                  icon={Tick02Icon}
+                  className="size-3.5"
+                  strokeWidth={3}
+                />
               </span>
             )}
           </div>
@@ -73,18 +80,26 @@ export function ArticleCard({ article }: { article: EducationArticle }) {
                   category.badgeClassName,
                 )}
               >
-                <HugeiconsIcon icon={category.icon} className="size-3" strokeWidth={2.2} />
+                <HugeiconsIcon
+                  icon={category.icon}
+                  className="size-3"
+                  strokeWidth={2.2}
+                />
                 {category.label}
               </Badge>
 
-              <h3 className="text-foreground-strong group-hover:text-primary-800 mt-1.5 line-clamp-2 text-sm leading-snug font-bold transition-colors duration-300 xs:text-base">
+              <h3 className="text-foreground-strong group-hover:text-primary-800 xs:text-base mt-1.5 line-clamp-2 text-sm leading-snug font-bold transition-colors duration-300">
                 {article.title}
               </h3>
             </div>
 
             <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1.5">
               <span className="text-subtle-foreground flex shrink-0 items-center gap-1 text-xs">
-                <HugeiconsIcon icon={Clock01Icon} className="size-3.5" strokeWidth={1.8} />
+                <HugeiconsIcon
+                  icon={Clock01Icon}
+                  className="size-3.5"
+                  strokeWidth={1.8}
+                />
                 {article.readMinutes} دقیقه
               </span>
 

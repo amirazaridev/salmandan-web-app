@@ -3,16 +3,30 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
-import { ApiError, apiFetch } from "@/server/http/api-server";
-import { getReminderDay } from "@/features/reminders/lib/api";
 import type { Reminder } from "@/features/reminders/data/reminders";
+import {
+  loadReminderDay,
+  toReminder,
+} from "@/features/reminders/lib/load-reminders";
+import { normalizeTime, periodFromTime } from "@/shared/lib/time";
+import { requireUser } from "@/server/auth/session";
+import {
+  createReminder,
+  deleteReminder,
+  updateReminder,
+} from "@/server/repositories/reminder.repository";
+import type { ActionResult } from "@/shared/types/action-result";
 
 const writeSchema = z.object({
   title: z.string().trim().min(1, "نام برنامه را وارد کنید.").max(60),
   description: z.string().trim().max(200).optional().default(""),
-  category: z.enum(["pill", "activity", "nutrition"]),
+  category: z
+    .string()
+    .trim()
+    .min(1, "دسته‌بندی برنامه را انتخاب کنید.")
+    .max(20),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "تاریخ نامعتبر است."),
-  time: z.string().regex(/^\d{2}:\d{2}$/, "ساعت نامعتبر است."),
+  time: z.string().regex(/^\d{1,2}:\d{2}$/, "ساعت نامعتبر است."),
 });
 
 const patchSchema = writeSchema.partial().extend({
@@ -22,26 +36,13 @@ const patchSchema = writeSchema.partial().extend({
 export type ReminderWriteInput = z.infer<typeof writeSchema>;
 export type ReminderPatchInput = z.infer<typeof patchSchema>;
 
-export type ReminderActionResult<T> =
-  | { ok: true; data: T }
-  | { ok: false; message: string; errors?: Record<string, string[]> };
+export type ReminderActionResult<T> = ActionResult<T>;
 
-function fail(error: unknown): ReminderActionResult<never> {
-  if (error instanceof ApiError) {
-    return { ok: false, message: error.message, errors: error.errors };
-  }
-
-  return {
-    ok: false,
-    message: "ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.",
-  };
-}
-
-function invalid(error: z.ZodError): ReminderActionResult<never> {
-  const errors: Record<string, string[]> = {};
+function invalid(error: z.ZodError): ActionResult<never> {
+  const errors: Record<string, string> = {};
   for (const issue of error.issues) {
     const key = String(issue.path[0] ?? "form");
-    errors[key] = [...(errors[key] ?? []), issue.message];
+    if (!errors[key]) errors[key] = issue.message;
   }
 
   return { ok: false, message: "ورودی‌های برنامه معتبر نیستند.", errors };
@@ -49,6 +50,7 @@ function invalid(error: z.ZodError): ReminderActionResult<never> {
 
 function revalidateReminders(): void {
   revalidatePath("/dashboard/reminders");
+  revalidatePath("/dashboard");
 }
 
 export async function getRemindersForDateAction(
@@ -58,12 +60,8 @@ export async function getRemindersForDateAction(
     return { ok: false, message: "تاریخ نامعتبر است." };
   }
 
-  try {
-    const day = await getReminderDay(date);
-    return { ok: true, data: day.items };
-  } catch (error) {
-    return fail(error);
-  }
+  const day = await loadReminderDay(date);
+  return { ok: true, data: day.items };
 }
 
 export async function createReminderAction(
@@ -72,16 +70,24 @@ export async function createReminderAction(
   const parsed = writeSchema.safeParse(input);
   if (!parsed.success) return invalid(parsed.error);
 
-  try {
-    const { data } = await apiFetch<Reminder>("/reminders", {
-      method: "POST",
-      body: JSON.stringify(parsed.data),
-    });
-    revalidateReminders();
-    return { ok: true, data };
-  } catch (error) {
-    return fail(error);
+  const time = normalizeTime(parsed.data.time);
+  if (!time) {
+    return { ok: false, message: "ساعت معتبری وارد کنید." };
   }
+
+  const user = await requireUser();
+  const reminder = await createReminder(user.id, {
+    ...parsed.data,
+    time,
+    period: periodFromTime(time),
+  });
+
+  if (!reminder) {
+    return { ok: false, message: "دسته‌بندی انتخابی معتبر نیست." };
+  }
+
+  revalidateReminders();
+  return { ok: true, data: toReminder(reminder) };
 }
 
 export async function updateReminderAction(
@@ -98,16 +104,27 @@ export async function updateReminderAction(
     return { ok: false, message: "تغییری برای ذخیره وجود ندارد." };
   }
 
-  try {
-    const { data } = await apiFetch<Reminder>(`/reminders/${id}`, {
-      method: "PATCH",
-      body: JSON.stringify(parsed.data),
-    });
-    revalidateReminders();
-    return { ok: true, data };
-  } catch (error) {
-    return fail(error);
+  const time =
+    parsed.data.time === undefined
+      ? undefined
+      : normalizeTime(parsed.data.time);
+
+  if (time === null) {
+    return { ok: false, message: "ساعت معتبری وارد کنید." };
   }
+
+  const user = await requireUser();
+  const reminder = await updateReminder(user.id, Number(id), {
+    ...parsed.data,
+    ...(time ? { time, period: periodFromTime(time) } : {}),
+  });
+
+  if (!reminder) {
+    return { ok: false, message: "برنامه موردنظر پیدا نشد." };
+  }
+
+  revalidateReminders();
+  return { ok: true, data: toReminder(reminder) };
 }
 
 export async function deleteReminderAction(
@@ -117,11 +134,13 @@ export async function deleteReminderAction(
     return { ok: false, message: "شناسه برنامه معتبر نیست." };
   }
 
-  try {
-    await apiFetch(`/reminders/${id}`, { method: "DELETE" });
-    revalidateReminders();
-    return { ok: true, data: null };
-  } catch (error) {
-    return fail(error);
+  const user = await requireUser();
+  const deleted = await deleteReminder(user.id, Number(id));
+
+  if (!deleted) {
+    return { ok: false, message: "برنامه موردنظر پیدا نشد." };
   }
+
+  revalidateReminders();
+  return { ok: true, data: null };
 }

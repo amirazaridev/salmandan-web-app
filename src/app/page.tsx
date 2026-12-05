@@ -7,7 +7,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
 import Logo from "@/shared/ui/logo";
 import Container from "@/shared/ui/container";
-import { redirectIfAuthenticated } from "@/server/http/api-server";
+import { redirectIfAuthenticated } from "@/server/auth/session-cookie";
 
 export default async function LandingPage() {
   await redirectIfAuthenticated();
@@ -24,7 +24,7 @@ export default async function LandingPage() {
 
       <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 md:px-10 md:pb-10">
         <div className="relative flex flex-1 flex-col md:grid md:grid-cols-2 md:items-center md:gap-10 md:py-10 lg:gap-16 lg:py-12">
-          <div className="relative z-10 pt-5 xs:pt-10 md:pt-0">
+          <div className="xs:pt-10 relative z-10 pt-5 md:pt-0">
             <Logo variants="landing" />
 
             {/* Hero Desktop */}
@@ -64,7 +64,7 @@ export default async function LandingPage() {
         <FeatureCarousel />
 
         {/* Hero Mobile */}
-        <div className="relative z-30 mb- flex flex-col items-center gap-3 md:hidden">
+        <div className="mb- relative z-30 flex flex-col items-center gap-3 md:hidden">
           <Button asChild variant="primary" size="full">
             <Link href="/signup">
               شروع کنید

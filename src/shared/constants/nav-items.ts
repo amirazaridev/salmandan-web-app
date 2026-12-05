@@ -19,4 +19,3 @@ export const navItems = [
 ] as const;
 
 export const HOME_HREF = "/dashboard";
-

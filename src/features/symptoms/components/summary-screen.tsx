@@ -11,11 +11,11 @@ import { GlassCard } from "@/shared/ui/glass-card";
 import { cn } from "@/shared/lib/utils";
 import {
   getOptionLabel,
-  hasSafetyFlag,
   type Answers,
   type Question,
 } from "@/features/symptoms/data/questions";
-import type { SymptomRecordDTO } from "@/features/symptoms/actions/save-symptoms";
+import { hasSafetyFlag } from "@/features/symptoms/lib/scoring";
+import type { SymptomRecordDTO } from "@/features/symptoms/lib/types";
 import { SafetyNotice } from "@/features/symptoms/components/safety-notice";
 
 type SummaryScreenProps = {
@@ -40,7 +40,7 @@ export function SummaryScreen({
 
   return (
     <div className="flex flex-col gap-4">
-      <GlassCard glass="card" className="px-4 py-6 sm:px-5 overflow-visible">
+      <GlassCard glass="card" className="overflow-visible px-4 py-6 sm:px-5">
         <span className="bg-success -mt-11 mb-3 flex size-14 items-center justify-center rounded-full text-white shadow-md ring-4 ring-white/70">
           <HugeiconsIcon
             icon={CheckmarkCircle01Icon}
@@ -64,7 +64,7 @@ export function SummaryScreen({
               key={step.id}
               className={cn(
                 "flex items-center justify-between gap-3 px-3 py-2.5 text-sm",
-                index > 0 && "border-t border-primary-100/70",
+                index > 0 && "border-primary-100/70 border-t",
               )}
             >
               <span className="text-foreground-strong font-semibold">
@@ -77,7 +77,7 @@ export function SummaryScreen({
           ))}
         </div>
 
-        <p className="mt-4 rounded-2xl bg-primary-50/85 px-3 py-2.5 text-xs leading-relaxed text-primary-800">
+        <p className="bg-primary-50/85 text-primary-800 mt-4 rounded-2xl px-3 py-2.5 text-xs leading-relaxed">
           {safety
             ? "لطفاً به هشدار ایمنی زیر توجه کنید و در صورت نیاز تماس بگیرید."
             : "وضعیت کلی شما در این روز خوب به نظر میرسد. از ثبت علائم خود متشکریم."}
@@ -106,7 +106,11 @@ export function SummaryScreen({
           disabled={saving}
           className="h-12 gap-1.5 text-sm"
         >
-          <HugeiconsIcon icon={Tick01Icon} className="size-4" strokeWidth={2.5} />
+          <HugeiconsIcon
+            icon={Tick01Icon}
+            className="size-4"
+            strokeWidth={2.5}
+          />
           {saving
             ? editing
               ? "در حال ذخیره..."

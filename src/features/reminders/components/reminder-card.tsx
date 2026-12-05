@@ -16,27 +16,8 @@ import {
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
 import { cn } from "@/shared/lib/utils";
-import type {
-  Category,
-  CategoryTone,
-  Reminder,
-} from "@/features/reminders/data/reminders";
-import { formatTimeFa } from "@/features/reminders/lib/time";
-
-const toneClasses: Record<CategoryTone, { surface: string; icon: string }> = {
-  blue: {
-    surface: "from-primary-100/90 to-primary-50/70",
-    icon: "text-primary-600",
-  },
-  green: {
-    surface: "from-success-soft to-success/10",
-    icon: "text-success",
-  },
-  orange: {
-    surface: "from-warning-soft to-warning/10",
-    icon: "text-warning",
-  },
-};
+import { CATEGORY_TONE_STYLES } from "@/shared/constants/category-tones";
+import type { Category, Reminder } from "@/features/reminders/data/reminders";
 
 type ReminderCardProps = {
   reminder: Reminder;
@@ -55,7 +36,7 @@ export function ReminderCard({
   onDelete,
   pending = false,
 }: ReminderCardProps) {
-  const tone = toneClasses[category.tone];
+  const tone = CATEGORY_TONE_STYLES[category.tone];
   const done = reminder.done;
 
   return (
@@ -105,7 +86,7 @@ export function ReminderCard({
                 className="size-3.5"
                 strokeWidth={1.9}
               />
-              {formatTimeFa(reminder.time)} {reminder.period}
+              {reminder.time} {reminder.period}
             </span>
           </div>
 

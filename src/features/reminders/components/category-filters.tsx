@@ -3,10 +3,7 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 
 import { cn } from "@/shared/lib/utils";
-import type {
-  Category,
-  CategoryId,
-} from "@/features/reminders/data/reminders";
+import type { Category, CategoryId } from "@/features/reminders/data/reminders";
 
 export type FilterValue = CategoryId | "all";
 
@@ -36,7 +33,7 @@ export function CategoryFilters({
     <div
       role="group"
       aria-label="فیلتر دستههای برنامه"
-      className="flex gap-2 overflow-x-auto pb-1 scrollbar-none [&::-webkit-scrollbar]:hidden"
+      className="flex scrollbar-none gap-2 overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden"
     >
       {options.map((option) => {
         const selected = active === option.value;
@@ -49,10 +46,10 @@ export function CategoryFilters({
             aria-pressed={selected}
             onClick={() => onChange(option.value)}
             className={cn(
-              "flex shrink-0 items-center gap-1.5 rounded-pill border px-3 py-2 text-xs font-semibold transition-all duration-300 active:scale-95",
+              "rounded-pill flex shrink-0 items-center gap-1.5 border px-3 py-2 text-xs font-semibold transition-all duration-300 active:scale-95",
               selected
-                ? "border-primary-600 bg-primary-600 text-white shadow-primary"
-                : "border-white/70 bg-white/65 text-primary-700 hover:bg-white/90",
+                ? "border-primary-600 bg-primary-600 shadow-primary text-white"
+                : "text-primary-700 border-white/70 bg-white/65 hover:bg-white/90",
             )}
           >
             {category ? (
@@ -66,7 +63,9 @@ export function CategoryFilters({
             <span
               className={cn(
                 "flex size-5 items-center justify-center rounded-full text-xs font-bold",
-                selected ? "bg-white/25 text-white" : "bg-primary-100/80 text-primary-700",
+                selected
+                  ? "bg-white/25 text-white"
+                  : "bg-primary-100/80 text-primary-700",
               )}
             >
               {counts[option.value]}

@@ -1,5 +1,6 @@
 import "server-only";
 
+import type { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/server/db";
 
 export function findUserByNationalCode(nationalCode: string) {
@@ -20,32 +21,13 @@ export async function isNationalCodeTaken(
   return user !== null;
 }
 
-export type CreateUserInput = {
-  fullName: string;
-  nationalCode: string;
-  password: string;
-  age: number | null;
-  gender: string | null;
-  cancerType: string | null;
-  treatmentStage: string | null;
-  phone: string | null;
-  address: string | null;
-};
-
-export function createUser(input: CreateUserInput) {
+export function createUser(input: Prisma.UserUncheckedCreateInput) {
   return prisma.user.create({ data: input });
 }
 
-export type UpdateUserProfileInput = {
-  fullName: string;
-  age: number | null;
-  gender: string | null;
-  cancerType: string | null;
-  treatmentStage: string | null;
-  phone: string | null;
-  address: string | null;
-};
-
-export function updateUserProfile(id: number, data: UpdateUserProfileInput) {
+export function updateUserProfile(
+  id: number,
+  data: Prisma.UserUncheckedUpdateInput,
+) {
   return prisma.user.update({ where: { id }, data });
 }
