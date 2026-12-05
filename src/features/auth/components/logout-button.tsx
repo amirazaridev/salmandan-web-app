@@ -7,6 +7,7 @@ import { Loading03Icon, Logout01Icon } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
 
 import { logoutAction } from "@/features/auth/actions/logout";
+import { AUTH_MESSAGES } from "@/shared/constants/messages";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 
@@ -56,7 +57,7 @@ export function LogoutButton({
       router.refresh();
     } catch {
       setLoading(false);
-      toast.error("خروج از حساب انجام نشد.");
+      toast.error(AUTH_MESSAGES.logoutFailed);
     }
   }
 

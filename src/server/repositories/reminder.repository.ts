@@ -3,18 +3,11 @@ import "server-only";
 import type { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/server/db";
 import type { CategorySummary } from "@/shared/types/category";
+import type { Reminder } from "@/shared/types/reminder";
+import { dayKeyToUtcDate } from "@/shared/lib/date";
+import { periodFromTime } from "@/shared/lib/time";
 
-export type ReminderEntity = {
-  id: string;
-  category: string;
-  title: string;
-  description: string;
-  time: string;
-  period: string;
-  done: boolean;
-};
-
-export type ReminderWriteInput = {
+export type CreateReminderParams = {
   category: string;
   title: string;
   description?: string;
@@ -24,29 +17,25 @@ export type ReminderWriteInput = {
   done?: boolean;
 };
 
-export type ReminderPatchInput = Partial<ReminderWriteInput>;
+export type UpdateReminderParams = Partial<CreateReminderParams>;
 
 type ReminderWithCategory = Prisma.ReminderGetPayload<{
   include: { category: { select: { slug: true } } };
 }>;
-
-function toDate(dayKey: string): Date {
-  return new Date(`${dayKey}T00:00:00.000Z`);
-}
 
 function toId(id: string | number): number | null {
   const parsed = typeof id === "number" ? id : Number(id);
   return Number.isInteger(parsed) && parsed > 0 ? parsed : null;
 }
 
-function mapReminder(reminder: ReminderWithCategory): ReminderEntity {
+function mapReminder(reminder: ReminderWithCategory): Reminder {
   return {
     id: String(reminder.id),
     category: reminder.category.slug,
     title: reminder.title,
     description: reminder.description ?? "",
     time: reminder.time,
-    period: reminder.period,
+    period: periodFromTime(reminder.time),
     done: reminder.isDone,
   };
 }
@@ -67,9 +56,9 @@ export async function listReminderCategories(): Promise<CategorySummary[]> {
 export async function listRemindersForDate(
   userId: number,
   dayKey: string,
-): Promise<ReminderEntity[]> {
+): Promise<Reminder[]> {
   const reminders = await prisma.reminder.findMany({
-    where: { userId, date: toDate(dayKey) },
+    where: { userId, date: dayKeyToUtcDate(dayKey) },
     orderBy: [{ time: "asc" }, { id: "asc" }],
     include: { category: { select: { slug: true } } },
   });
@@ -79,8 +68,8 @@ export async function listRemindersForDate(
 
 export async function createReminder(
   userId: number,
-  input: ReminderWriteInput,
-): Promise<ReminderEntity | null> {
+  input: CreateReminderParams,
+): Promise<Reminder | null> {
   const category = await prisma.reminderCategory.findUnique({
     where: { slug: input.category },
     select: { id: true },
@@ -94,7 +83,7 @@ export async function createReminder(
       categoryId: category.id,
       title: input.title,
       description: input.description || null,
-      date: toDate(input.date),
+      date: dayKeyToUtcDate(input.date),
       time: input.time,
       period: input.period,
       isDone: input.done ?? false,
@@ -108,8 +97,8 @@ export async function createReminder(
 export async function updateReminder(
   userId: number,
   id: string | number,
-  patch: ReminderPatchInput,
-): Promise<ReminderEntity | null> {
+  patch: UpdateReminderParams,
+): Promise<Reminder | null> {
   const reminderId = toId(id);
   if (reminderId === null) return null;
 
@@ -140,7 +129,9 @@ export async function updateReminder(
       ...(patch.description !== undefined
         ? { description: patch.description || null }
         : {}),
-      ...(patch.date !== undefined ? { date: toDate(patch.date) } : {}),
+      ...(patch.date !== undefined
+        ? { date: dayKeyToUtcDate(patch.date) }
+        : {}),
       ...(patch.time !== undefined ? { time: patch.time } : {}),
       ...(patch.period !== undefined ? { period: patch.period } : {}),
       ...(patch.done !== undefined ? { isDone: patch.done } : {}),

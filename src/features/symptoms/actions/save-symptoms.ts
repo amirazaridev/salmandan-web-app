@@ -9,18 +9,21 @@ import {
 } from "@/features/symptoms/data/catalog";
 import { hasSafetyFlag, symptomScores } from "@/features/symptoms/lib/scoring";
 import type { SymptomRecordDTO } from "@/features/symptoms/lib/types";
-import { requireUser } from "@/server/auth/session";
+import { getRequiredUser } from "@/server/auth/session";
 import { logError } from "@/server/lib/logger";
 import { upsertSymptom } from "@/server/repositories/symptom.repository";
-import type { ActionResult } from "@/shared/types/action-result";
+import { SYMPTOM_MESSAGES } from "@/shared/constants/messages";
 import { dayKeyInTehran } from "@/shared/lib/date";
+import type { ActionResult } from "@/shared/types/action-result";
 
 export type SaveSymptomsResult = ActionResult<SymptomRecordDTO>;
 
 export async function saveSymptomsAction(
   answers: Answers,
 ): Promise<SaveSymptomsResult> {
-  const user = await requireUser();
+  const auth = await getRequiredUser();
+  if (!auth.ok) return auth.error;
+
   const clean: Record<string, string> = {};
   const errors: Record<string, string> = {};
 
@@ -29,7 +32,7 @@ export async function saveSymptomsAction(
     if (!isKnownQuestionId(id)) continue;
 
     if (!isAllowedAnswer(id, value)) {
-      errors[id] = "پاسخ انتخاب‌شده معتبر نیست.";
+      errors[id] = SYMPTOM_MESSAGES.invalidAnswer;
       continue;
     }
 
@@ -39,14 +42,14 @@ export async function saveSymptomsAction(
   if (Object.keys(errors).length > 0) {
     return {
       ok: false,
-      message: "برخی پاسخ‌ها معتبر نیستند.",
+      message: SYMPTOM_MESSAGES.invalidAnswers,
       errors,
     };
   }
 
   try {
     const record = await upsertSymptom(
-      user.id,
+      auth.user.id,
       dayKeyInTehran(),
       clean,
       symptomScores(clean),
@@ -59,10 +62,10 @@ export async function saveSymptomsAction(
     return {
       ok: true,
       data: record,
-      message: "علائم امروز ثبت شد.",
+      message: SYMPTOM_MESSAGES.saved,
     };
   } catch (error) {
-    logError("symptoms.save", error, { userId: user.id });
-    return { ok: false, message: "ثبت علائم با خطا مواجه شد." };
+    logError("symptoms.save", error, { userId: auth.user.id });
+    return { ok: false, message: SYMPTOM_MESSAGES.saveFailed };
   }
 }

@@ -29,6 +29,14 @@ export function timeKeyInTehran(date: Date = new Date()): string {
   return clockFormatter.format(date);
 }
 
+export function dayKeyToUtcDate(dayKey: string): Date {
+  return new Date(`${dayKey}T00:00:00.000Z`);
+}
+
+export function utcDateToDayKey(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}
+
 function dayKeyToDate(dayKey: string): Date {
   const [year = 0, month = 1, day = 1] = dayKey.split("-").map(Number);
   return new Date(Date.UTC(year, month - 1, day, 12));

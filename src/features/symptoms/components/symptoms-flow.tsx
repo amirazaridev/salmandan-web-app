@@ -29,6 +29,7 @@ import {
   saveDraft,
 } from "@/features/symptoms/lib/draft";
 import { dayKeyInTehran } from "@/shared/lib/date";
+import { SYMPTOM_MESSAGES } from "@/shared/constants/messages";
 import { QuestionStep } from "@/features/symptoms/components/question-step";
 import { SafetyNotice } from "@/features/symptoms/components/safety-notice";
 import {
@@ -185,7 +186,12 @@ export function SymptomsFlow({
     const result = await saveSymptomsAction(answers);
 
     if (!result.ok) {
-      toast.error(result.message ?? "ثبت علائم با خطا مواجه شد.");
+      if (result.unauthorized) {
+        router.replace("/login");
+        return;
+      }
+
+      toast.error(result.message ?? SYMPTOM_MESSAGES.saveFailed);
       setSaving(false);
       return;
     }

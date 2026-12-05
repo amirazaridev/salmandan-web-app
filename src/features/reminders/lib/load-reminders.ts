@@ -1,7 +1,5 @@
 import "server-only";
 
-import type { Reminder } from "@/features/reminders/data/reminders";
-import { hasTimePassed, periodFromTime } from "@/shared/lib/time";
 import type {
   ReminderDay,
   TodayMedications,
@@ -10,30 +8,20 @@ import { requireUser } from "@/server/auth/session";
 import {
   listReminderCategories,
   listRemindersForDate,
-  type ReminderEntity,
 } from "@/server/repositories/reminder.repository";
 import type { CategorySummary } from "@/shared/types/category";
 import { dayKeyInTehran, timeKeyInTehran } from "@/shared/lib/date";
-
-export function toReminder(entity: ReminderEntity): Reminder {
-  return {
-    id: entity.id,
-    category: entity.category,
-    title: entity.title,
-    description: entity.description,
-    time: entity.time,
-    period: periodFromTime(entity.time),
-    done: entity.done,
-  };
-}
+import { hasTimePassed } from "@/shared/lib/time";
 
 export async function loadReminderCategories(): Promise<CategorySummary[]> {
   return listReminderCategories();
 }
 
-export async function loadReminderDay(date: string): Promise<ReminderDay> {
-  const user = await requireUser();
-  const items = (await listRemindersForDate(user.id, date)).map(toReminder);
+export async function loadReminderDay(
+  userId: number,
+  date: string,
+): Promise<ReminderDay> {
+  const items = await listRemindersForDate(userId, date);
 
   return {
     date,
@@ -44,7 +32,8 @@ export async function loadReminderDay(date: string): Promise<ReminderDay> {
 }
 
 export async function loadTodayMedications(): Promise<TodayMedications> {
-  const day = await loadReminderDay(dayKeyInTehran());
+  const user = await requireUser();
+  const day = await loadReminderDay(user.id, dayKeyInTehran());
   const now = timeKeyInTehran();
 
   const items = day.items.filter(

@@ -3,21 +3,35 @@ import type { NextRequest } from "next/server";
 import { TOKEN_COOKIE } from "@/server/auth/auth-cookie";
 import { verifySessionToken } from "@/server/auth/jwt";
 
-export async function proxy(request: NextRequest) {
-  const token = request.cookies.get(TOKEN_COOKIE)?.value;
-  const { pathname } = request.nextUrl;
+const AUTH_ROUTES = ["/login", "/signup"];
 
-  if (!pathname.startsWith("/dashboard")) {
+export async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  const token = request.cookies.get(TOKEN_COOKIE)?.value;
+
+  const isDashboard = pathname.startsWith("/dashboard");
+  const isAuthRoute = AUTH_ROUTES.includes(pathname);
+
+  if (!isDashboard && !isAuthRoute) {
     return NextResponse.next();
   }
 
-  if (!token) {
-    return NextResponse.redirect(new URL("/login", request.url));
+  if (isDashboard) {
+    if (!token) {
+      return NextResponse.redirect(new URL("/login", request.url));
+    }
+
+    if (!(await verifySessionToken(token))) {
+      const response = NextResponse.redirect(new URL("/login", request.url));
+      response.cookies.delete(TOKEN_COOKIE);
+      return response;
+    }
+
+    return NextResponse.next();
   }
 
-  const isValid = await verifySessionToken(token);
-  if (!isValid) {
-    const response = NextResponse.redirect(new URL("/login", request.url));
+  if (token && !(await verifySessionToken(token))) {
+    const response = NextResponse.next();
     response.cookies.delete(TOKEN_COOKIE);
     return response;
   }
@@ -26,5 +40,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*"],
+  matcher: ["/dashboard/:path*", "/login", "/signup"],
 };

@@ -1,18 +1,17 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
 
 import {
   profileSchema,
   type ProfileValues,
 } from "@/features/profile/schemas/profile.schema";
-import { getCurrentUser } from "@/server/auth/session";
-import { clearTokenCookie } from "@/server/auth/session-cookie";
+import { getRequiredUser } from "@/server/auth/session";
 import { logError } from "@/server/lib/logger";
 import { updateUserProfile } from "@/server/repositories/user.repository";
-import type { ActionResult } from "@/shared/types/action-result";
+import { COMMON_MESSAGES, PROFILE_MESSAGES } from "@/shared/constants/messages";
 import { toZodFieldErrors } from "@/shared/lib/form-errors";
+import type { ActionResult } from "@/shared/types/action-result";
 
 export type UpdateProfileResult = ActionResult<null>;
 
@@ -23,21 +22,18 @@ export async function updateProfileAction(
   if (!parsed.success) {
     return {
       ok: false,
-      message: "اطلاعات وارد شده معتبر نیستند.",
+      message: COMMON_MESSAGES.invalidData,
       errors: toZodFieldErrors(parsed.error),
     };
   }
 
-  const currentUser = await getCurrentUser();
-  if (!currentUser) {
-    await clearTokenCookie();
-    redirect("/login");
-  }
+  const auth = await getRequiredUser();
+  if (!auth.ok) return auth.error;
 
   const data = parsed.data;
 
   try {
-    await updateUserProfile(currentUser.id, {
+    await updateUserProfile(auth.user.id, {
       fullName: data.fullName,
       age: data.age === "" ? null : Number(data.age),
       gender: data.gender || null,
@@ -47,10 +43,10 @@ export async function updateProfileAction(
       address: data.address || null,
     });
   } catch (error) {
-    logError("profile.update", error, { userId: currentUser.id });
-    return { ok: false, message: "ذخیره پروفایل با خطا مواجه شد." };
+    logError("profile.update", error, { userId: auth.user.id });
+    return { ok: false, message: PROFILE_MESSAGES.saveFailed };
   }
 
   revalidatePath("/dashboard/profile");
-  return { ok: true, data: null, message: "پروفایل با موفقیت به‌روز شد." };
+  return { ok: true, data: null, message: PROFILE_MESSAGES.saved };
 }

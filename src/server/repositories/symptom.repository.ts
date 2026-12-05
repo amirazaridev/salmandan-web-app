@@ -1,6 +1,7 @@
 import "server-only";
 
 import { prisma } from "@/server/db";
+import { dayKeyToUtcDate, utcDateToDayKey } from "@/shared/lib/date";
 
 export type SymptomRecordEntity = {
   id: number;
@@ -18,14 +19,6 @@ export type SymptomScoresInput = {
   nausea: number;
 };
 
-function toDate(dayKey: string): Date {
-  return new Date(`${dayKey}T00:00:00.000Z`);
-}
-
-function toDayKey(date: Date): string {
-  return date.toISOString().slice(0, 10);
-}
-
 function mapRecord(record: {
   id: number;
   date: Date;
@@ -37,7 +30,7 @@ function mapRecord(record: {
 }): SymptomRecordEntity {
   return {
     id: record.id,
-    date: toDayKey(record.date),
+    date: utcDateToDayKey(record.date),
     answers: (record.answers ?? {}) as Record<string, string>,
     pain: record.pain?.toNumber() ?? null,
     fatigue: record.fatigue?.toNumber() ?? null,
@@ -64,7 +57,7 @@ export async function findSymptomByDate(
   dayKey: string,
 ): Promise<SymptomRecordEntity | null> {
   const record = await prisma.symptomRecord.findUnique({
-    where: { userId_date: { userId, date: toDate(dayKey) } },
+    where: { userId_date: { userId, date: dayKeyToUtcDate(dayKey) } },
   });
 
   return record ? mapRecord(record) : null;
@@ -77,7 +70,7 @@ export async function upsertSymptom(
   scores: SymptomScoresInput,
   safetyFlag: boolean,
 ): Promise<SymptomRecordEntity> {
-  const date = toDate(dayKey);
+  const date = dayKeyToUtcDate(dayKey);
 
   const record = await prisma.symptomRecord.upsert({
     where: { userId_date: { userId, date } },

@@ -1,4 +1,4 @@
-import type { Period } from "@/features/reminders/data/reminders";
+import type { Period } from "@/shared/types/reminder";
 import { toAsciiDigits } from "@/shared/lib/utils";
 
 /** Formats hour/minute as a `HH:MM` string used by the reminders data model. */

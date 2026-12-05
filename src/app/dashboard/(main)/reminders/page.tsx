@@ -5,6 +5,7 @@ import {
   loadReminderCategories,
   loadReminderDay,
 } from "@/features/reminders/lib/load-reminders";
+import { requireUser } from "@/server/auth/session";
 import { dayKeyInTehran } from "@/shared/lib/date";
 
 export const metadata: Metadata = {
@@ -14,10 +15,11 @@ export const metadata: Metadata = {
 
 export default async function RemindersPage() {
   const todayKey = dayKeyInTehran();
+  const user = await requireUser();
 
   const [categories, day] = await Promise.all([
     loadReminderCategories(),
-    loadReminderDay(todayKey),
+    loadReminderDay(user.id, todayKey),
   ]);
 
   return (

@@ -7,7 +7,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
 import Logo from "@/shared/ui/logo";
 import Container from "@/shared/ui/container";
-import { redirectIfAuthenticated } from "@/server/auth/session-cookie";
+import { redirectIfAuthenticated } from "@/server/auth/session";
 
 export default async function LandingPage() {
   await redirectIfAuthenticated();

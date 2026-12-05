@@ -4,9 +4,9 @@ import {
   type CategoryTone,
 } from "@/shared/constants/category-tones";
 import type { CategorySummary } from "@/shared/types/category";
+import type { CategoryId } from "@/shared/types/reminder";
 
-export type CategoryId = string;
-export type Period = "صبح" | "ظهر" | "عصر" | "شب";
+export type { CategoryId, Period, Reminder } from "@/shared/types/reminder";
 
 export type Category = {
   id: CategoryId;
@@ -24,13 +24,3 @@ export function buildCategories(apiCategories: CategorySummary[]): Category[] {
     tone: normalizeCategoryTone(category.tone),
   }));
 }
-
-export type Reminder = {
-  id: string;
-  category: CategoryId;
-  title: string;
-  description: string;
-  time: string;
-  period: Period;
-  done: boolean;
-};

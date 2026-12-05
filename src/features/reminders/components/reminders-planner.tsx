@@ -7,6 +7,7 @@ import {
   useState,
   useTransition,
 } from "react";
+import { useRouter } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Add01Icon, CalendarCheckIcon } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
@@ -23,6 +24,7 @@ import {
   type Reminder,
 } from "@/features/reminders/data/reminders";
 import type { CategorySummary } from "@/shared/types/category";
+import { REMINDER_MESSAGES } from "@/shared/constants/messages";
 import { formatTimeValue } from "@/shared/lib/time";
 import {
   CategoryFilters,
@@ -75,10 +77,23 @@ export function RemindersPlanner({
   const [selectedDayKey, setSelectedDayKey] = useState(initialTodayKey);
   const [drawer, setDrawer] = useState<DrawerState | null>(null);
   const [isPending, startTransition] = useTransition();
+  const router = useRouter();
 
   const categories = useMemo(
     () => buildCategories(apiCategories),
     [apiCategories],
+  );
+
+  const handleActionFailure = useCallback(
+    (result: { message: string; unauthorized?: boolean }) => {
+      if (result.unauthorized) {
+        router.replace("/login");
+        return;
+      }
+
+      toast.error(result.message);
+    },
+    [router],
   );
 
   useEffect(() => {
@@ -100,7 +115,7 @@ export function RemindersPlanner({
       startTransition(async () => {
         const result = await getRemindersForDateAction(dayKey);
         if (!result.ok) {
-          toast.error(result.message);
+          handleActionFailure(result);
           return;
         }
 
@@ -108,7 +123,7 @@ export function RemindersPlanner({
         setLoadedDays((previous) => new Set(previous).add(dayKey));
       });
     },
-    [loadedDays],
+    [loadedDays, handleActionFailure],
   );
 
   useEffect(() => {
@@ -166,7 +181,7 @@ export function RemindersPlanner({
             entry.id === reminder.id ? reminder : entry,
           ),
         }));
-        toast.error(result.message);
+        handleActionFailure(result);
         return;
       }
 
@@ -230,7 +245,7 @@ export function RemindersPlanner({
             ),
           }));
         }
-        toast.error(result.message);
+        handleActionFailure(result);
         return;
       }
 
@@ -246,7 +261,7 @@ export function RemindersPlanner({
         return { ...current, [dayKey]: next.sort(byTime) };
       });
       toast.success(
-        previous ? "تغییرات برنامه ذخیره شد." : "برنامه جدید افزوده شد.",
+        previous ? REMINDER_MESSAGES.updated : REMINDER_MESSAGES.created,
       );
     });
   };
@@ -267,11 +282,11 @@ export function RemindersPlanner({
           ...previous,
           [dayKey]: [...(previous[dayKey] ?? []), reminder].sort(byTime),
         }));
-        toast.error(result.message);
+        handleActionFailure(result);
         return;
       }
 
-      toast.success("برنامه حذف شد.");
+      toast.success(REMINDER_MESSAGES.deleted);
     });
   };
 

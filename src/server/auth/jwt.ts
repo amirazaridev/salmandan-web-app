@@ -4,6 +4,8 @@ import { SignJWT, jwtVerify } from "jose";
 
 const encoder = new TextEncoder();
 
+const SESSION_ID_CLAIM = "sid";
+
 function getSecret(): Uint8Array {
   const secret = process.env.JWT_SECRET;
   if (!secret) {
@@ -29,12 +31,16 @@ export function tokenLifetimeSeconds(): number {
 
 export type SessionPayload = {
   userId: number;
+  sessionId: string;
 };
 
-export async function signSessionToken(userId: number): Promise<string> {
+export async function signSessionToken(
+  userId: number,
+  sessionId: string,
+): Promise<string> {
   const now = Math.floor(Date.now() / 1000);
 
-  return new SignJWT({})
+  return new SignJWT({ [SESSION_ID_CLAIM]: sessionId })
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(String(userId))
     .setIssuedAt(now)
@@ -53,7 +59,10 @@ export async function verifySessionToken(
     const userId = Number(payload.sub);
     if (!Number.isInteger(userId) || userId <= 0) return null;
 
-    return { userId };
+    const sessionId = payload[SESSION_ID_CLAIM];
+    if (typeof sessionId !== "string" || sessionId.length === 0) return null;
+
+    return { userId, sessionId };
   } catch {
     return null;
   }
