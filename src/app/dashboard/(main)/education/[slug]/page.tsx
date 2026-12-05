@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { ArticleDetail } from "@/features/education/components/article-detail";
+import { ArticleDetail } from "@/features/education/components/article-details";
 import {
   articleCategoryPresentation,
   fallbackArticleCategory,

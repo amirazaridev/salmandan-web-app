@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { BookOpen02Icon } from "@hugeicons/core-free-icons";
 
@@ -18,6 +17,7 @@ import type {
 } from "@/features/education/domain/types";
 import type { CategorySummary } from "@/shared/types/category";
 import { ReadingProgressCard } from "./reading-progress-card";
+import { useMemo, useState } from "react";
 
 type EducationBrowserProps = {
   articles: ArticleSummary[];
@@ -30,9 +30,9 @@ export function EducationBrowser({
   categories,
   summary,
 }: EducationBrowserProps) {
-  const [category, setCategory] = React.useState<string>("all");
+  const [category, setCategory] = useState<string>("all");
 
-  const categoryById = React.useMemo(() => {
+  const categoryById = useMemo(() => {
     const map = new Map<string, ArticleCategoryPresentation>();
     for (const item of categories) {
       const presentation = articleCategoryPresentation(item);
@@ -41,7 +41,7 @@ export function EducationBrowser({
     return map;
   }, [categories]);
 
-  const visibleArticles = React.useMemo(
+  const visibleArticles = useMemo(
     () =>
       category === "all"
         ? articles

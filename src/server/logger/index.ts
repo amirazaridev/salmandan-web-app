@@ -26,7 +26,6 @@ export function logWarn(
   console.warn(`[${scope}] ${message}`, context ?? {});
 }
 
-/** Masks a national code so logs never contain the full identifier. */
 export function maskNationalCode(code: string): string {
   if (code.length <= 4) return "****";
   return `${code.slice(0, 3)}****${code.slice(-2)}`;
