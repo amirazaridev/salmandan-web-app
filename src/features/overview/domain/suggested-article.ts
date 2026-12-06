@@ -5,7 +5,6 @@ export type SuggestedArticle = Pick<
   "slug" | "title" | "excerpt" | "readMinutes" | "progress" | "coverImage"
 >;
 
-/** First unread article, falling back to the first one in the list. */
 export function pickSuggestedArticle(
   articles: ArticleSummary[],
 ): SuggestedArticle | null {

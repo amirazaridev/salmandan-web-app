@@ -63,7 +63,7 @@ export async function endSession(): Promise<void> {
 
 export async function requireUser(): Promise<SessionUser> {
   const user = await getCurrentUser();
-  if (!user) redirect("/login");
+  if (!user) return redirect("/login");
 
   return user;
 }
