@@ -9,10 +9,15 @@ import { GlassCard } from "@/shared/components/ui/glass-card";
 import { coverImageUrl } from "@/features/education/domain/cover-image";
 import type { SuggestedArticle } from "@/features/overview/domain/suggested-article";
 
-const fallbackImage = "/images/article-fallback-cover.png";
+const FALLBACK_COVER_IMAGE = "/images/article-fallback-cover.png";
 
-export function ArticleCard({ article }: { article: SuggestedArticle }) {
-  const imageUrl = coverImageUrl(article.coverImage) ?? fallbackImage;
+type SuggestedArticleCardProps = {
+  article: SuggestedArticle;
+};
+
+export function SuggestedArticleCard({ article }: SuggestedArticleCardProps) {
+  const imageUrl = coverImageUrl(article.coverImage) ?? FALLBACK_COVER_IMAGE;
+  const hasCustomCover = imageUrl !== FALLBACK_COVER_IMAGE;
 
   return (
     <GlassCard
@@ -56,16 +61,19 @@ export function ArticleCard({ article }: { article: SuggestedArticle }) {
         </div>
 
         <div className="ring-primary-100/60 xs:w-28 relative w-24 shrink-0 overflow-hidden rounded-2xl shadow-sm ring-1 sm:w-32 lg:w-40">
-          <AspectRatio ratio={4 / 4} className="size-full">
+          <AspectRatio ratio={1} className="size-full">
             <Image
               src={imageUrl}
               alt={article.title}
               fill
-              unoptimized={imageUrl !== fallbackImage}
+              unoptimized={hasCustomCover}
               sizes="(max-width: 23.75rem) 6rem, (max-width: 40rem) 7rem, 8rem"
               className="object-cover object-center"
             />
-            <span className="from-primary-900/35 pointer-events-none absolute inset-0 bg-linear-to-t via-transparent to-transparent" />
+            <span
+              aria-hidden="true"
+              className="from-primary-900/35 pointer-events-none absolute inset-0 bg-linear-to-t via-transparent to-transparent"
+            />
           </AspectRatio>
         </div>
       </div>

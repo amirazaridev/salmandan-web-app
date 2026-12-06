@@ -43,7 +43,6 @@ export async function loadTodaySymptoms(): Promise<TodaySymptoms> {
   };
 }
 
-/** Day keys with a check-in, newest first; used by the dashboard trend. */
 export async function loadRecentSymptomDates(): Promise<string[]> {
   const user = await requireUser();
   const records = await listSymptoms(user.id, 30);

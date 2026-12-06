@@ -5,6 +5,7 @@ import { Edit02Icon } from "@hugeicons/core-free-icons";
 import { Button } from "@/shared/components/ui/button";
 import { CircleProgress } from "@/shared/components/ui/circle-progress";
 import { GlassCard } from "@/shared/components/ui/glass-card";
+import { cn } from "@/shared/lib/utils";
 
 type TodaySymptomsCardProps = {
   recorded: boolean;
@@ -12,17 +13,24 @@ type TodaySymptomsCardProps = {
   safetyFlag: boolean;
 };
 
+function getSubtitle({
+  recorded,
+  safetyFlag,
+}: Pick<TodaySymptomsCardProps, "recorded" | "safetyFlag">) {
+  if (safetyFlag) return "لطفاً وضعیت امروز را با تیم درمان در میان بگذارید.";
+  if (recorded) return "وضعیت تکمیل اطلاعات امروز";
+  return "هنوز اطلاعات امروز را کامل نکرده‌اید.";
+}
+
 export function TodaySymptomsCard({
   recorded,
   progress,
   safetyFlag,
 }: TodaySymptomsCardProps) {
   const title = recorded ? "علائم امروز ثبت شد" : "ثبت علائم امروز";
-  const subtitle = safetyFlag
-    ? "لطفاً وضعیت امروز را با تیم درمان در میان بگذارید."
-    : recorded
-      ? "وضعیت تکمیل اطلاعات امروز"
-      : "هنوز اطلاعات امروز را کامل نکرده‌اید.";
+  const subtitle = getSubtitle({ recorded, safetyFlag });
+  const actionLabel = recorded ? "ویرایش" : "ثبت";
+  const actionAriaLabel = recorded ? "ویرایش علائم امروز" : "ثبت علائم امروز";
 
   return (
     <GlassCard glass="card" className="xs:p-4 p-3 sm:p-5">
@@ -32,18 +40,13 @@ export function TodaySymptomsCard({
           variant="secondary"
           className="xs:w-auto xs:px-3 h-9 w-9 shrink-0 gap-1.5 border-white/70 bg-white/50 px-0 text-xs shadow-xs backdrop-blur-sm lg:h-10 lg:px-4 lg:text-sm"
         >
-          <Link
-            href="/dashboard/symptoms"
-            aria-label={recorded ? "ویرایش علائم امروز" : "ثبت علائم امروز"}
-          >
+          <Link href="/dashboard/symptoms" aria-label={actionAriaLabel}>
             <HugeiconsIcon
               icon={Edit02Icon}
               className="size-4"
               strokeWidth={2}
             />
-            <span className="xs:inline hidden">
-              {recorded ? "ویرایش" : "ثبت"}
-            </span>
+            <span className="xs:inline hidden">{actionLabel}</span>
           </Link>
         </Button>
 
@@ -52,11 +55,12 @@ export function TodaySymptomsCard({
             {title}
           </h2>
           <p
-            className={`mt-1 text-xs leading-relaxed sm:text-xs lg:text-sm ${
+            className={cn(
+              "mt-1 text-xs leading-relaxed lg:text-sm",
               safetyFlag
                 ? "text-danger font-semibold"
-                : "text-subtle-foreground"
-            }`}
+                : "text-subtle-foreground",
+            )}
           >
             {subtitle}
           </p>
