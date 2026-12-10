@@ -2,10 +2,12 @@ import "server-only";
 
 import type { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/server/db/prisma";
+import type { ReminderSeriesItem } from "@/features/reminders/domain/types";
 import type { CategorySummary } from "@/shared/types/category";
 import type { Reminder } from "@/shared/types/reminder";
 import { dayKeyToUtcDate } from "@/shared/lib/date";
 import { periodFromTime } from "@/shared/lib/time";
+import { toNumericId } from "@/shared/lib/validation";
 
 export type CreateReminderParams = {
   category: string;
@@ -19,14 +21,21 @@ export type CreateReminderParams = {
 
 export type UpdateReminderParams = Partial<CreateReminderParams>;
 
+export type ReminderMutation =
+  | { ok: true; reminder: Reminder }
+  | { ok: false; reason: "notFound" | "invalidCategory" };
+
+export type ReminderSeriesMutation =
+  | { ok: true; items: ReminderSeriesItem[] }
+  | { ok: false; reason: "invalidCategory" };
+
 type ReminderWithCategory = Prisma.ReminderGetPayload<{
   include: { category: { select: { slug: true } } };
 }>;
 
-function toId(id: string | number): number | null {
-  const parsed = typeof id === "number" ? id : Number(id);
-  return Number.isInteger(parsed) && parsed > 0 ? parsed : null;
-}
+const CATEGORY_INCLUDE = {
+  category: { select: { slug: true } },
+} satisfies Prisma.ReminderInclude;
 
 function mapReminder(reminder: ReminderWithCategory): Reminder {
   return {
@@ -38,6 +47,15 @@ function mapReminder(reminder: ReminderWithCategory): Reminder {
     period: periodFromTime(reminder.time),
     done: reminder.isDone,
   };
+}
+
+async function resolveCategoryId(slug: string): Promise<number | null> {
+  const category = await prisma.reminderCategory.findUnique({
+    where: { slug },
+    select: { id: true },
+  });
+
+  return category?.id ?? null;
 }
 
 export async function listReminderCategories(): Promise<CategorySummary[]> {
@@ -60,71 +78,68 @@ export async function listRemindersForDate(
   const reminders = await prisma.reminder.findMany({
     where: { userId, date: dayKeyToUtcDate(dayKey) },
     orderBy: [{ time: "asc" }, { id: "asc" }],
-    include: { category: { select: { slug: true } } },
+    include: CATEGORY_INCLUDE,
   });
 
   return reminders.map(mapReminder);
 }
 
-export async function createReminder(
+export async function createReminderSeries(
   userId: number,
   input: CreateReminderParams,
-): Promise<Reminder | null> {
-  const category = await prisma.reminderCategory.findUnique({
-    where: { slug: input.category },
-    select: { id: true },
-  });
+  dates: string[],
+): Promise<ReminderSeriesMutation> {
+  const categoryId = await resolveCategoryId(input.category);
+  if (categoryId === null) return { ok: false, reason: "invalidCategory" };
 
-  if (!category) return null;
+  const created = await prisma.$transaction(
+    dates.map((date) =>
+      prisma.reminder.create({
+        data: {
+          userId,
+          categoryId,
+          title: input.title,
+          description: input.description || null,
+          date: dayKeyToUtcDate(date),
+          time: input.time,
+          period: input.period,
+          isDone: false,
+        },
+        include: CATEGORY_INCLUDE,
+      }),
+    ),
+  );
 
-  const reminder = await prisma.reminder.create({
-    data: {
-      userId,
-      categoryId: category.id,
-      title: input.title,
-      description: input.description || null,
-      date: dayKeyToUtcDate(input.date),
-      time: input.time,
-      period: input.period,
-      isDone: input.done ?? false,
-    },
-    include: { category: { select: { slug: true } } },
-  });
-
-  return mapReminder(reminder);
+  return {
+    ok: true,
+    items: created.map((reminder, index) => ({
+      date: dates[index],
+      reminder: mapReminder(reminder),
+    })),
+  };
 }
 
 export async function updateReminder(
   userId: number,
   id: string | number,
   patch: UpdateReminderParams,
-): Promise<Reminder | null> {
-  const reminderId = toId(id);
-  if (reminderId === null) return null;
-
-  const existing = await prisma.reminder.findFirst({
-    where: { id: reminderId, userId },
-    select: { id: true },
-  });
-
-  if (!existing) return null;
+): Promise<ReminderMutation> {
+  const reminderId = toNumericId(id);
+  if (reminderId === null) return { ok: false, reason: "notFound" };
 
   let categoryId: number | undefined;
 
-  if (patch.category) {
-    const category = await prisma.reminderCategory.findUnique({
-      where: { slug: patch.category },
-      select: { id: true },
-    });
+  if (patch.category !== undefined) {
+    const resolved = await resolveCategoryId(patch.category);
+    if (resolved === null) return { ok: false, reason: "invalidCategory" };
 
-    if (!category) return null;
-    categoryId = category.id;
+    categoryId = resolved;
   }
 
-  const reminder = await prisma.reminder.update({
-    where: { id: reminderId },
+  const { count } = await prisma.reminder.updateMany({
+    where: { id: reminderId, userId },
     data: {
-      ...(categoryId ? { categoryId } : {}),
+      ...(categoryId !== undefined ? { categoryId } : {}),
       ...(patch.title !== undefined ? { title: patch.title } : {}),
       ...(patch.description !== undefined
         ? { description: patch.description || null }
@@ -136,21 +151,30 @@ export async function updateReminder(
       ...(patch.period !== undefined ? { period: patch.period } : {}),
       ...(patch.done !== undefined ? { isDone: patch.done } : {}),
     },
-    include: { category: { select: { slug: true } } },
   });
 
-  return mapReminder(reminder);
+  if (count === 0) return { ok: false, reason: "notFound" };
+
+  const reminder = await prisma.reminder.findUnique({
+    where: { id: reminderId },
+    include: CATEGORY_INCLUDE,
+  });
+
+  if (!reminder) return { ok: false, reason: "notFound" };
+
+  return { ok: true, reminder: mapReminder(reminder) };
 }
 
 export async function deleteReminder(
   userId: number,
   id: string | number,
 ): Promise<boolean> {
-  const reminderId = toId(id);
+  const reminderId = toNumericId(id);
   if (reminderId === null) return false;
 
   const result = await prisma.reminder.deleteMany({
     where: { id: reminderId, userId },
   });
+
   return result.count > 0;
 }

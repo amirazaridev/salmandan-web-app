@@ -4,71 +4,96 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
 import { loadReminderDay } from "@/features/reminders/domain/load-reminders";
+import { MAX_REMINDER_RANGE_DAYS } from "@/features/reminders/domain/reminder-range";
+import type { ReminderSeriesItem } from "@/features/reminders/domain/types";
+import { reminderContentSchema } from "@/features/reminders/schemas/reminder.schema";
 import { getRequiredUser } from "@/server/auth/session";
+import { logError } from "@/server/logger";
 import {
-  createReminder,
+  createReminderSeries,
   deleteReminder,
   updateReminder,
+  type ReminderMutation,
 } from "@/features/reminders/server/reminder.repository";
-import { REMINDER_MESSAGES } from "@/shared/constants/messages";
-import { normalizeTime, periodFromTime } from "@/shared/lib/time";
+import {
+  COMMON_MESSAGES,
+  REMINDER_MESSAGES,
+} from "@/shared/constants/messages";
+import { HOME_HREF } from "@/shared/constants/nav-items";
+import { buildDaySpan } from "@/shared/lib/date";
+import { toZodFieldErrors } from "@/shared/lib/form-errors";
+import { normalizeTime, periodFromTime, TIME_PATTERN } from "@/shared/lib/time";
+import {
+  DAY_KEY_PATTERN,
+  isDayKey,
+  isNumericId,
+} from "@/shared/lib/validation";
 import type { ActionResult } from "@/shared/types/action-result";
 import type { Reminder } from "@/shared/types/reminder";
 
-const writeSchema = z.object({
-  title: z.string().trim().min(1, "نام برنامه را وارد کنید.").max(60),
-  description: z.string().trim().max(200).optional().default(""),
-  category: z
-    .string()
-    .trim()
-    .min(1, "دسته‌بندی برنامه را انتخاب کنید.")
-    .max(20),
-  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, REMINDER_MESSAGES.invalidDate),
-  time: z.string().regex(/^\d{1,2}:\d{2}$/, REMINDER_MESSAGES.invalidTime),
+const REMINDERS_PATH = "/dashboard/reminders";
+
+const writeSchema = reminderContentSchema.extend({
+  date: z.string().regex(DAY_KEY_PATTERN, REMINDER_MESSAGES.invalidDate),
+  time: z.string().regex(TIME_PATTERN, REMINDER_MESSAGES.invalidTime),
 });
 
 const patchSchema = writeSchema.partial().extend({
   done: z.boolean().optional(),
 });
 
+const seriesSchema = writeSchema.extend({
+  days: z.number().int().min(1).max(MAX_REMINDER_RANGE_DAYS),
+});
+
 export type ReminderWriteInput = z.infer<typeof writeSchema>;
 export type ReminderPatchInput = z.infer<typeof patchSchema>;
-
-export type ReminderActionResult<T> = ActionResult<T>;
+export type ReminderSeriesInput = z.infer<typeof seriesSchema>;
 
 function invalid(error: z.ZodError): ActionResult<never> {
-  const errors: Record<string, string> = {};
-  for (const issue of error.issues) {
-    const key = String(issue.path[0] ?? "form");
-    if (!errors[key]) errors[key] = issue.message;
-  }
+  return {
+    ok: false,
+    message: REMINDER_MESSAGES.invalidForm,
+    errors: toZodFieldErrors(error),
+  };
+}
 
-  return { ok: false, message: REMINDER_MESSAGES.invalidForm, errors };
+function failureMessage(
+  mutation: Extract<ReminderMutation, { ok: false }>,
+): string {
+  return mutation.reason === "invalidCategory"
+    ? REMINDER_MESSAGES.invalidCategory
+    : REMINDER_MESSAGES.notFound;
 }
 
 function revalidateReminders(): void {
-  revalidatePath("/dashboard/reminders");
-  revalidatePath("/dashboard");
+  revalidatePath(REMINDERS_PATH);
+  revalidatePath(HOME_HREF);
 }
 
 export async function getRemindersForDateAction(
   date: string,
-): Promise<ReminderActionResult<Reminder[]>> {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+): Promise<ActionResult<Reminder[]>> {
+  if (!isDayKey(date)) {
     return { ok: false, message: REMINDER_MESSAGES.invalidDate };
   }
 
   const auth = await getRequiredUser();
   if (!auth.ok) return auth.error;
 
-  const day = await loadReminderDay(auth.user.id, date);
-  return { ok: true, data: day.items };
+  try {
+    const day = await loadReminderDay(auth.user.id, date);
+    return { ok: true, data: day.items };
+  } catch (error) {
+    logError("reminders.list", error, { userId: auth.user.id, date });
+    return { ok: false, message: COMMON_MESSAGES.unexpectedError };
+  }
 }
 
-export async function createReminderAction(
-  input: ReminderWriteInput,
-): Promise<ReminderActionResult<Reminder>> {
-  const parsed = writeSchema.safeParse(input);
+export async function createReminderSeriesAction(
+  input: ReminderSeriesInput,
+): Promise<ActionResult<ReminderSeriesItem[]>> {
+  const parsed = seriesSchema.safeParse(input);
   if (!parsed.success) return invalid(parsed.error);
 
   const time = normalizeTime(parsed.data.time);
@@ -79,25 +104,39 @@ export async function createReminderAction(
   const auth = await getRequiredUser();
   if (!auth.ok) return auth.error;
 
-  const reminder = await createReminder(auth.user.id, {
-    ...parsed.data,
-    time,
-    period: periodFromTime(time),
-  });
+  try {
+    const dates = buildDaySpan(parsed.data.date, parsed.data.days);
 
-  if (!reminder) {
-    return { ok: false, message: REMINDER_MESSAGES.invalidCategory };
+    const mutation = await createReminderSeries(
+      auth.user.id,
+      {
+        category: parsed.data.category,
+        title: parsed.data.title,
+        description: parsed.data.description,
+        date: parsed.data.date,
+        time,
+        period: periodFromTime(time),
+      },
+      dates,
+    );
+
+    if (!mutation.ok) {
+      return { ok: false, message: REMINDER_MESSAGES.invalidCategory };
+    }
+
+    revalidateReminders();
+    return { ok: true, data: mutation.items };
+  } catch (error) {
+    logError("reminders.create", error, { userId: auth.user.id });
+    return { ok: false, message: COMMON_MESSAGES.unexpectedError };
   }
-
-  revalidateReminders();
-  return { ok: true, data: reminder };
 }
 
 export async function updateReminderAction(
   id: string,
   patch: ReminderPatchInput,
-): Promise<ReminderActionResult<Reminder>> {
-  if (!/^\d+$/.test(id)) {
+): Promise<ActionResult<Reminder>> {
+  if (!isNumericId(id)) {
     return { ok: false, message: REMINDER_MESSAGES.invalidId };
   }
 
@@ -119,35 +158,45 @@ export async function updateReminderAction(
   const auth = await getRequiredUser();
   if (!auth.ok) return auth.error;
 
-  const reminder = await updateReminder(auth.user.id, Number(id), {
-    ...parsed.data,
-    ...(time ? { time, period: periodFromTime(time) } : {}),
-  });
+  try {
+    const mutation = await updateReminder(auth.user.id, id, {
+      ...parsed.data,
+      ...(time ? { time, period: periodFromTime(time) } : {}),
+    });
 
-  if (!reminder) {
-    return { ok: false, message: REMINDER_MESSAGES.notFound };
+    if (!mutation.ok) {
+      return { ok: false, message: failureMessage(mutation) };
+    }
+
+    revalidateReminders();
+    return { ok: true, data: mutation.reminder };
+  } catch (error) {
+    logError("reminders.update", error, { userId: auth.user.id, id });
+    return { ok: false, message: COMMON_MESSAGES.unexpectedError };
   }
-
-  revalidateReminders();
-  return { ok: true, data: reminder };
 }
 
 export async function deleteReminderAction(
   id: string,
-): Promise<ReminderActionResult<null>> {
-  if (!/^\d+$/.test(id)) {
+): Promise<ActionResult<null>> {
+  if (!isNumericId(id)) {
     return { ok: false, message: REMINDER_MESSAGES.invalidId };
   }
 
   const auth = await getRequiredUser();
   if (!auth.ok) return auth.error;
 
-  const deleted = await deleteReminder(auth.user.id, Number(id));
+  try {
+    const deleted = await deleteReminder(auth.user.id, id);
 
-  if (!deleted) {
-    return { ok: false, message: REMINDER_MESSAGES.notFound };
+    if (!deleted) {
+      return { ok: false, message: REMINDER_MESSAGES.notFound };
+    }
+
+    revalidateReminders();
+    return { ok: true, data: null };
+  } catch (error) {
+    logError("reminders.delete", error, { userId: auth.user.id, id });
+    return { ok: false, message: COMMON_MESSAGES.unexpectedError };
   }
-
-  revalidateReminders();
-  return { ok: true, data: null };
 }
