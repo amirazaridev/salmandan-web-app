@@ -42,7 +42,8 @@ export function SymptomsTrendChart({
     >
       <LineChart
         data={data}
-        margin={{ top: 22, right: 10, left: 0, bottom: 4 }}
+        margin={{ top: 22, right: 30, left: 0, bottom: 4 }}
+        accessibilityLayer={false}
       >
         <CartesianGrid
           stroke="var(--color-primary-200)"

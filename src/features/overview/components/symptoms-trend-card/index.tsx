@@ -29,7 +29,7 @@ export function SymptomsTrendCard({ weekly, monthly }: SymptomsTrendCardProps) {
   const [metric, setMetric] = useState<SymptomMetric>("pain");
 
   const points = { weekly, monthly }[range];
-  const data = buildTrendChartData({ points, metric, range });
+  const data = buildTrendChartData({ points, metric });
 
   const recordedCount = data.filter((point) => point.value !== null).length;
   const missingCount = data.length - recordedCount;

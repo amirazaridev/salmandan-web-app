@@ -47,4 +47,5 @@ next-env.d.ts
 /.windsurf
 /.claude
 /.agents
+/.skills
 /skills-lock.json

@@ -1,7 +1,6 @@
 import type { SymptomPoint } from "@/features/symptoms/domain/summary";
-import type { SymptomMetric, TrendRange } from "./trend-options";
+import type { SymptomMetric } from "./trend-options";
 
-const TODAY_SUFFIX = "(امروز)";
 
 export type TrendChartPoint = {
   label: string;
@@ -12,18 +11,15 @@ export type TrendChartPoint = {
 export function buildTrendChartData({
   points,
   metric,
-  range,
 }: {
   points: SymptomPoint[];
   metric: SymptomMetric;
-  range: TrendRange;
 }): TrendChartPoint[] {
-  return points.map((point, index) => {
+  return points.map((point) => {
     const isRecorded = point.hasRecord !== false;
-    const isToday = range === "weekly" && index === points.length - 1;
 
     return {
-      label: isToday ? `${point.label} ${TODAY_SUFFIX}` : point.label,
+      label: point.label,
       value: isRecorded ? point[metric] : null,
       display: isRecorded ? point[metric] : "",
     };
