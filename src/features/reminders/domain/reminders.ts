@@ -15,7 +15,17 @@ export type Category = {
   tone: CategoryTone;
 };
 
-/** Builds the client category list from the database-backed categories. */
+export const REMINDER_CATEGORY_IDS = {
+  pill: "pill",
+} as const;
+
+export const UNKNOWN_CATEGORY: Category = {
+  id: "unknown",
+  label: "سایر",
+  icon: getCategoryIcon(null),
+  tone: "blue",
+};
+
 export function buildCategories(apiCategories: CategorySummary[]): Category[] {
   return apiCategories.map((category) => ({
     id: category.id,

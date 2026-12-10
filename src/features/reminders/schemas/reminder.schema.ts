@@ -1,6 +1,9 @@
 import { z } from "zod";
 
-export const reminderFormSchema = z.object({
+import { REMINDER_RANGES } from "@/features/reminders/domain/reminder-range";
+import { MAX_HOUR, MAX_MINUTE } from "@/shared/lib/time";
+
+export const reminderContentSchema = z.object({
   title: z
     .string()
     .trim()
@@ -16,22 +19,42 @@ export const reminderFormSchema = z.object({
     .trim()
     .min(1, "دسته‌بندی برنامه را انتخاب کنید.")
     .max(20, "دسته‌بندی برنامه معتبر نیست."),
-  hour: z
-    .string()
-    .trim()
-    .min(1, "ساعت را وارد کنید.")
-    .regex(/^\d{1,2}$/, "ساعت باید بین ۰ تا ۲۳ باشد.")
-    .refine((value) => Number(value) >= 0 && Number(value) <= 23, {
-      message: "ساعت باید بین ۰ تا ۲۳ باشد.",
-    }),
-  minute: z
-    .string()
-    .trim()
-    .min(1, "دقیقه را وارد کنید.")
-    .regex(/^\d{1,2}$/, "دقیقه باید بین ۰ تا ۵۹ باشد.")
-    .refine((value) => Number(value) >= 0 && Number(value) <= 59, {
-      message: "دقیقه باید بین ۰ تا ۵۹ باشد.",
-    }),
 });
 
+type ClockUnitOptions = {
+  max: number;
+  requiredMessage: string;
+  rangeMessage: string;
+};
+
+function clockUnitSchema({
+  max,
+  requiredMessage,
+  rangeMessage,
+}: ClockUnitOptions) {
+  return z
+    .string()
+    .trim()
+    .min(1, requiredMessage)
+    .regex(/^\d{1,2}$/, rangeMessage)
+    .refine((value) => Number(value) >= 0 && Number(value) <= max, {
+      message: rangeMessage,
+    });
+}
+
+export const reminderFormSchema = reminderContentSchema.extend({
+  hour: clockUnitSchema({
+    max: MAX_HOUR,
+    requiredMessage: "ساعت را وارد کنید.",
+    rangeMessage: "ساعت باید بین ۰ تا ۲۳ باشد.",
+  }),
+  minute: clockUnitSchema({
+    max: MAX_MINUTE,
+    requiredMessage: "دقیقه را وارد کنید.",
+    rangeMessage: "دقیقه باید بین ۰ تا ۵۹ باشد.",
+  }),
+  range: z.enum(REMINDER_RANGES),
+});
+
+export type ReminderContent = z.infer<typeof reminderContentSchema>;
 export type ReminderFormValues = z.infer<typeof reminderFormSchema>;

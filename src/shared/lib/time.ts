@@ -1,6 +1,22 @@
 import type { Period } from "@/shared/types/reminder";
 import { toAsciiDigits } from "@/shared/lib/utils";
 
+export const MAX_HOUR = 23;
+export const MAX_MINUTE = 59;
+
+export const TIME_PATTERN = /^\d{1,2}:\d{2}$/;
+
+export function isValidTimeParts(hour: number, minute: number): boolean {
+  return (
+    Number.isInteger(hour) &&
+    hour >= 0 &&
+    hour <= MAX_HOUR &&
+    Number.isInteger(minute) &&
+    minute >= 0 &&
+    minute <= MAX_MINUTE
+  );
+}
+
 /** Formats hour/minute as a `HH:MM` string used by the reminders data model. */
 export function formatTimeValue(hour: number, minute: number): string {
   return `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
@@ -13,8 +29,10 @@ export function parseTimeValue(time: string): { hour: number; minute: number } {
   const minute = Number(rawMinute);
 
   return {
-    hour: Number.isFinite(hour) ? Math.min(23, Math.max(0, hour)) : 0,
-    minute: Number.isFinite(minute) ? Math.min(59, Math.max(0, minute)) : 0,
+    hour: Number.isFinite(hour) ? Math.min(MAX_HOUR, Math.max(0, hour)) : 0,
+    minute: Number.isFinite(minute)
+      ? Math.min(MAX_MINUTE, Math.max(0, minute))
+      : 0,
   };
 }
 
@@ -26,7 +44,7 @@ export function normalizeTime(raw: string): string | null {
   const hour = Number(match[1]);
   const minute = Number(match[2]);
 
-  if (hour > 23 || minute > 59) return null;
+  if (!isValidTimeParts(hour, minute)) return null;
 
   return formatTimeValue(hour, minute);
 }
