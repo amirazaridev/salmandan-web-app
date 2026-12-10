@@ -1,20 +1,24 @@
 "use client";
 
+import { useMemo } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 
+import { REMINDER_COPY } from "@/shared/constants/messages";
 import { cn } from "@/shared/lib/utils";
-import type {
-  Category,
-  CategoryId,
-} from "@/features/reminders/domain/reminders";
+import type { Category } from "@/features/reminders/domain/reminders";
+import type { CategoryFilter } from "@/features/reminders/domain/reminder-selectors";
 
-export type FilterValue = CategoryId | "all";
+type FilterOption = {
+  value: CategoryFilter;
+  label: string;
+  category: Category | null;
+};
 
 type CategoryFiltersProps = {
   categories: Category[];
-  active: FilterValue;
-  counts: Record<FilterValue, number>;
-  onChange: (value: FilterValue) => void;
+  active: CategoryFilter;
+  counts: Record<CategoryFilter, number>;
+  onChange: (value: CategoryFilter) => void;
 };
 
 export function CategoryFilters({
@@ -23,24 +27,26 @@ export function CategoryFilters({
   counts,
   onChange,
 }: CategoryFiltersProps) {
-  const options: { value: FilterValue; label: string; icon?: null }[] = [
-    { value: "all", label: "همه" },
-    ...categories.map((category) => ({
-      value: category.id,
-      label: category.label,
-      icon: null,
-    })),
-  ];
+  const options = useMemo<FilterOption[]>(
+    () => [
+      { value: "all", label: REMINDER_COPY.allCategories, category: null },
+      ...categories.map((category) => ({
+        value: category.id,
+        label: category.label,
+        category,
+      })),
+    ],
+    [categories],
+  );
 
   return (
     <div
       role="group"
-      aria-label="فیلتر دستههای برنامه"
+      aria-label={REMINDER_COPY.categoryFiltersLabel}
       className="flex scrollbar-none gap-2 overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden"
     >
       {options.map((option) => {
         const selected = active === option.value;
-        const category = categories.find((item) => item.id === option.value);
 
         return (
           <button
@@ -55,14 +61,16 @@ export function CategoryFilters({
                 : "text-primary-700 border-white/70 bg-white/65 hover:bg-white/90",
             )}
           >
-            {category ? (
+            {option.category ? (
               <HugeiconsIcon
-                icon={category.icon}
+                icon={option.category.icon}
                 className="size-4"
                 strokeWidth={1.8}
               />
             ) : null}
+
             {option.label}
+
             <span
               className={cn(
                 "flex size-5 items-center justify-center rounded-full text-xs font-bold",
@@ -71,7 +79,7 @@ export function CategoryFilters({
                   : "bg-primary-100/80 text-primary-700",
               )}
             >
-              {counts[option.value]}
+              {counts[option.value] ?? 0}
             </span>
           </button>
         );

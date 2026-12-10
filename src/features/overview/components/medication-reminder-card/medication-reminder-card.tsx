@@ -11,7 +11,7 @@ type MedicationReminderCardProps = {
 };
 
 export function MedicationReminderCard({ today }: MedicationReminderCardProps) {
-  const pills = (today?.items ?? []).filter((item) => item.category === "pill");
+  const pills = today?.items ?? [];
   const takenCount = pills.filter((item) => item.done).length;
 
   return (

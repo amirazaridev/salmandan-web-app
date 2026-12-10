@@ -60,6 +60,16 @@ export function buildDayRange(
   return days;
 }
 
+export function buildDaySpan(startDayKey: string, days: number): string[] {
+  const span: string[] = [];
+
+  for (let offset = 0; offset < days; offset += 1) {
+    span.push(shiftDayKey(startDayKey, offset));
+  }
+
+  return span;
+}
+
 export type JalaliDateParts = {
   weekday: string;
   day: string;

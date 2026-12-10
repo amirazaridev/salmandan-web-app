@@ -3,18 +3,15 @@ import { CalendarCheckIcon } from "@hugeicons/core-free-icons";
 
 import { CircleProgress } from "@/shared/components/ui/circle-progress";
 import { GlassCard } from "@/shared/components/ui/glass-card";
+import { REMINDER_COPY } from "@/shared/constants/messages";
 
 type ProgressCardProps = {
   done: number;
   total: number;
-  title?: string;
+  title: string;
 };
 
-export function ProgressCard({
-  done,
-  total,
-  title = "پیشرفت امروز",
-}: ProgressCardProps) {
+export function ProgressCard({ done, total, title }: ProgressCardProps) {
   const percent = total === 0 ? 0 : Math.round((done / total) * 100);
 
   return (
@@ -31,8 +28,9 @@ export function ProgressCard({
           <h3 className="text-foreground-strong text-sm font-bold sm:text-base">
             {title}
           </h3>
+
           <p className="text-subtle-foreground mt-1 text-xs sm:text-sm">
-            {done} از {total} برنامه انجام شد
+            {REMINDER_COPY.progressSummary(done, total)}
           </p>
         </div>
 

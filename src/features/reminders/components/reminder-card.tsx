@@ -1,23 +1,12 @@
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  Clock01Icon,
-  Delete02Icon,
-  Loading03Icon,
-  MoreHorizontalIcon,
-  PencilEdit01Icon,
-  Tick02Icon,
-} from "@hugeicons/core-free-icons";
+import { Clock01Icon } from "@hugeicons/core-free-icons";
 
 import { GlassCard } from "@/shared/components/ui/glass-card";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/shared/components/ui/dropdown-menu";
-import { cn } from "@/shared/lib/utils";
 import { CATEGORY_TONE_STYLES } from "@/shared/constants/category-tones";
+import { cn } from "@/shared/lib/utils";
 import type { Category, Reminder } from "@/features/reminders/domain/reminders";
+
+import { ReminderCardActions } from "./reminder-card-actions";
 
 type ReminderCardProps = {
   reminder: Reminder;
@@ -73,6 +62,7 @@ export function ReminderCard({
             >
               {reminder.title}
             </h3>
+
             <span
               className={cn(
                 "rounded-pill xs:text-xs flex shrink-0 items-center gap-1 px-2 py-1 text-[12px] font-semibold transition-colors",
@@ -102,90 +92,14 @@ export function ReminderCard({
           ) : null}
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5">
-          <button
-            type="button"
-            onClick={onToggle}
-            disabled={pending}
-            aria-pressed={done}
-            aria-busy={pending}
-            aria-label={
-              done
-                ? `لغو انجام ${reminder.title}`
-                : `علامت‌گذاری ${reminder.title} به عنوان انجام‌شده`
-            }
-            title={done ? "لغو انجام شد" : "علامت انجام شد"}
-            className={cn(
-              "flex size-11 shrink-0 items-center justify-center rounded-full border-2 transition-all duration-300 outline-none sm:size-12",
-              "focus-visible:ring-primary-500 focus-visible:ring-2 focus-visible:ring-offset-2",
-              "active:scale-90 disabled:cursor-wait disabled:opacity-70",
-              done
-                ? "from-success to-success/85 border-transparent bg-linear-to-b text-white shadow-[0_8px_18px_-8px_var(--color-success)]"
-                : "border-primary-300/90 text-primary-400 hover:border-primary-500 hover:bg-primary-50 hover:text-primary-600 bg-white/70 shadow-xs",
-            )}
-          >
-            <HugeiconsIcon
-              icon={pending ? Loading03Icon : Tick02Icon}
-              className={cn(
-                "size-5 transition-transform duration-300 sm:size-6",
-                pending && "animate-spin",
-                done ? "scale-100" : "scale-90",
-              )}
-              strokeWidth={done ? 3 : 2.2}
-            />
-          </button>
-
-          {onEdit || onDelete ? (
-            <DropdownMenu dir="rtl">
-              <DropdownMenuTrigger asChild>
-                <button
-                  type="button"
-                  aria-label={`گزینه‌های ${reminder.title}`}
-                  title="گزینه‌های برنامه"
-                  className="text-primary-500 hover:bg-primary-50 hover:text-primary-700 focus-visible:ring-primary-500 flex size-9 shrink-0 items-center justify-center rounded-full border border-white/70 bg-white/60 shadow-xs transition-colors outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
-                >
-                  <HugeiconsIcon
-                    icon={MoreHorizontalIcon}
-                    className="size-5"
-                    strokeWidth={2}
-                  />
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align="end"
-                className="border-primary-200/70 min-w-44 border bg-white/95 backdrop-blur-xl"
-              >
-                {onEdit ? (
-                  <DropdownMenuItem
-                    onSelect={() => onEdit()}
-                    className="cursor-pointer gap-2 py-2.5 text-sm font-semibold"
-                  >
-                    <HugeiconsIcon
-                      icon={PencilEdit01Icon}
-                      className="text-primary-600 size-4"
-                      strokeWidth={1.9}
-                    />
-                    ویرایش برنامه
-                  </DropdownMenuItem>
-                ) : null}
-                {onDelete ? (
-                  <DropdownMenuItem
-                    variant="destructive"
-                    onSelect={() => onDelete()}
-                    className="cursor-pointer gap-2 py-2.5 text-sm font-semibold"
-                  >
-                    <HugeiconsIcon
-                      icon={Delete02Icon}
-                      className="size-4"
-                      strokeWidth={1.9}
-                    />
-                    حذف برنامه
-                  </DropdownMenuItem>
-                ) : null}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          ) : null}
-        </div>
+        <ReminderCardActions
+          title={reminder.title}
+          done={done}
+          pending={pending}
+          onToggle={onToggle}
+          onEdit={onEdit}
+          onDelete={onDelete}
+        />
       </div>
     </GlassCard>
   );
