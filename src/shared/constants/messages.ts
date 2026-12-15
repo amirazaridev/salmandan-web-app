@@ -106,4 +106,5 @@ export const EDUCATION_MESSAGES = {
   invalidProgress: "پیشرفت باید عدد صحیحی بین ۰ تا ۱۰۰ باشد.",
   notFound: "مقاله موردنظر پیدا نشد.",
   progressSaved: "پیشرفت مطالعه به‌روز شد.",
+  saveFailed: "ذخیره پیشرفت با خطا مواجه شد. لطفاً دوباره تلاش کنید.",
 } as const;

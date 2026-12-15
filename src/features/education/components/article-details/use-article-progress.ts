@@ -3,6 +3,8 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 import { updateProgressAction } from "@/features/education/actions/update-progress";
+import { EDUCATION_MESSAGES } from "@/shared/constants/messages";
+import { ROUTES } from "@/shared/constants/routes";
 
 const MAX_AUTO_PROGRESS = 99;
 const COMPLETE_PROGRESS = 100;
@@ -36,8 +38,6 @@ export function calculateReadProgress({
   return Math.min(MAX_AUTO_PROGRESS, Math.max(currentProgress, estimate));
 }
 
-type SaveResult = { ok: true } | { ok: false; unauthorized?: boolean };
-
 export function useArticleProgress({
   slug,
   initialProgress,
@@ -52,43 +52,9 @@ export function useArticleProgress({
 
   const articleBodyRef = useRef<HTMLElement | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
   const progressRef = useRef(initialProgress);
 
   const completed = progress === COMPLETE_PROGRESS;
-
-  const handleUnauthorized = useCallback(() => {
-    router.replace("/login");
-  }, [router]);
-
-  const saveProgress = useCallback(
-    async (value: number, { silent = false }: { silent?: boolean } = {}) => {
-      setIsSaving(true);
-      try {
-        const result = (await updateProgressAction(
-          slug,
-          value,
-        )) as SaveResult;
-
-        if (!result.ok) {
-          if (result.unauthorized) {
-            handleUnauthorized();
-            return;
-          }
-          throw new Error("save failed");
-        }
-
-        router.refresh();
-      } catch {
-        if (!silent) {
-          toast.error("ذخیره پیشرفت با خطا مواجه شد. لطفاً دوباره تلاش کنید.");
-        }
-      } finally {
-        setIsSaving(false);
-      }
-    },
-    [slug, router, handleUnauthorized],
-  );
 
   const clearPendingSave = useCallback(() => {
     if (timerRef.current) {
@@ -96,6 +62,38 @@ export function useArticleProgress({
       timerRef.current = null;
     }
   }, []);
+
+  const persistProgress = useCallback(
+    async (
+      value: number,
+      { silent }: { silent: boolean },
+    ): Promise<boolean> => {
+      setIsSaving(true);
+
+      try {
+        const result = await updateProgressAction(slug, value);
+
+        if (!result.ok) {
+          if (result.unauthorized) {
+            router.replace(ROUTES.login);
+            return false;
+          }
+
+          if (!silent) toast.error(result.message);
+          return false;
+        }
+
+        router.refresh();
+        return true;
+      } catch {
+        if (!silent) toast.error(EDUCATION_MESSAGES.saveFailed);
+        return false;
+      } finally {
+        setIsSaving(false);
+      }
+    },
+    [slug, router],
+  );
 
   useEffect(() => {
     const onScroll = () => {
@@ -116,9 +114,7 @@ export function useArticleProgress({
 
         clearPendingSave();
         timerRef.current = setTimeout(() => {
-          // اتوسیو در پس‌زمینه انجام می‌شود؛ اگر شکست بخورد با toast
-          // مزاحم کاربر در حین مطالعه نمی‌شویم.
-          void saveProgress(next, { silent: true });
+          void persistProgress(next, { silent: true });
         }, AUTO_SAVE_DEBOUNCE_MS);
       }
     };
@@ -132,36 +128,18 @@ export function useArticleProgress({
       window.removeEventListener("resize", onScroll);
       clearPendingSave();
     };
-  }, [saveProgress, clearPendingSave]);
+  }, [persistProgress, clearPendingSave]);
 
   const markAsCompleted = useCallback(async () => {
     clearPendingSave();
-    setIsSaving(true);
 
-    try {
-      const result = (await updateProgressAction(
-        slug,
-        COMPLETE_PROGRESS,
-      )) as SaveResult;
+    const saved = await persistProgress(COMPLETE_PROGRESS, { silent: false });
+    if (!saved) return;
 
-      if (!result.ok) {
-        if (result.unauthorized) {
-          handleUnauthorized();
-          return;
-        }
-        throw new Error("save failed");
-      }
-
-      progressRef.current = COMPLETE_PROGRESS;
-      setProgress(COMPLETE_PROGRESS);
-      toast.success("مقاله به عنوان خوانده شده ثبت شد.");
-      router.refresh();
-    } catch {
-      toast.error("ثبت مقاله با خطا مواجه شد. لطفاً دوباره تلاش کنید.");
-    } finally {
-      setIsSaving(false);
-    }
-  }, [slug, router, handleUnauthorized, clearPendingSave]);
+    progressRef.current = COMPLETE_PROGRESS;
+    setProgress(COMPLETE_PROGRESS);
+    toast.success("مقاله به عنوان خوانده شده ثبت شد.");
+  }, [clearPendingSave, persistProgress]);
 
   return {
     progress,
