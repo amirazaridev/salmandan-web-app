@@ -1,4 +1,4 @@
-const SAFE_IMAGE_PATH = /^\/images\/(?!.*\.\.)[\w./-]+\.(png|jpe?g|webp)$/i;
+const SAFE_IMAGE_PATH = /\.(png|jpe?g|webp)$/i;
 
 export function coverImageUrl(coverImage?: string | null): string | undefined {
   if (!coverImage) return undefined;
