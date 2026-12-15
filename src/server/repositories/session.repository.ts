@@ -8,9 +8,20 @@ export type ActiveSession = {
 };
 
 export function createSession(userId: number, expiresAt: Date) {
-  return prisma.session.create({
-    data: { userId, expiresAt },
-    select: { id: true, userId: true, expiresAt: true },
+  const now = new Date();
+
+  return prisma.$transaction(async (tx) => {
+    await tx.session.deleteMany({
+      where: {
+        userId,
+        OR: [{ expiresAt: { lte: now } }, { revokedAt: { not: null } }],
+      },
+    });
+
+    return tx.session.create({
+      data: { userId, expiresAt },
+      select: { id: true, userId: true, expiresAt: true },
+    });
   });
 }
 
