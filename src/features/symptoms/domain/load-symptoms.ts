@@ -3,10 +3,11 @@ import "server-only";
 import {
   isKnownQuestionId,
   type Answers,
-} from "@/features/symptoms/domain/catalog";
-import { dailyProgress } from "@/features/symptoms/domain/scoring";
+} from "@/features/symptoms/domain/questions";
+import { answeredPercent } from "@/features/symptoms/domain/progress";
 import {
   monthlyPoints,
+  SYMPTOM_HISTORY_LIMIT,
   weeklyPoints,
   type DatedSymptomPoint,
 } from "@/features/symptoms/domain/summary";
@@ -43,17 +44,10 @@ export async function loadTodaySymptoms(): Promise<TodaySymptoms> {
   };
 }
 
-export async function loadRecentSymptomDates(): Promise<string[]> {
-  const user = await requireUser();
-  const records = await listSymptoms(user.id, 30);
-
-  return records.map((record) => record.date);
-}
-
 export async function loadSymptomsSummary(): Promise<SymptomsSummary> {
   const user = await requireUser();
   const today = dayKeyInTehran();
-  const records = await listSymptoms(user.id, 30);
+  const records = await listSymptoms(user.id, SYMPTOM_HISTORY_LIMIT);
 
   const points: DatedSymptomPoint[] = records.map((record) => ({
     date: record.date,
@@ -69,7 +63,7 @@ export async function loadSymptomsSummary(): Promise<SymptomsSummary> {
     monthly: monthlyPoints(points, today),
     today: {
       recorded: todayRecord !== null,
-      progress: todayRecord ? dailyProgress(todayRecord.answers) : 0,
+      progress: todayRecord ? answeredPercent(todayRecord.answers) : 0,
       safetyFlag: todayRecord?.safetyFlag ?? false,
     },
   };

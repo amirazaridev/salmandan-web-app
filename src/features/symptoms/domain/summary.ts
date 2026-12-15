@@ -4,6 +4,10 @@ import {
   shiftDayKey,
 } from "@/shared/lib/date";
 
+export const TREND_DAYS = 28;
+
+export const SYMPTOM_HISTORY_LIMIT = TREND_DAYS + 2;
+
 export type SymptomPoint = {
   label: string;
   pain: number;
@@ -29,7 +33,6 @@ function emptyPoint(label: string): SymptomPoint {
   return { label, pain: 0, fatigue: 0, nausea: 0, hasRecord: false };
 }
 
-/** Last 7 days, oldest first; missing days are zero points. */
 export function weeklyPoints(
   records: DatedSymptomPoint[],
   today: string = dayKeyInTehran(),
@@ -55,7 +58,6 @@ export function weeklyPoints(
   });
 }
 
-/** Four rolling 7-day buckets ending today. */
 export function monthlyPoints(
   records: DatedSymptomPoint[],
   today: string = dayKeyInTehran(),
@@ -71,7 +73,10 @@ export function monthlyPoints(
     if (bucket.length === 0) return emptyPoint(label);
 
     const average = (key: "pain" | "fatigue" | "nausea") =>
-      round1(bucket.reduce((total, record) => total + record[key], 0) / 7);
+      round1(
+        bucket.reduce((total, record) => total + record[key], 0) /
+          bucket.length,
+      );
 
     return {
       label,

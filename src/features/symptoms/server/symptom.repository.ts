@@ -1,17 +1,9 @@
 import "server-only";
 
 import { prisma } from "@/server/db/prisma";
+import { SYMPTOM_HISTORY_LIMIT } from "@/features/symptoms/domain/summary";
+import type { SymptomRecordDTO } from "@/features/symptoms/domain/types";
 import { dayKeyToUtcDate, utcDateToDayKey } from "@/shared/lib/date";
-
-export type SymptomRecordEntity = {
-  id: number;
-  date: string;
-  answers: Record<string, string>;
-  pain: number | null;
-  fatigue: number | null;
-  nausea: number | null;
-  safetyFlag: boolean;
-};
 
 export type SymptomScoresInput = {
   pain: number;
@@ -19,7 +11,7 @@ export type SymptomScoresInput = {
   nausea: number;
 };
 
-function mapRecord(record: {
+type SymptomRecordRow = {
   id: number;
   date: Date;
   answers: unknown;
@@ -27,11 +19,25 @@ function mapRecord(record: {
   fatigue: { toNumber(): number } | null;
   nausea: { toNumber(): number } | null;
   safetyFlag: boolean;
-}): SymptomRecordEntity {
+};
+
+function toAnswerRecord(raw: unknown): Record<string, string> {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+
+  const answers: Record<string, string> = {};
+
+  for (const [id, value] of Object.entries(raw)) {
+    if (typeof value === "string") answers[id] = value;
+  }
+
+  return answers;
+}
+
+function mapRecord(record: SymptomRecordRow): SymptomRecordDTO {
   return {
     id: record.id,
     date: utcDateToDayKey(record.date),
-    answers: (record.answers ?? {}) as Record<string, string>,
+    answers: toAnswerRecord(record.answers),
     pain: record.pain?.toNumber() ?? null,
     fatigue: record.fatigue?.toNumber() ?? null,
     nausea: record.nausea?.toNumber() ?? null,
@@ -41,8 +47,8 @@ function mapRecord(record: {
 
 export async function listSymptoms(
   userId: number,
-  limit = 30,
-): Promise<SymptomRecordEntity[]> {
+  limit = SYMPTOM_HISTORY_LIMIT,
+): Promise<SymptomRecordDTO[]> {
   const records = await prisma.symptomRecord.findMany({
     where: { userId },
     orderBy: { date: "desc" },
@@ -55,7 +61,7 @@ export async function listSymptoms(
 export async function findSymptomByDate(
   userId: number,
   dayKey: string,
-): Promise<SymptomRecordEntity | null> {
+): Promise<SymptomRecordDTO | null> {
   const record = await prisma.symptomRecord.findUnique({
     where: { userId_date: { userId, date: dayKeyToUtcDate(dayKey) } },
   });
@@ -69,7 +75,7 @@ export async function upsertSymptom(
   answers: Record<string, string>,
   scores: SymptomScoresInput,
   safetyFlag: boolean,
-): Promise<SymptomRecordEntity> {
+): Promise<SymptomRecordDTO> {
   const date = dayKeyToUtcDate(dayKey);
 
   const record = await prisma.symptomRecord.upsert({

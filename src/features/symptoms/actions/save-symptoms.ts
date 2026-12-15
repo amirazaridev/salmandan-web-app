@@ -6,18 +6,21 @@ import {
   isAllowedAnswer,
   isKnownQuestionId,
   type Answers,
-} from "@/features/symptoms/domain/catalog";
-import {
-  hasSafetyFlag,
-  symptomScores,
-} from "@/features/symptoms/domain/scoring";
+} from "@/features/symptoms/domain/questions";
+import { hasSafetyFlag } from "@/features/symptoms/domain/safety";
+import { symptomScores } from "@/features/symptoms/domain/scoring";
 import type { SymptomRecordDTO } from "@/features/symptoms/domain/types";
+import { symptomAnswersSchema } from "@/features/symptoms/schemas/symptom.schema";
 import { getRequiredUser } from "@/server/auth/session";
 import { logError } from "@/server/logger";
 import { upsertSymptom } from "@/features/symptoms/server/symptom.repository";
 import { SYMPTOM_MESSAGES } from "@/shared/constants/messages";
+import { HOME_HREF } from "@/shared/constants/nav-items";
 import { dayKeyInTehran } from "@/shared/lib/date";
+import { toZodFieldErrors } from "@/shared/lib/form-errors";
 import type { ActionResult } from "@/shared/types/action-result";
+
+const SYMPTOMS_PATH = "/dashboard/symptoms";
 
 export type SaveSymptomsResult = ActionResult<SymptomRecordDTO>;
 
@@ -27,11 +30,21 @@ export async function saveSymptomsAction(
   const auth = await getRequiredUser();
   if (!auth.ok) return auth.error;
 
+  const parsed = symptomAnswersSchema.safeParse(answers);
+
+  if (!parsed.success) {
+    return {
+      ok: false,
+      message: SYMPTOM_MESSAGES.invalidAnswers,
+      errors: toZodFieldErrors(parsed.error),
+    };
+  }
+
   const clean: Record<string, string> = {};
   const errors: Record<string, string> = {};
 
-  for (const [id, value] of Object.entries(answers)) {
-    if (value == null || value.trim() === "") continue;
+  for (const [id, value] of Object.entries(parsed.data)) {
+    if (typeof value !== "string" || value.trim() === "") continue;
     if (!isKnownQuestionId(id)) continue;
 
     if (!isAllowedAnswer(id, value)) {
@@ -59,8 +72,8 @@ export async function saveSymptomsAction(
       hasSafetyFlag(clean),
     );
 
-    revalidatePath("/dashboard");
-    revalidatePath("/dashboard/symptoms");
+    revalidatePath(HOME_HREF);
+    revalidatePath(SYMPTOMS_PATH);
 
     return {
       ok: true,
