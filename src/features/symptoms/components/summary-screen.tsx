@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   CheckmarkCircle01Icon,
@@ -14,9 +13,9 @@ import {
   type Answers,
   type Question,
 } from "@/features/symptoms/domain/questions";
-import { hasSafetyFlag } from "@/features/symptoms/domain/scoring";
-import type { SymptomRecordDTO } from "@/features/symptoms/domain/types";
-import { SafetyNotice } from "@/features/symptoms/components/safety-notice";
+import { hasSafetyFlag } from "@/features/symptoms/domain/safety";
+
+import { SafetyNotice } from "./safety-notice";
 
 type SummaryScreenProps = {
   steps: Question[];
@@ -26,6 +25,12 @@ type SummaryScreenProps = {
   saving: boolean;
   editing?: boolean;
 };
+
+function saveButtonLabel(saving: boolean, editing: boolean): string {
+  if (saving) return editing ? "در حال ذخیره..." : "در حال ثبت...";
+
+  return editing ? "ذخیره تغییرات" : "ثبت نهایی";
+}
 
 export function SummaryScreen({
   steps,
@@ -52,13 +57,14 @@ export function SummaryScreen({
         <h2 className="text-foreground-strong text-xl font-bold">
           {editing ? "ویرایش علائم امروز" : "خلاصه وضعیت امروز"}
         </h2>
+
         <p className="text-subtle-foreground mt-1 text-sm">
           {editing
-            ? "پاسخهای قبلی امروز را میتوانید تغییر دهید:"
-            : "پاسخهایی که ثبت کردید:"}
+            ? "پاسخ‌های قبلی امروز را می‌توانید تغییر دهید:"
+            : "پاسخ‌هایی که ثبت کردید:"}
         </p>
 
-        <div className="mt-4 overflow-hidden rounded-2xl border border-white/70 bg-white/60 text-right">
+        <dl className="mt-4 overflow-hidden rounded-2xl border border-white/70 bg-white/60 text-right">
           {answeredSteps.map((step, index) => (
             <div
               key={step.id}
@@ -67,20 +73,20 @@ export function SummaryScreen({
                 index > 0 && "border-primary-100/70 border-t",
               )}
             >
-              <span className="text-foreground-strong font-semibold">
+              <dt className="text-foreground-strong font-semibold">
                 {step.title}
-              </span>
-              <span className="text-primary-700 shrink-0">
+              </dt>
+              <dd className="text-primary-700 shrink-0">
                 {getOptionLabel(step, answers[step.id])}
-              </span>
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
 
         <p className="bg-primary-50/85 text-primary-800 mt-4 rounded-2xl px-3 py-2.5 text-xs leading-relaxed">
           {safety
             ? "لطفاً به هشدار ایمنی زیر توجه کنید و در صورت نیاز تماس بگیرید."
-            : "وضعیت کلی شما در این روز خوب به نظر میرسد. از ثبت علائم خود متشکریم."}
+            : "وضعیت کلی شما در این روز خوب به نظر می‌رسد. از ثبت علائم خود متشکریم."}
         </p>
       </GlassCard>
 
@@ -96,8 +102,9 @@ export function SummaryScreen({
           className="h-12 gap-1.5 text-sm"
         >
           <HugeiconsIcon icon={Edit02Icon} className="size-4" strokeWidth={2} />
-          ویرایش پاسخها
+          ویرایش پاسخ‌ها
         </Button>
+
         <Button
           type="button"
           variant="primary"
@@ -111,60 +118,9 @@ export function SummaryScreen({
             className="size-4"
             strokeWidth={2.5}
           />
-          {saving
-            ? editing
-              ? "در حال ذخیره..."
-              : "در حال ثبت..."
-            : editing
-              ? "ذخیره تغییرات"
-              : "ثبت نهایی"}
+          {saveButtonLabel(saving, editing)}
         </Button>
       </div>
     </div>
-  );
-}
-
-export function SuccessScreen({
-  record,
-  editing = false,
-}: {
-  record: SymptomRecordDTO | null;
-  editing?: boolean;
-}) {
-  return (
-    <GlassCard glass="card" className="px-4 py-10 text-center">
-      <span className="bg-success mx-auto flex size-16 items-center justify-center rounded-full text-white shadow-md ring-4 ring-white/70">
-        <HugeiconsIcon
-          icon={CheckmarkCircle01Icon}
-          className="size-9"
-          strokeWidth={1.8}
-        />
-      </span>
-      <h2 className="text-foreground-strong mt-5 text-xl font-bold">
-        {editing
-          ? "تغییرات علائم امروز ذخیره شد"
-          : "پاسخهای امروز با موفقیت ثبت شد"}
-      </h2>
-      <p className="text-subtle-foreground mt-2 text-sm leading-relaxed">
-        {record
-          ? editing
-            ? `تغییرات علائم تاریخ ${record.date} ذخیره شد.`
-            : `علائم تاریخ ${record.date} در سامانه ذخیره شد.`
-          : "از اینکه وضعیت خود را با ما در میان گذاشتید متشکریم."}
-      </p>
-      {record?.safetyFlag ? (
-        <div className="mt-5 text-right">
-          <SafetyNotice />
-        </div>
-      ) : null}
-      <Button
-        asChild
-        variant="primary"
-        size="full"
-        className="mt-7 h-12 text-sm"
-      >
-        <Link href="/dashboard">بازگشت به خانه</Link>
-      </Button>
-    </GlassCard>
   );
 }
