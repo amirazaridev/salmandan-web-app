@@ -21,6 +21,7 @@ import {
 } from "@/server/repositories/session.repository";
 import { findUserById } from "@/server/repositories/user.repository";
 import { AUTH_MESSAGES } from "@/shared/constants/messages";
+import { ROUTES } from "@/shared/constants/routes";
 import type { SessionUser } from "@/shared/types/session-user";
 
 export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
@@ -63,7 +64,7 @@ export async function endSession(): Promise<void> {
 
 export async function requireUser(): Promise<SessionUser> {
   const user = await getCurrentUser();
-  if (!user) return redirect("/login");
+  if (!user) return redirect(ROUTES.login);
 
   return user;
 }
@@ -74,7 +75,7 @@ export async function redirectIfAuthenticated(): Promise<void> {
 
   if (!(await verifySessionToken(token))) return;
 
-  redirect("/dashboard");
+  redirect(ROUTES.home);
 }
 
 export type UnauthorizedError = {

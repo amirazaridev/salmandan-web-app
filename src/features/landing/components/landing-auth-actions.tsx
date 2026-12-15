@@ -5,9 +5,7 @@ import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
 
 import { Button } from "@/shared/components/ui/button";
 import { cn } from "@/shared/lib/utils";
-
-const SIGNUP_HREF = "/signup";
-const LOGIN_HREF = "/login";
+import { ROUTES } from "@/shared/constants/routes";
 
 type ActionsProps = { className?: string };
 
@@ -17,7 +15,7 @@ function GetStartedButton({
 }: Pick<ComponentProps<typeof Button>, "size" | "className">) {
   return (
     <Button asChild variant="primary" size={size} className={className}>
-      <Link href={SIGNUP_HREF}>
+      <Link href={ROUTES.signup}>
         شروع کنید
         <HugeiconsIcon
           className="size-5.5"
@@ -35,7 +33,7 @@ export function DesktopAuthActions({ className }: ActionsProps) {
     <div className={cn("flex items-center gap-3 lg:gap-4", className)}>
       <GetStartedButton size="xl" className="px-8" />
       <Button asChild variant="secondary" size="xl" className="px-8">
-        <Link href={LOGIN_HREF}>ورود</Link>
+        <Link href={ROUTES.login}>ورود</Link>
       </Button>
     </div>
   );
@@ -49,7 +47,7 @@ export function MobileAuthActions({ className }: ActionsProps) {
       <p className="text-subtle-foreground text-sm">
         قبلاً ثبت‌نام کرده‌اید؟{" "}
         <Link
-          href={LOGIN_HREF}
+          href={ROUTES.login}
           className="text-primary-600 font-bold hover:underline"
         >
           ورود

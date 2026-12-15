@@ -21,13 +21,14 @@ import { useRouter } from "next/navigation";
 import SignupBasicInfoStep from "./signup-basic-info-step";
 import {
   SIGNUP_STEPS,
-  SignupStep,
   STEP_CONTENT,
   stepResolvers,
+  type SignupStep,
 } from "../../constants";
 import SignupFooterButtons from "./signup-footer-buttons";
 import AuthSwitch from "../shared/auth-switch";
 import AuthHeader from "../shared/auth-header";
+import { ROUTES } from "@/shared/constants/routes";
 
 function SignupForm() {
   const [activeStep, setActiveStep] = useState<SignupStep>(1);
@@ -95,7 +96,7 @@ function SignupForm() {
       return;
     }
 
-    router.replace("/dashboard");
+    router.replace(ROUTES.home);
     router.refresh();
   }
 
@@ -156,7 +157,7 @@ function SignupForm() {
         {/* Divider / Login */}
         {activeStep === 1 && (
           <AuthSwitch
-            path="/login"
+            path={ROUTES.login}
             icon={LogInIcon}
             text="ورود به حساب کاربری"
           />

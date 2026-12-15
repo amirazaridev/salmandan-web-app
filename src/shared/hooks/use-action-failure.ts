@@ -4,7 +4,7 @@ import { useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
-import { LOGIN_HREF } from "@/shared/constants/nav-items";
+import { ROUTES } from "@/shared/constants/routes";
 
 export type ActionFailure = {
   message: string;
@@ -17,7 +17,7 @@ export function useActionFailure() {
   return useCallback(
     (failure: ActionFailure) => {
       if (failure.unauthorized) {
-        router.replace(LOGIN_HREF);
+        router.replace(ROUTES.login);
         return;
       }
 

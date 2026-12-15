@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ROUTES } from "@/shared/constants/routes";
 
 type Props = { variants?: "default" | "landing" | "sidebar" };
 
@@ -32,7 +33,7 @@ export default function Logo({ variants = "default" }: Props) {
 
   if (variants == "sidebar")
     return (
-      <Link className="hidden items-center md:flex" href="/dashboard">
+      <Link className="hidden items-center md:flex" href={ROUTES.home}>
         <Image
           src={URL_LOGO}
           alt="لوگوی سامانه خودمراقبتی"

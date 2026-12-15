@@ -1,6 +1,5 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
 import { loadReminderDay } from "@/features/reminders/domain/load-reminders";
@@ -19,7 +18,7 @@ import {
   COMMON_MESSAGES,
   REMINDER_MESSAGES,
 } from "@/shared/constants/messages";
-import { HOME_HREF } from "@/shared/constants/nav-items";
+import { ROUTES } from "@/shared/constants/routes";
 import { buildDaySpan } from "@/shared/lib/date";
 import { toZodFieldErrors } from "@/shared/lib/form-errors";
 import { normalizeTime, periodFromTime, TIME_PATTERN } from "@/shared/lib/time";
@@ -30,8 +29,7 @@ import {
 } from "@/shared/lib/validation";
 import type { ActionResult } from "@/shared/types/action-result";
 import type { Reminder } from "@/shared/types/reminder";
-
-const REMINDERS_PATH = "/dashboard/reminders";
+import { revalidatePaths } from "@/shared/lib/revalidate";
 
 const writeSchema = reminderContentSchema.extend({
   date: z.string().regex(DAY_KEY_PATTERN, REMINDER_MESSAGES.invalidDate),
@@ -67,8 +65,7 @@ function failureMessage(
 }
 
 function revalidateReminders(): void {
-  revalidatePath(REMINDERS_PATH);
-  revalidatePath(HOME_HREF);
+  revalidatePaths(ROUTES.reminders, ROUTES.home);
 }
 
 export async function getRemindersForDateAction(

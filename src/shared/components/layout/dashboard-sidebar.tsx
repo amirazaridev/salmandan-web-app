@@ -6,13 +6,14 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { PhoneCallIcon } from "@hugeicons/core-free-icons";
 
 import { cn, isNavItemActive } from "@/shared/lib/utils";
-import { HOME_HREF, navItems } from "@/shared/constants/nav-items";
+import { navItems } from "@/shared/constants/nav-items";
 import { LogoutButton } from "@/features/auth/components/logout-button";
 import Logo from "@/shared/components/ui/logo";
+import { ROUTES } from "@/shared/constants/routes";
 
 const sidebarNavItems = [
-  ...navItems.filter((item) => item.href === HOME_HREF),
-  ...navItems.filter((item) => item.href !== HOME_HREF),
+  ...navItems.filter((item) => item.href === ROUTES.home),
+  ...navItems.filter((item) => item.href !== ROUTES.home),
 ];
 
 export function DashboardSidebar() {
@@ -55,7 +56,7 @@ export function DashboardSidebar() {
       <div className="mt-auto flex flex-col gap-3 pt-4">
         <div className="border-danger/15 bg-danger-soft/70 rounded-3xl border p-3">
           <Link
-            href="/dashboard/emergency"
+            href={ROUTES.emergency}
             className="focus-visible:ring-danger/50 flex items-center gap-2.5 rounded-2xl outline-none focus-visible:ring-2"
           >
             <span className="bg-danger flex size-9 shrink-0 items-center justify-center rounded-xl text-white shadow-sm">

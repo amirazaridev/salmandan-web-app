@@ -1,7 +1,5 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
-
 import {
   isAllowedAnswer,
   isKnownQuestionId,
@@ -15,12 +13,11 @@ import { getRequiredUser } from "@/server/auth/session";
 import { logError } from "@/server/logger";
 import { upsertSymptom } from "@/features/symptoms/server/symptom.repository";
 import { SYMPTOM_MESSAGES } from "@/shared/constants/messages";
-import { HOME_HREF } from "@/shared/constants/nav-items";
+import { ROUTES } from "@/shared/constants/routes";
 import { dayKeyInTehran } from "@/shared/lib/date";
 import { toZodFieldErrors } from "@/shared/lib/form-errors";
 import type { ActionResult } from "@/shared/types/action-result";
-
-const SYMPTOMS_PATH = "/dashboard/symptoms";
+import { revalidatePaths } from "@/shared/lib/revalidate";
 
 export type SaveSymptomsResult = ActionResult<SymptomRecordDTO>;
 
@@ -72,8 +69,7 @@ export async function saveSymptomsAction(
       hasSafetyFlag(clean),
     );
 
-    revalidatePath(HOME_HREF);
-    revalidatePath(SYMPTOMS_PATH);
+    revalidatePaths(ROUTES.home, ROUTES.symptoms);
 
     return {
       ok: true,

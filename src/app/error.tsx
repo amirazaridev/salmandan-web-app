@@ -12,6 +12,7 @@ import {
 
 import { Button } from "@/shared/components/ui/button";
 import Container from "@/shared/components/ui/container";
+import { ROUTES } from "@/shared/constants/routes";
 
 export default function Error({
   error,
@@ -100,7 +101,7 @@ export default function Error({
               size="xl"
               className="w-full gap-2 px-7 sm:w-auto"
             >
-              <Link href="/dashboard">
+              <Link href={ROUTES.home}>
                 بازگشت
                 <HugeiconsIcon
                   icon={ArrowLeft01Icon}

@@ -3,6 +3,7 @@ import { getCurrentUserName } from "@/server/auth/session";
 import { BottomNav } from "@/shared/components/layout/bottom-nav";
 import { DashboardHeader } from "@/shared/components/layout/dashboard-header";
 import { redirect } from "next/navigation";
+import { ROUTES } from "@/shared/constants/routes";
 
 export default async function DashboardLayout({
   children,
@@ -10,7 +11,7 @@ export default async function DashboardLayout({
   children: React.ReactNode;
 }) {
   const userName = await getCurrentUserName();
-  if (userName === null) return redirect("/login");
+  if (userName === null) return redirect(ROUTES.login);
 
   return (
     <div className="relative z-10 flex flex-1 flex-col pb-28 md:pb-8">

@@ -5,6 +5,7 @@ import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
 
 import { AspectRatio } from "@/shared/components/ui/aspect-ratio";
 import { Button } from "@/shared/components/ui/button";
+import { ROUTES } from "@/shared/constants/routes";
 
 /** تصویر قرص و دکمه‌ی «مشاهده»؛ در موبایل کنار هم، در عرض‌های بزرگ‌تر زیر هم. */
 export function MedicationCardAside() {
@@ -33,7 +34,7 @@ export function MedicationCardAside() {
         size="xs"
         className="xs:w-full xs:flex-none h-8 flex-1 gap-1 border-white/70 bg-white/55 px-2 text-xs font-bold shadow-xs lg:h-10 lg:text-sm"
       >
-        <Link href="/dashboard/reminders">
+        <Link href={ROUTES.reminders}>
           مشاهده
           <HugeiconsIcon
             icon={ArrowLeft01Icon}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Button } from "@/shared/components/ui/button";
+import { ROUTES } from "@/shared/constants/routes";
 
 export function TrendEmptyState() {
   return (
@@ -18,7 +19,7 @@ export function TrendEmptyState() {
         size="sm"
         className="mt-1 h-9 text-xs"
       >
-        <Link href="/dashboard/symptoms">ثبت علائم امروز</Link>
+        <Link href={ROUTES.symptoms}>ثبت علائم امروز</Link>
       </Button>
     </div>
   );

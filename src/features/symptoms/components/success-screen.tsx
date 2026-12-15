@@ -8,6 +8,7 @@ import type { SymptomRecordDTO } from "@/features/symptoms/domain/types";
 import { formatJalaliLong } from "@/shared/lib/date";
 
 import { SafetyNotice } from "./safety-notice";
+import { ROUTES } from "@/shared/constants/routes";
 
 type SuccessScreenProps = {
   record: SymptomRecordDTO | null;
@@ -60,7 +61,7 @@ export function SuccessScreen({ record, editing = false }: SuccessScreenProps) {
         size="full"
         className="mt-7 h-12 text-sm"
       >
-        <Link href="/dashboard">بازگشت به خانه</Link>
+        <Link href={ROUTES.home}>بازگشت به خانه</Link>
       </Button>
     </GlassCard>
   );

@@ -8,6 +8,7 @@ import { Button } from "@/shared/components/ui/button";
 import { GlassCard } from "@/shared/components/ui/glass-card";
 import { coverImageUrl } from "@/features/education/domain/cover-image";
 import type { SuggestedArticle } from "@/features/overview/domain/suggested-article";
+import { articleHref } from "@/shared/constants/routes";
 
 const FALLBACK_COVER_IMAGE = "/images/article-fallback-cover.png";
 
@@ -48,7 +49,7 @@ export function SuggestedArticleCard({ article }: SuggestedArticleCardProps) {
             className="mt-4 h-9 gap-1.5 border-white/70 bg-white/55 px-3 text-xs shadow-xs lg:h-10 lg:px-4 lg:text-sm"
           >
             <Link
-              href={`/dashboard/education/${encodeURIComponent(article.slug)}`}
+              href={articleHref(article.slug)}
             >
               مطالعه مقاله
               <HugeiconsIcon

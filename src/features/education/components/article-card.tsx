@@ -10,6 +10,7 @@ import { cn } from "@/shared/lib/utils";
 import { type ArticleCategoryPresentation } from "@/features/education/constants";
 import type { ArticleSummary } from "@/features/education/domain/types";
 import { coverImageUrl } from "@/features/education/domain/cover-image";
+import { articleHref } from "@/shared/constants/routes";
 
 export function ArticleCard({
   article,
@@ -23,7 +24,7 @@ export function ArticleCard({
 
   return (
     <Link
-      href={`/dashboard/education/${article.slug}`}
+      href={articleHref(article.slug)}
       aria-label={`ادامه مطالعه ${article.title}`}
       className="group rounded-card focus-visible:ring-primary-400/70 block transition-transform duration-200 outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent active:scale-[0.99] motion-reduce:transition-none"
     >

@@ -6,6 +6,7 @@ import { Button } from "@/shared/components/ui/button";
 import { CircleProgress } from "@/shared/components/ui/circle-progress";
 import { GlassCard } from "@/shared/components/ui/glass-card";
 import { cn } from "@/shared/lib/utils";
+import { ROUTES } from "@/shared/constants/routes";
 
 type TodaySymptomsCardProps = {
   recorded: boolean;
@@ -40,7 +41,7 @@ export function TodaySymptomsCard({
           variant="secondary"
           className="xs:w-auto xs:px-3 h-9 w-9 shrink-0 gap-1.5 border-white/70 bg-white/50 px-0 text-xs shadow-xs backdrop-blur-sm lg:h-10 lg:px-4 lg:text-sm"
         >
-          <Link href="/dashboard/symptoms" aria-label={actionAriaLabel}>
+          <Link href={ROUTES.symptoms} aria-label={actionAriaLabel}>
             <HugeiconsIcon
               icon={Edit02Icon}
               className="size-4"

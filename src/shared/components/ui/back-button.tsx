@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/shared/components/ui/button";
+import { ROUTES } from "@/shared/constants/routes";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -13,7 +14,7 @@ export function BackButton() {
   const safeHref =
     from && from.startsWith("/") && !from.startsWith("//")
       ? from
-      : "/dashboard";
+      : ROUTES.home;
 
   return (
     <Button

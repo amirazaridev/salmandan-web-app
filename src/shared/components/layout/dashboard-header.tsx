@@ -7,6 +7,7 @@ import { PhoneCallIcon } from "@hugeicons/core-free-icons";
 
 import { Avatar, AvatarFallback } from "@/shared/components/ui/avatar";
 import { BackButton } from "@/shared/components/ui/back-button";
+import { ROUTES } from "@/shared/constants/routes";
 
 export function DashboardHeader({
   showBack = false,
@@ -53,7 +54,7 @@ export function DashboardHeader({
 
       <div className="flex shrink-0 items-center gap-2.5 md:gap-3">
         <Link
-          href={withFrom("/dashboard/emergency")}
+          href={withFrom(ROUTES.emergency)}
           aria-label="تماس اضطراری"
           className="to-primary-100/50 text-primary-700 xs:size-12 relative flex size-11 shrink-0 items-center justify-center rounded-full border border-white/60 bg-linear-to-b from-white/70 shadow-sm backdrop-blur-xl transition-transform duration-300 active:scale-95 md:hidden"
         >

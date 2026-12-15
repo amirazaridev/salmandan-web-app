@@ -1,6 +1,7 @@
 import { getCurrentUser } from "@/server/auth/session";
 import { DashboardSidebar } from "@/shared/components/layout/dashboard-sidebar";
 import { redirect } from "next/navigation";
+import { ROUTES } from "@/shared/constants/routes";
 
 export default async function DashboardLayout({
   children,
@@ -8,7 +9,7 @@ export default async function DashboardLayout({
   children: React.ReactNode;
 }) {
   const user = await getCurrentUser();
-  if (!user) return redirect("/login");
+  if (!user) return redirect(ROUTES.login);
 
   return (
     <div className="relative flex min-h-dvh w-full overflow-x-clip">

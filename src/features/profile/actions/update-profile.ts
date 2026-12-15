@@ -1,7 +1,5 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
-
 import {
   profileSchema,
   type ProfileValues,
@@ -12,6 +10,8 @@ import { updateUserProfile } from "@/server/repositories/user.repository";
 import { COMMON_MESSAGES, PROFILE_MESSAGES } from "@/shared/constants/messages";
 import { toZodFieldErrors } from "@/shared/lib/form-errors";
 import type { ActionResult } from "@/shared/types/action-result";
+import { ROUTES } from "@/shared/constants/routes";
+import { revalidatePaths } from "@/shared/lib/revalidate";
 
 export type UpdateProfileResult = ActionResult<null>;
 
@@ -47,6 +47,6 @@ export async function updateProfileAction(
     return { ok: false, message: PROFILE_MESSAGES.saveFailed };
   }
 
-  revalidatePath("/dashboard/profile");
+  revalidatePaths(ROUTES.profile);
   return { ok: true, data: null, message: PROFILE_MESSAGES.saved };
 }

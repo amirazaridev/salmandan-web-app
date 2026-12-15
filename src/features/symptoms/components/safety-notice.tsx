@@ -3,6 +3,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Alert01Icon } from "@hugeicons/core-free-icons";
 
 import { Button } from "@/shared/components/ui/button";
+import { ROUTES } from "@/shared/constants/routes";
 
 export function SafetyNotice() {
   return (
@@ -29,7 +30,7 @@ export function SafetyNotice() {
             size="sm"
             className="mt-3 h-9 w-full text-xs"
           >
-            <Link href="/dashboard/emergency">دریافت کمک فوری</Link>
+            <Link href={ROUTES.emergency}>دریافت کمک فوری</Link>
           </Button>
         </div>
       </div>

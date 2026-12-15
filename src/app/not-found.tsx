@@ -4,28 +4,17 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import {
   FileNotFoundIcon,
   Home01Icon,
-  Notification03Icon,
-  Pulse01Icon,
   SparklesIcon,
 } from "@hugeicons/core-free-icons";
 
 import { Button } from "@/shared/components/ui/button";
 import Container from "@/shared/components/ui/container";
+import { ROUTES } from "@/shared/constants/routes";
 
 export const metadata: Metadata = {
   title: "صفحه پیدا نشد",
   description: "صفحهای که به دنبال آن هستید یافت نشد.",
 };
-
-const quickLinks = [
-  { href: "/dashboard", label: "داشبورد من", icon: Home01Icon },
-  { href: "/dashboard/symptoms", label: "حال امروز", icon: Pulse01Icon },
-  {
-    href: "/dashboard/reminders",
-    label: "برنامه من",
-    icon: Notification03Icon,
-  },
-];
 
 export default function NotFound() {
   return (
@@ -75,7 +64,7 @@ export default function NotFound() {
           </h1>
           <p className="text-subtle-foreground mx-auto mt-4 max-w-sm text-sm leading-relaxed md:text-base">
             ممکن است آدرس را اشتباه وارد کرده باشید یا این صفحه جابه جا شده
-            باشد. نگران نباشید، از گزینههای زیر میتوانید ادامه دهید.
+            باشد. نگران نباشید، میتوانید به صفحه اصلی بازگردید.
           </p>
 
           {/* Actions */}
@@ -86,7 +75,7 @@ export default function NotFound() {
               size="xl"
               className="w-full gap-2 px-7 sm:w-auto"
             >
-              <Link href="/">
+              <Link href={ROUTES.root}>
                 صفحه اصلی
                 <HugeiconsIcon
                   icon={Home01Icon}
@@ -95,28 +84,6 @@ export default function NotFound() {
                 />
               </Link>
             </Button>
-          </div>
-
-          {/* Quick links */}
-          <div className="border-divider mt-9 border-t pt-6">
-            <p className="text-subtle-foreground mb-4 text-xs">
-              یا به سرعت به یکی از این بخشها بروید
-            </p>
-            <div className="flex flex-wrap justify-center gap-2">
-              {quickLinks.map(({ href, label, icon }) => (
-                <Link
-                  key={href}
-                  href={href}
-                  className="group border-primary-200/70 bg-primary-50/40 hover:bg-primary-100/70 rounded-pill text-primary-700 focus-visible:ring-primary-500 inline-flex items-center gap-2 border px-3.5 py-2 text-xs font-bold transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
-                >
-                  <HugeiconsIcon
-                    icon={icon}
-                    className="text-primary-500 size-4 transition-transform duration-300 group-hover:-translate-x-0.5"
-                  />
-                  {label}
-                </Link>
-              ))}
-            </div>
           </div>
         </div>
       </main>

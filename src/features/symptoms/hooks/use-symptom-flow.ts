@@ -23,7 +23,7 @@ import {
 } from "@/features/symptoms/domain/questions";
 import type { SymptomRecordDTO } from "@/features/symptoms/domain/types";
 import { SYMPTOM_MESSAGES } from "@/shared/constants/messages";
-import { LOGIN_HREF } from "@/shared/constants/nav-items";
+import { ROUTES } from "@/shared/constants/routes";
 import { useDayRollover } from "@/shared/hooks/use-day-rollover";
 import { useIsClient } from "@/shared/hooks/use-is-client";
 import { dayKeyInTehran } from "@/shared/lib/date";
@@ -177,7 +177,7 @@ export function useSymptomFlow({
 
       if (!result.ok) {
         if (result.unauthorized) {
-          router.replace(LOGIN_HREF);
+          router.replace(ROUTES.login);
           return;
         }
 

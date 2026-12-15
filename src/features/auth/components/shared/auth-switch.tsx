@@ -3,8 +3,13 @@ import { IconSvgObject } from "@hugeicons/core-free-icons/types";
 import { HugeiconsIcon } from "@hugeicons/react";
 import Link from "next/link";
 import { ReactNode } from "react";
+import { ROUTES } from "@/shared/constants/routes";
 
-type Props = { path: "/signup" | "/login"; icon: IconSvgObject; text: string };
+type Props = {
+  path: typeof ROUTES.signup | typeof ROUTES.login;
+  icon: IconSvgObject;
+  text: string;
+};
 
 export default function AuthSwitch({ icon, path, text }: Props): ReactNode {
   return (

@@ -1,4 +1,4 @@
-import { HOME_HREF } from "../constants/nav-items";
+import { ROUTES } from "../constants/routes";
 
 export { cn } from "cn";
 
@@ -30,5 +30,5 @@ export function toAsciiDigits(value: string): string {
 }
 
 export function isNavItemActive(href: string, pathname: string) {
-  return href === HOME_HREF ? pathname === href : pathname.startsWith(href);
+  return href === ROUTES.home ? pathname === href : pathname.startsWith(href);
 }

@@ -6,18 +6,16 @@ import {
   UserCircleIcon,
 } from "@hugeicons/core-free-icons";
 
+import { ROUTES } from "@/shared/constants/routes";
+
 export const navItems = [
-  { label: "حال امروز", href: "/dashboard/symptoms", icon: Pulse01Icon },
-  { label: "آموزشها", href: "/dashboard/education", icon: BookOpen01Icon },
-  { label: "خانه", href: "/dashboard", icon: Home01Icon },
+  { label: "حال امروز", href: ROUTES.symptoms, icon: Pulse01Icon },
+  { label: "آموزش‌ها", href: ROUTES.education, icon: BookOpen01Icon },
+  { label: "خانه", href: ROUTES.home, icon: Home01Icon },
   {
     label: "برنامه من",
-    href: "/dashboard/reminders",
+    href: ROUTES.reminders,
     icon: Notification03Icon,
   },
-  { label: "پروفایل", href: "/dashboard/profile", icon: UserCircleIcon },
+  { label: "پروفایل", href: ROUTES.profile, icon: UserCircleIcon },
 ] as const;
-
-export const HOME_HREF = "/dashboard";
-
-export const LOGIN_HREF = "/login";

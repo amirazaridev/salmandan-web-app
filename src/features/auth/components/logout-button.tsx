@@ -10,6 +10,7 @@ import { logoutAction } from "@/features/auth/actions/logout";
 import { AUTH_MESSAGES } from "@/shared/constants/messages";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/components/ui/button";
+import { ROUTES } from "@/shared/constants/routes";
 
 export type LogoutButtonVariant = "sidebar" | "profile";
 
@@ -53,7 +54,7 @@ export function LogoutButton({
 
     try {
       await logoutAction();
-      router.replace("/login");
+      router.replace(ROUTES.login);
       router.refresh();
     } catch {
       setLoading(false);
