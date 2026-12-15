@@ -1,4 +1,4 @@
-import type { Answers } from "@/features/symptoms/domain/catalog";
+import type { Answers } from "@/features/symptoms/domain/questions";
 import type { SymptomPoint } from "@/features/symptoms/domain/summary";
 
 export type SymptomRecordDTO = {
