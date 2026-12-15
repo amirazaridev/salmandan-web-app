@@ -27,8 +27,25 @@ export function useReminderDays({
   const [itemsByDay, setItemsByDay] = useState<RemindersByDay>(() => ({
     [initialDayKey]: initialItems,
   }));
+  const [failedDays, setFailedDays] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
 
   const requestedDays = useRef(new Set([initialDayKey]));
+
+  const markDayFailed = useCallback((dayKey: string) => {
+    setFailedDays((previous) => new Set(previous).add(dayKey));
+  }, []);
+
+  const clearDayFailed = useCallback((dayKey: string) => {
+    setFailedDays((previous) => {
+      if (!previous.has(dayKey)) return previous;
+
+      const next = new Set(previous);
+      next.delete(dayKey);
+      return next;
+    });
+  }, []);
 
   const setDayItems = useCallback(
     (dayKey: string, update: (items: Reminder[]) => Reminder[]) => {
@@ -55,6 +72,7 @@ export function useReminderDays({
     (dayKey: string) => {
       if (requestedDays.current.has(dayKey)) return;
       requestedDays.current.add(dayKey);
+      clearDayFailed(dayKey);
 
       void (async () => {
         try {
@@ -62,6 +80,7 @@ export function useReminderDays({
 
           if (!result.ok) {
             requestedDays.current.delete(dayKey);
+            markDayFailed(dayKey);
             onFailure(result);
             return;
           }
@@ -69,12 +88,18 @@ export function useReminderDays({
           setItemsByDay((previous) => ({ ...previous, [dayKey]: result.data }));
         } catch {
           requestedDays.current.delete(dayKey);
+          markDayFailed(dayKey);
           onFailure({ message: COMMON_MESSAGES.unexpectedError });
         }
       })();
     },
-    [onFailure],
+    [clearDayFailed, markDayFailed, onFailure],
   );
 
-  return { itemsByDay, setDayItems, mergeReminders, loadDay };
+  const isDayPending = useCallback(
+    (dayKey: string) => !(dayKey in itemsByDay) && !failedDays.has(dayKey),
+    [itemsByDay, failedDays],
+  );
+
+  return { itemsByDay, setDayItems, mergeReminders, loadDay, isDayPending };
 }

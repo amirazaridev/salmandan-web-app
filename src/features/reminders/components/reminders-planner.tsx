@@ -26,6 +26,7 @@ import { ProgressCard } from "./progress-card";
 import { ReminderDatePicker } from "./reminder-date-picker";
 import { ReminderForm } from "./reminder-form";
 import { RemindersEmptyState } from "./reminders-empty-state";
+import { RemindersListSkeleton } from "./reminders-list-skeleton";
 import { RemindersHeader } from "./reminders-header";
 import { RemindersLayout, RemindersSection } from "./reminders-layout";
 import { RemindersList } from "./reminders-list";
@@ -64,11 +65,12 @@ export function RemindersPlanner({
   const activeDayKey = selectedDayKey ?? todayKey;
   const onFailure = useActionFailure();
 
-  const { itemsByDay, setDayItems, mergeReminders, loadDay } = useReminderDays({
-    initialDayKey: initialTodayKey,
-    initialItems,
-    onFailure,
-  });
+  const { itemsByDay, setDayItems, mergeReminders, loadDay, isDayPending } =
+    useReminderDays({
+      initialDayKey: initialTodayKey,
+      initialItems,
+      onFailure,
+    });
 
   const { pendingId, toggle, save, remove } = useReminderMutations({
     setDayItems,
@@ -99,6 +101,7 @@ export function RemindersPlanner({
   );
   const isTodaySelected = activeDayKey === todayKey;
   const canAdd = activeDayKey >= todayKey;
+  const isDayLoading = isDayPending(activeDayKey);
 
   const counts = useMemo<Record<CategoryFilter, number>>(
     () => ({
@@ -163,6 +166,7 @@ export function RemindersPlanner({
         <ProgressCard
           done={doneCount}
           total={dayReminders.length}
+          loading={isDayLoading}
           title={
             isTodaySelected
               ? REMINDER_COPY.progressToday
@@ -175,13 +179,15 @@ export function RemindersPlanner({
         <CategoryFilters
           categories={categories}
           active={activeCategory}
-          counts={counts}
+          counts={isDayLoading ? null : counts}
           onChange={setActiveCategory}
         />
       </RemindersSection>
 
       <RemindersSection>
-        {visibleReminders.length > 0 ? (
+        {isDayLoading ? (
+          <RemindersListSkeleton />
+        ) : visibleReminders.length > 0 ? (
           <RemindersList
             reminders={visibleReminders}
             categoryIndex={categoryIndex}

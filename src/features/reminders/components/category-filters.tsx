@@ -17,7 +17,7 @@ type FilterOption = {
 type CategoryFiltersProps = {
   categories: Category[];
   active: CategoryFilter;
-  counts: Record<CategoryFilter, number>;
+  counts: Record<CategoryFilter, number> | null;
   onChange: (value: CategoryFilter) => void;
 };
 
@@ -43,6 +43,7 @@ export function CategoryFilters({
     <div
       role="group"
       aria-label={REMINDER_COPY.categoryFiltersLabel}
+      aria-busy={counts === null || undefined}
       className="flex scrollbar-none gap-2 overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden"
     >
       {options.map((option) => {
@@ -79,7 +80,7 @@ export function CategoryFilters({
                   : "bg-primary-100/80 text-primary-700",
               )}
             >
-              {counts[option.value] ?? 0}
+              {counts === null ? "…" : (counts[option.value] ?? 0)}
             </span>
           </button>
         );
