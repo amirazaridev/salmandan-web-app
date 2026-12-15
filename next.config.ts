@@ -1,8 +1,15 @@
 import type { NextConfig } from "next";
 
+function parseAllowedDevOrigins(raw: string | undefined): string[] {
+  return (raw ?? "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+}
+
 const nextConfig: NextConfig = {
   output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
-  allowedDevOrigins: ["10.111.96.232", "192.168.1.246", "10.200.82.232"],
+  allowedDevOrigins: parseAllowedDevOrigins(process.env.ALLOWED_DEV_ORIGINS),
   cacheComponents: false,
   partialPrefetching: false,
 

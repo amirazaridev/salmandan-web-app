@@ -1,7 +1,10 @@
 import LoginForm from "@/features/auth/components/login/login-form";
+import { readDemoCredentials } from "@/shared/constants/demo";
 import Image from "next/image";
 
 export default function LoginPage() {
+  const demoCredentials = readDemoCredentials();
+
   return (
     <>
       <Image
@@ -11,7 +14,7 @@ export default function LoginPage() {
         alt="shield elderly"
         src="/images/login-illustration.png"
       />
-      <LoginForm />
+      <LoginForm demoCredentials={demoCredentials} />
     </>
   );
 }

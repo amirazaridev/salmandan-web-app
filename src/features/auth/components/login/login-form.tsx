@@ -20,11 +20,17 @@ import {
 } from "@/shared/components/ui/form";
 import { GlassCard } from "@/shared/components/ui/glass-card";
 import { PasswordInput } from "@/shared/components/ui/password-input";
+import type { DemoCredentials } from "@/shared/constants/demo";
+import { ROUTES } from "@/shared/constants/routes";
 import AuthSwitch from "../shared/auth-switch";
 import AuthHeader from "../shared/auth-header";
 import NationalCodeInput from "../shared/national-code-input";
 
-function LoginForm() {
+type LoginFormProps = {
+  demoCredentials?: DemoCredentials | null;
+};
+
+function LoginForm({ demoCredentials = null }: LoginFormProps) {
   const router = useRouter();
   const form = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
@@ -49,7 +55,7 @@ function LoginForm() {
       return;
     }
 
-    router.replace("/dashboard");
+    router.replace(ROUTES.home);
     router.refresh();
   }
 
@@ -95,11 +101,14 @@ function LoginForm() {
               )}
             />
 
-            {process.env.NODE_ENV !== "production" && (
+            {demoCredentials ? (
               <p className="text-subtle-foreground text-center text-[11px]">
-                کاربر آزمایشی: <span dir="ltr">1234567891 / password</span>
+                کاربر آزمایشی:{" "}
+                <span dir="ltr">
+                  {demoCredentials.nationalCode} / {demoCredentials.password}
+                </span>
               </p>
-            )}
+            ) : null}
 
             {/* Submit */}
             <Button
@@ -125,7 +134,7 @@ function LoginForm() {
         </Form>
 
         <AuthSwitch
-          path="/signup"
+          path={ROUTES.signup}
           icon={UserPlusIcon}
           text="ثبت نام در سامانه"
         />

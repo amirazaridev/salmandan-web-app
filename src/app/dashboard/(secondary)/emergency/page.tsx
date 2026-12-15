@@ -13,7 +13,17 @@ export const metadata: Metadata = {
   description: "دسترسی سریع به پرستار و اورژانس ۱۱۵ در لحظات اضطراری",
 };
 
+function resolveNursePhone(): string | null {
+  const raw = process.env.NURSE_PHONE?.trim();
+  if (!raw) return null;
+
+  const dialable = raw.replace(/[^\d+]/g, "");
+  return dialable === "" ? null : dialable;
+}
+
 export default function EmergencyPage() {
+  const nursePhone = resolveNursePhone();
+
   return (
     <main className="mx-auto flex w-full flex-col gap-5 px-4 pt-5 pb-4 sm:gap-6 md:px-6 lg:grid lg:max-w-5xl lg:grid-cols-2 lg:items-center lg:gap-12 lg:px-8 lg:pt-8">
       <AspectRatio
@@ -44,21 +54,28 @@ export default function EmergencyPage() {
 
         <GlassCard glass="card" className="w-full px-4 py-5 sm:px-5 sm:py-6">
           <div className="flex flex-col gap-3.5">
-            <Button
-              asChild
-              variant="success"
-              size="full"
-              className="h-16 gap-3 text-lg lg:h-18 lg:text-xl"
-            >
-              <a href="tel:09121234567">
-                <HugeiconsIcon
-                  icon={PhoneCallIcon}
-                  className="size-6"
-                  strokeWidth={1.9}
-                />
-                تماس با پرستار
-              </a>
-            </Button>
+            {nursePhone ? (
+              <Button
+                asChild
+                variant="success"
+                size="full"
+                className="h-16 gap-3 text-lg lg:h-18 lg:text-xl"
+              >
+                <a href={`tel:${nursePhone}`}>
+                  <HugeiconsIcon
+                    icon={PhoneCallIcon}
+                    className="size-6"
+                    strokeWidth={1.9}
+                  />
+                  تماس با پرستار
+                </a>
+              </Button>
+            ) : (
+              <p className="text-subtle-foreground rounded-pill border border-dashed border-white/70 bg-white/40 px-4 py-4 text-center text-xs leading-relaxed">
+                شماره تماس پرستار در حال حاضر در دسترس نیست؛ لطفاً با اورژانس ۱۱۵
+                تماس بگیرید.
+              </p>
+            )}
 
             <div className="flex items-center gap-3" aria-hidden="true">
               <span className="bg-divider h-px flex-1" />
