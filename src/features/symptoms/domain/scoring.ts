@@ -19,7 +19,9 @@ type Severity = keyof typeof SEVERITY_SCORES;
 function severityOf(answers: Answers, id: QuestionId): number {
   const value = answers[id];
 
-  if (typeof value !== "string" || !(value in SEVERITY_SCORES)) return 0;
+  if (typeof value !== "string" || !Object.hasOwn(SEVERITY_SCORES, value)) {
+    return 0;
+  }
 
   return SEVERITY_SCORES[value as Severity];
 }

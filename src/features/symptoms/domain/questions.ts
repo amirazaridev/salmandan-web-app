@@ -430,15 +430,17 @@ export const BASE_BY_FOLLOW_UP: Partial<
   newSymptomDetail: "newSymptom",
 };
 
-function buildQuestionValues(): Record<QuestionId, readonly string[] | null> {
-  const values = {} as Record<QuestionId, readonly string[] | null>;
+function buildQuestionValues(): Map<QuestionId, readonly string[] | null> {
+  const values = new Map<QuestionId, readonly string[] | null>();
 
   for (const id of QUESTION_IDS) {
     const definition = QUESTION_DEFINITIONS[id];
-    values[id] =
+    values.set(
+      id,
       definition.kind === "text"
         ? null
-        : (definition.options ?? []).map((option) => option.value);
+        : (definition.options ?? []).map((option) => option.value),
+    );
   }
 
   return values;
@@ -447,13 +449,15 @@ function buildQuestionValues(): Record<QuestionId, readonly string[] | null> {
 const QUESTION_VALUES = buildQuestionValues();
 
 export function isKnownQuestionId(id: string): id is QuestionId {
-  return id in QUESTION_VALUES;
+  return QUESTION_VALUES.has(id as QuestionId);
 }
 
 export function isAllowedAnswer(id: string, value: string): boolean {
   if (!isKnownQuestionId(id)) return false;
 
-  const values = QUESTION_VALUES[id];
+  const values = QUESTION_VALUES.get(id);
+
+  if (values === undefined) return false;
 
   if (values === null) {
     return value.trim().length > 0 && value.length <= MAX_ANSWER_LENGTH;
