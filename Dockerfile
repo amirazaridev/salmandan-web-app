@@ -9,7 +9,8 @@ ENV NEXT_TELEMETRY_DISABLED=1
 # Install dependencies in a separate layer so they are cached until the
 # lockfile changes and can be reused by the dev and production stages.
 FROM base AS deps
-COPY package.json package-lock.json ./
+COPY package.json package-lock.json prisma7.config.ts ./
+COPY prisma ./prisma
 RUN --mount=type=cache,target=/root/.npm \
     npm ci --no-audit --no-fund
 
