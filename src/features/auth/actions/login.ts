@@ -25,25 +25,24 @@ export async function loginAction(values: LoginValues): Promise<LoginResult> {
     };
   }
 
-  let user;
   try {
-    user = await findUserByNationalCode(parsed.data.nationalCode);
+    const user = await findUserByNationalCode(parsed.data.nationalCode);
+
+    if (!user || !(await verifyPassword(parsed.data.password, user.password))) {
+      return {
+        ok: false,
+        message: AUTH_MESSAGES.invalidCredentials,
+        errors: { nationalCode: AUTH_MESSAGES.invalidCredentials },
+      };
+    }
+
+    await startSession(user.id);
   } catch (error) {
     logError("auth.login", error, {
       nationalCode: maskNationalCode(parsed.data.nationalCode),
     });
     return { ok: false, message: AUTH_MESSAGES.loginUnavailable };
   }
-
-  if (!user || !(await verifyPassword(parsed.data.password, user.password))) {
-    return {
-      ok: false,
-      message: AUTH_MESSAGES.invalidCredentials,
-      errors: { nationalCode: AUTH_MESSAGES.invalidCredentials },
-    };
-  }
-
-  await startSession(user.id);
 
   return { ok: true, data: null, message: AUTH_MESSAGES.loginSuccess };
 }

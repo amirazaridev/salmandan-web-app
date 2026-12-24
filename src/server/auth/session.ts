@@ -70,12 +70,8 @@ export async function requireUser(): Promise<SessionUser> {
 }
 
 export async function redirectIfAuthenticated(): Promise<void> {
-  const token = await getToken();
-  if (!token) return;
-
-  if (!(await verifySessionToken(token))) return;
-
-  redirect(ROUTES.home);
+  const user = await getCurrentUser();
+  if (user) redirect(ROUTES.home);
 }
 
 export type UnauthorizedError = {

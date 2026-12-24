@@ -5,9 +5,10 @@ import {
   signupSchema,
   type SignupValues,
 } from "@/features/auth/schemas/signup.schema";
+import { Prisma } from "@/generated/prisma/client";
 import { hashPassword } from "@/server/auth/password";
 import { startSession } from "@/server/auth/session";
-import { logError } from "@/server/logger";
+import { logError, maskNationalCode } from "@/server/logger";
 import {
   createUser,
   isNationalCodeTaken,
@@ -17,11 +18,18 @@ import { toZodFieldErrors } from "@/shared/lib/form-errors";
 
 export type RegisterResult = AuthResult;
 
+function duplicateNationalCodeResult(): RegisterResult {
+  return {
+    ok: false,
+    message: AUTH_MESSAGES.duplicateNationalCode,
+    errors: { nationalCode: AUTH_MESSAGES.duplicateNationalCode },
+  };
+}
+
 function isUniqueConstraintError(error: unknown): boolean {
   return (
-    typeof error === "object" &&
-    error !== null &&
-    (error as { code?: unknown }).code === "P2002"
+    error instanceof Prisma.PrismaClientKnownRequestError &&
+    error.code === "P2002"
   );
 }
 
@@ -47,17 +55,12 @@ export async function registerAction(
     };
   }
 
-  if (await isNationalCodeTaken(data.nationalCode)) {
-    return {
-      ok: false,
-      message: AUTH_MESSAGES.duplicateNationalCode,
-      errors: { nationalCode: AUTH_MESSAGES.duplicateNationalCode },
-    };
-  }
-
-  let user;
   try {
-    user = await createUser({
+    if (await isNationalCodeTaken(data.nationalCode)) {
+      return duplicateNationalCodeResult();
+    }
+
+    const user = await createUser({
       fullName: data.fullName,
       nationalCode: data.nationalCode,
       password: await hashPassword(data.password),
@@ -68,19 +71,18 @@ export async function registerAction(
       phone: null,
       address: null,
     });
+
+    await startSession(user.id);
+
+    return { ok: true, data: null, message: AUTH_MESSAGES.registerSuccess };
   } catch (error) {
     if (isUniqueConstraintError(error)) {
-      return {
-        ok: false,
-        message: AUTH_MESSAGES.duplicateNationalCode,
-        errors: { nationalCode: AUTH_MESSAGES.duplicateNationalCode },
-      };
+      return duplicateNationalCodeResult();
     }
-    logError("auth.register", error);
-    throw error;
+
+    logError("auth.register", error, {
+      nationalCode: maskNationalCode(data.nationalCode),
+    });
+    return { ok: false, message: COMMON_MESSAGES.unexpectedError };
   }
-
-  await startSession(user.id);
-
-  return { ok: true, data: null, message: AUTH_MESSAGES.registerSuccess };
 }
