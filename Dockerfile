@@ -13,6 +13,11 @@ COPY package.json package-lock.json prisma7.config.ts ./
 COPY prisma ./prisma
 RUN --mount=type=cache,target=/root/.npm \
     npm ci --no-audit --no-fund
+# Seed scripts import domain helpers from src via tsconfig @/ aliases. Copy
+# them after npm ci so source changes do not bust the dependency layer cache.
+# src/generated is dockerignored, so the Prisma Client stays untouched.
+COPY tsconfig.json ./
+COPY src ./src
 
 # Development stage used by docker-compose. The source is bind-mounted over
 # /app, but node_modules lives in a named volume seeded from this image.
