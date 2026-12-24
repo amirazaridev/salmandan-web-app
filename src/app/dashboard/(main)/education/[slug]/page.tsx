@@ -10,18 +10,11 @@ import {
   loadArticle,
   loadArticleCategories,
   loadArticleForMetadata,
-  loadArticleSlugs,
 } from "@/features/education/domain/load-education";
 
 type ArticlePageProps = {
   params: Promise<{ slug: string }>;
 };
-
-export async function generateStaticParams(): Promise<{ slug: string }[]> {
-  const slugs = await loadArticleSlugs();
-
-  return slugs.map((slug) => ({ slug }));
-}
 
 export async function generateMetadata({
   params,
@@ -50,7 +43,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   return (
     <ArticleDetail
-      key={article.progress}
+      key={article.slug}
       article={article}
       category={
         category

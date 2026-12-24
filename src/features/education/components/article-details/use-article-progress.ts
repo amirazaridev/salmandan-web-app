@@ -10,12 +10,6 @@ const MAX_AUTO_PROGRESS = 99;
 const COMPLETE_PROGRESS = 100;
 const AUTO_SAVE_DEBOUNCE_MS = 800;
 
-/**
- * با توجه به ارتفاع و موقعیت فعلی عنصر محتوا نسبت به viewport،
- * درصد تقریبی مطالعه‌شده را محاسبه می‌کند. این تابع خالص (pure) است
- * و وابستگی‌اش به DOM فقط از طریق پارامترهای ورودی‌ست، تا به‌راحتی
- * قابل تست باشد.
- */
 export function calculateReadProgress({
   contentHeight,
   contentTopOffset,
@@ -54,7 +48,14 @@ export function useArticleProgress({
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const progressRef = useRef(initialProgress);
 
-  const completed = progress === COMPLETE_PROGRESS;
+  const displayedProgress = Math.max(progress, initialProgress);
+  const completed = displayedProgress === COMPLETE_PROGRESS;
+
+  useEffect(() => {
+    if (initialProgress > progressRef.current) {
+      progressRef.current = initialProgress;
+    }
+  }, [initialProgress]);
 
   const clearPendingSave = useCallback(() => {
     if (timerRef.current) {
@@ -142,7 +143,7 @@ export function useArticleProgress({
   }, [clearPendingSave, persistProgress]);
 
   return {
-    progress,
+    progress: displayedProgress,
     isSaving,
     completed,
     articleBodyRef,
