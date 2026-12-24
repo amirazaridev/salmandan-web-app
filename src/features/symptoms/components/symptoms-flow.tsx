@@ -3,6 +3,8 @@
 import type { Answers } from "@/features/symptoms/domain/questions";
 import { isSafetyAnswer } from "@/features/symptoms/domain/safety";
 import { useSymptomFlow } from "@/features/symptoms/hooks/use-symptom-flow";
+import { SymptomsSkeleton } from "@/shared/components/skeletons/symptoms-skeleton";
+import { useIsClient } from "@/shared/hooks/use-is-client";
 
 import { FlowActions } from "./flow-actions";
 import { FlowProgress } from "./flow-progress";
@@ -17,6 +19,24 @@ type SymptomsFlowProps = {
 };
 
 export function SymptomsFlow({
+  initialAnswers = {},
+  alreadyRecorded = false,
+}: SymptomsFlowProps) {
+  const isClient = useIsClient();
+
+  if (!isClient) {
+    return <SymptomsSkeleton />;
+  }
+
+  return (
+    <SymptomsFlowContent
+      initialAnswers={initialAnswers}
+      alreadyRecorded={alreadyRecorded}
+    />
+  );
+}
+
+function SymptomsFlowContent({
   initialAnswers = {},
   alreadyRecorded = false,
 }: SymptomsFlowProps) {

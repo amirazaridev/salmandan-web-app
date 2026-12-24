@@ -25,13 +25,48 @@ import type { SymptomRecordDTO } from "@/features/symptoms/domain/types";
 import { SYMPTOM_MESSAGES } from "@/shared/constants/messages";
 import { ROUTES } from "@/shared/constants/routes";
 import { useDayRollover } from "@/shared/hooks/use-day-rollover";
-import { useIsClient } from "@/shared/hooks/use-is-client";
 import { dayKeyInTehran } from "@/shared/lib/date";
 
 export type SymptomPhase = "questions" | "summary" | "done";
 
 const DRAFT_SAVE_DELAY_MS = 400;
 const TOTAL_QUESTIONS = BASE_QUESTION_IDS.length;
+
+type InitialFlowState = {
+  answers: Answers;
+  currentId: string;
+  phase: SymptomPhase;
+  savedAt: number | null;
+};
+
+/**
+ * This hook must only mount on the client (SymptomsFlow gates it behind
+ * useIsClient), so the draft can be read once in a lazy initializer instead of
+ * being restored from render or an effect.
+ */
+function createInitialState(
+  initialAnswers: Answers,
+  alreadyRecorded: boolean,
+): InitialFlowState {
+  const editing = alreadyRecorded && Object.keys(initialAnswers).length > 0;
+  const draft = loadDraft();
+
+  if (draft) {
+    return {
+      answers: { ...initialAnswers, ...draft.answers },
+      currentId: draft.currentId,
+      phase: draft.phase,
+      savedAt: draft.savedAt,
+    };
+  }
+
+  return {
+    answers: initialAnswers,
+    currentId: FIRST_QUESTION_ID,
+    phase: editing ? "summary" : "questions",
+    savedAt: null,
+  };
+}
 
 type UseSymptomFlowOptions = {
   initialAnswers: Answers;
@@ -63,34 +98,20 @@ export function useSymptomFlow({
   alreadyRecorded,
 }: UseSymptomFlowOptions): SymptomFlow {
   const router = useRouter();
-  const isClient = useIsClient();
 
+  const [initial] = useState(() =>
+    createInitialState(initialAnswers, alreadyRecorded),
+  );
   const [dayKey, setDayKey] = useState(() => dayKeyInTehran());
   const [isEditing, setIsEditing] = useState(
     alreadyRecorded && Object.keys(initialAnswers).length > 0,
   );
-  const [answers, setAnswers] = useState<Answers>(initialAnswers);
-  const [currentId, setCurrentId] = useState<string>(FIRST_QUESTION_ID);
-  const [phase, setPhase] = useState<SymptomPhase>(
-    isEditing ? "summary" : "questions",
-  );
+  const [answers, setAnswers] = useState<Answers>(initial.answers);
+  const [currentId, setCurrentId] = useState<string>(initial.currentId);
+  const [phase, setPhase] = useState<SymptomPhase>(initial.phase);
   const [saving, setSaving] = useState(false);
   const [record, setRecord] = useState<SymptomRecordDTO | null>(null);
-  const [hydrated, setHydrated] = useState(false);
-  const [restoredSavedAt, setRestoredSavedAt] = useState<number | null>(null);
-  const startedAt = useRef<number | null>(null);
-
-  if (isClient && !hydrated) {
-    setHydrated(true);
-
-    const draft = loadDraft();
-    if (draft && draft.date === dayKey) {
-      setRestoredSavedAt(draft.savedAt);
-      setAnswers((previous) => ({ ...previous, ...draft.answers }));
-      setCurrentId(draft.currentId);
-      setPhase(draft.phase);
-    }
-  }
+  const startedAt = useRef<number | null>(initial.savedAt);
 
   const steps = useMemo(() => buildSteps(answers), [answers]);
 
@@ -106,9 +127,9 @@ export function useSymptomFlow({
     (typeof currentAnswer === "string" && currentAnswer.trim() !== "");
 
   useEffect(() => {
-    if (!hydrated || phase === "done") return;
+    if (phase === "done") return;
 
-    startedAt.current ??= restoredSavedAt ?? Date.now();
+    startedAt.current ??= Date.now();
 
     const timer = window.setTimeout(() => {
       saveDraft({
@@ -121,7 +142,7 @@ export function useSymptomFlow({
     }, DRAFT_SAVE_DELAY_MS);
 
     return () => window.clearTimeout(timer);
-  }, [hydrated, answers, currentId, phase, dayKey, restoredSavedAt]);
+  }, [answers, currentId, phase, dayKey]);
 
   const handleRollover = useCallback(
     (nextDayKey: string) => {
