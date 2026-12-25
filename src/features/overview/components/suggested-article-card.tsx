@@ -18,7 +18,6 @@ type SuggestedArticleCardProps = {
 
 export function SuggestedArticleCard({ article }: SuggestedArticleCardProps) {
   const imageUrl = coverImageUrl(article.coverImage) ?? FALLBACK_COVER_IMAGE;
-  const hasCustomCover = imageUrl !== FALLBACK_COVER_IMAGE;
 
   return (
     <GlassCard
@@ -48,9 +47,7 @@ export function SuggestedArticleCard({ article }: SuggestedArticleCardProps) {
             size="sm"
             className="mt-4 h-9 gap-1.5 border-white/70 bg-white/55 px-3 text-xs shadow-xs lg:h-10 lg:px-4 lg:text-sm"
           >
-            <Link
-              href={articleHref(article.slug)}
-            >
+            <Link href={articleHref(article.slug)}>
               مطالعه مقاله
               <HugeiconsIcon
                 icon={ArrowLeft01Icon}
@@ -67,7 +64,7 @@ export function SuggestedArticleCard({ article }: SuggestedArticleCardProps) {
               src={imageUrl}
               alt={article.title}
               fill
-              unoptimized={hasCustomCover}
+              unoptimized
               sizes="(max-width: 23.75rem) 6rem, (max-width: 40rem) 7rem, 8rem"
               className="object-cover object-center"
             />

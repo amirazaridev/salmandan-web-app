@@ -20,7 +20,8 @@ export const seedArticles: SeedArticle[] = [
     category: "physical",
     readMinutes: 14,
     sortOrder: 1,
-    coverImage: "/images/education/zisti.png",
+    coverImage:
+      "https://qrcarrphjnelearooohf.supabase.co/storage/v1/object/public/education/zisti.webp",
     content: [
       "این مطلب برای آموزش عمومی تهیه شده است و جایگزین تشخیص، درمان یا توصیه اختصاصی پزشک نیست. شرایط هر فرد، نوع سرطان و برنامه درمانی او متفاوت است.",
       "نوع سرطان و درمان، سن، بیماری‌های همراه، وضعیت تغذیه، توان حرکتی و داروها بر نیازهای جسمی اثر می‌گذارند. آنچه برای یک نفر مناسب است ممکن است برای دیگری مناسب نباشد. هر علامت جدید یا تغییری را با تیم درمان در میان بگذارید.",
@@ -55,7 +56,8 @@ export const seedArticles: SeedArticle[] = [
     category: "social",
     readMinutes: 12,
     sortOrder: 2,
-    coverImage: "/images/education/ejtemai.png",
+    coverImage:
+      "https://qrcarrphjnelearooohf.supabase.co/storage/v1/object/public/education/ejtemai.webp",
     content: [
       "این مطلب برای آموزش عمومی تهیه شده است و جایگزین تشخیص، درمان یا توصیه اختصاصی پزشک نیست. شرایط هر فرد، نوع سرطان و برنامه درمانی او متفاوت است.",
       "تشخیص و درمان سرطان ممکن است برنامه‌های خانوادگی، نقش‌های روزمره و ارتباط با دیگران را تغییر دهد. همراهی افراد مورد اعتماد می‌تواند احساس تنهایی را کاهش دهد و مدیریت کارهای عملی را آسان‌تر کند.",
@@ -89,7 +91,8 @@ export const seedArticles: SeedArticle[] = [
     category: "mental",
     readMinutes: 10,
     sortOrder: 3,
-    coverImage: "/images/education/ravani.png",
+    coverImage:
+      "https://qrcarrphjnelearooohf.supabase.co/storage/v1/object/public/education/ravani.webp",
     content: [
       "این مطلب برای آموزش عمومی تهیه شده است و جایگزین تشخیص، درمان یا توصیه اختصاصی پزشک نیست. شرایط هر فرد، نوع سرطان و برنامه درمانی او متفاوت است.",
       "زندگی با سرطان می‌تواند با نگرانی، غم، خشم، احساس بی‌عدالتی یا حتی بی‌حسی همراه باشد. برخی افراد همزمان احساس امید و ترس دارند. این واکنش‌ها نشانه ضعف نیستند و شدت آن‌ها ممکن است در زمان تشخیص، شروع درمان یا انتظار برای نتیجه آزمایش تغییر کند.",
@@ -118,7 +121,8 @@ export const seedArticles: SeedArticle[] = [
     category: "spiritual",
     readMinutes: 10,
     sortOrder: 4,
-    coverImage: "/images/education/manavi.png",
+    coverImage:
+      "https://qrcarrphjnelearooohf.supabase.co/storage/v1/object/public/education/manavi.webp",
     content: [
       "این مطلب برای آموزش عمومی تهیه شده است و جایگزین تشخیص، درمان یا توصیه اختصاصی پزشک نیست. شرایط هر فرد، نوع سرطان و برنامه درمانی او متفاوت است.",
       "معنویت می‌تواند به معنای ارتباط با باورها، ارزش‌ها، دیگران، طبیعت یا چیزی فراتر از خود باشد. برای برخی افراد با دین و عبادت پیوند دارد و برای برخی دیگر از راه هنر، روابط انسانی یا احساس معنا تجربه می‌شود. هر دو نگاه محترماند.",
