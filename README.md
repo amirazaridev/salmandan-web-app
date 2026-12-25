@@ -4,14 +4,14 @@
 
 **A full-stack, Persian RTL web application for elderly cancer patients to track symptoms, manage medication reminders, follow educational content, and access emergency support.**
 
-[![CI](https://github.com/amirazaridev/salmandan-front-app/actions/workflows/ci.yml/badge.svg)](https://github.com/amirazaridev/salmandan-front-app/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/amirazaridev/salmandan-front-app/blob/main/LICENSE)
+[![CI](https://github.com/amirazaridev/salmandan-web-app/actions/workflows/ci.yml/badge.svg)](https://github.com/amirazaridev/salmandan-web-app/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/amirazaridev/salmandan-web-app/blob/main/LICENSE)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)
 [![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![Prisma 7](https://img.shields.io/badge/Prisma-7-2D3748?logo=prisma)](https://www.prisma.io/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
-[Live Demo](https://YOUR_LIVE_DEMO_URL) · [Report a Bug](https://github.com/amirazaridev/salmandan-front-app/issues) · [Repository](https://github.com/amirazaridev/salmandan-front-app)
+[Live Demo](https://salmandan-web-app.netlify.app/) · [Report a Bug](https://github.com/amirazaridev/salmandan-web-app/issues) · [Repository](https://github.com/amirazaridev/salmandan-web-app)
 
 </div>
 
@@ -180,8 +180,8 @@ flowchart TD
 ### 1. Clone & Install
 
 ```bash
-git clone https://github.com/amirazaridev/salmandan-front-app.git
-cd salmandan-front-app
+git clone https://github.com/amirazaridev/salmandan-web-app.git
+cd salmandan-web-app
 npm ci
 ```
 
